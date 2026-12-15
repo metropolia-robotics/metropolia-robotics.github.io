@@ -1,0 +1,2526 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning resources for robotics engineering">
+      
+      
+      
+        <link rel="canonical" href="https://metropolia-robotics.github.io/metropolia-robotics/real-time-systems/module-2/04-shared-data/">
+      
+      
+        <link rel="prev" href="../03-periodic-scheduling/">
+      
+      
+        <link rel="next" href="../05-synchronisation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>2.4 Shared Data and Race Conditions - Robotics Learning Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#24-shared-data-and-race-conditions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Robotics Learning Hub" class="md-header__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Robotics Learning Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.4 Shared Data and Race Conditions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Robotics Learning Hub" class="md-nav__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Robotics Learning Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Courses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-time Systems in Robotics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-time Systems in Robotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_2" id="__nav_2_1_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/02-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/03-real-time-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Real-time Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/04-timing-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Timing Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/05-operating-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-sequential-concurrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Sequential and Concurrent Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Multithreading in C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-periodic-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Periodic Tasks and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#242-shared-and-private-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2 Shared and private data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.2 Shared and private data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#private-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shared-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-data-in-robotic-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common data in robotic systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#243-race-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.3 Race conditions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.3 Race conditions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-incrementing-a-shared-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Incrementing a shared counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correct-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correct execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incorrect-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incorrect execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-example-1-unsynchronised-shared-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ Example 1: Unsynchronised shared counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#244-data-races-in-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.4 Data races in C++
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.4 Data races in C++">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concurrent-access-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrent access scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#race-condition-versus-data-race" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Race condition versus data race
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#245-critical-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.5 Critical sections
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.5 Critical sections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mutual-exclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutual exclusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#critical-sections-in-real-time-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critical sections in real-time systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#246-consequences-in-robotic-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.6 Consequences in robotic systems
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.6 Consequences in robotic systems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-inconsistent-sensor-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Inconsistent sensor data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-effect-of-waiting-on-robot-movement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Effect of waiting on robot movement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#potential-consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Potential consequences
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-synchronisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Concurrent Robot Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ros-sw-arch/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Operating Systems and Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Operating Systems and Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/index.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Software Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Software Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#242-shared-and-private-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2 Shared and private data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.2 Shared and private data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#private-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Private data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shared-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-data-in-robotic-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common data in robotic systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#243-race-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.3 Race conditions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.3 Race conditions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-incrementing-a-shared-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Incrementing a shared counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correct-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correct execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incorrect-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incorrect execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-example-1-unsynchronised-shared-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ Example 1: Unsynchronised shared counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#244-data-races-in-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.4 Data races in C++
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.4 Data races in C++">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concurrent-access-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrent access scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#race-condition-versus-data-race" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Race condition versus data race
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#245-critical-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.5 Critical sections
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.5 Critical sections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mutual-exclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutual exclusion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#critical-sections-in-real-time-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critical sections in real-time systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#246-consequences-in-robotic-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.6 Consequences in robotic systems
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.6 Consequences in robotic systems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-inconsistent-sensor-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Inconsistent sensor data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-effect-of-waiting-on-robot-movement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Effect of waiting on robot movement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#potential-consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Potential consequences
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="24-shared-data-and-race-conditions">2.4 Shared Data and Race Conditions<a class="headerlink" href="#24-shared-data-and-race-conditions" title="Permanent link">&para;</a></h1>
+<p>In the previous chapters, we examined how multiple tasks can execute concurrently using C++ threads and how periodic tasks can be implemented with different timing requirements.</p>
+<p>In robotic systems, concurrent tasks often need to exchange information, e.g., consider a mobile robot with three concurrent tasks:</p>
+<ul>
+<li>A sensor task that measures the distance to obstacles</li>
+<li>A control task that determines the appropriate motor commands</li>
+<li>A monitoring task that reports the current state of the robot</li>
+</ul>
+<p>The sensor task produces distance measurements, while the control &amp; monitoring tasks use these measurements.</p>
+<p>One possible way of exchanging information between threads is through shared variables.</p>
+<p><img alt="Shared data in a robotic system" src="../m2-images/figure-2.4.1-shared-data.svg" /></p>
+<p><em>Figure 2.4.1: Concurrent robotic tasks exchanging information through shared data</em></p>
+<p>Although shared variables provide a convenient way of exchanging information, accessing them concurrently without appropriate coordination can result in incorrect or unpredictable programme behaviour.</p>
+<h2 id="242-shared-and-private-data">2.4.2 Shared and private data<a class="headerlink" href="#242-shared-and-private-data" title="Permanent link">&para;</a></h2>
+<p>Threads executing within the same process share the process's address space. However, not all variables are necessarily shared between threads (<a href="https://beefnoodles.cc/assets/book/C%2B%2B%20Concurrency%20in%20Action.pdf">Read more: <em>C++ Concurrency in Action.</em> Chapter 3: Sharing data between threads. Williams, A. (2019). 2nd edition.</a>).</p>
+<h3 id="private-data">Private data<a class="headerlink" href="#private-data" title="Permanent link">&para;</a></h3>
+<p>Private data refers to data that is accessible only to a particular thread. For example, ordinary local variables declared inside a thread function are typically private to that function.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">sensorTask</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The variable <code>distance</code> belongs to <code>sensorTask()</code>.</p>
+<p>If another thread executes the same function, it normally creates its own independent local variable.</p>
+<h3 id="shared-data">Shared data<a class="headerlink" href="#shared-data" title="Permanent link">&para;</a></h3>
+<p>Shared data refers to data that can be accessed by multiple threads. For example, global variables, objects passed to multiple threads by reference, objects accessed through shared pointers or references, &amp; shared buffers and data structures.</p>
+<p>Consider the following example:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">sensorTask</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.3</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">controlTask</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Access the shared distance measurement.</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">measuredDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">distance</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Both functions access the same global variable, <code>distance</code>.</p>
+<p>If these functions execute concurrently in separate threads without appropriate synchronisation, their accesses may cause a data race.</p>
+<p><img alt="Private and shared data" src="../m2-images/figure-2.4.2-private-shared-data.svg" /></p>
+<p><em>Figure 2.4.2: Threads have their own execution stacks but may access common data within the same process.</em></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A local variable is not necessarily private if its address or reference is made available to another thread.</p>
+<p>Similarly, shared data does not have to be declared globally. Objects can also be shared by passing references or pointers between threads.</p>
+</div>
+<h3 id="common-data-in-robotic-systems">Common data in robotic systems<a class="headerlink" href="#common-data-in-robotic-systems" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Shared data</th>
+<th>Producing task</th>
+<th>Consuming task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance measurement</td>
+<td>Distance sensor task</td>
+<td>Obstacle avoidance task</td>
+</tr>
+<tr>
+<td>Motor speed</td>
+<td>Encoder task</td>
+<td>Motor control task</td>
+</tr>
+<tr>
+<td>Battery voltage</td>
+<td>Battery monitoring task</td>
+<td>Power management task</td>
+</tr>
+<tr>
+<td>Robot position</td>
+<td>Localisation task</td>
+<td>Navigation task</td>
+</tr>
+<tr>
+<td>Emergency stop status</td>
+<td>Safety monitoring task</td>
+<td>Motor control task</td>
+</tr>
+</tbody>
+</table>
+<p>Shared data must be managed carefully to ensure that concurrent tasks receive valid and consistent information.</p>
+<h2 id="243-race-conditions">2.4.3 Race conditions<a class="headerlink" href="#243-race-conditions" title="Permanent link">&para;</a></h2>
+<p>A <strong>race condition</strong> occurs when the correctness of a program depends on the relative timing or execution order of concurrent operations.</p>
+<p>The outcome may change depending on which thread executes first or how their operations are interleaved.</p>
+<h3 id="example-incrementing-a-shared-counter">Example: Incrementing a shared counter<a class="headerlink" href="#example-incrementing-a-shared-counter" title="Permanent link">&para;</a></h3>
+<p>Consider a shared counter:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<p>Two threads independently execute:</p>
+<div class="highlight"><pre><span></span><code><span class="n">counter</span><span class="o">++</span><span class="p">;</span>
+</code></pre></div>
+<p>We might expect the final counter value to be 2.</p>
+<p>However, incrementing an ordinary integer is not guaranteed to be an atomic operation.</p>
+<p>Conceptually, the increment can be divided into three operations:</p>
+<ol>
+<li>Read the current value.</li>
+<li>Increase the value by one.</li>
+<li>Write the updated value.</li>
+</ol>
+<p>An <strong>atomic operation</strong> is an operation that is indivisible with respect to other relevant concurrent accesses.</p>
+<h3 id="correct-execution">Correct execution<a class="headerlink" href="#correct-execution" title="Permanent link">&para;</a></h3>
+<p>If the increments occur one after another, the expected result is obtained.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Step</th>
+<th>Thread A</th>
+<th>Thread B</th>
+<th style="text-align: right;">Counter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Read 0</td>
+<td>—</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Calculate 0 + 1</td>
+<td>—</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Write 1</td>
+<td>—</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>—</td>
+<td>Read 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>—</td>
+<td>Calculate 1 + 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>—</td>
+<td>Write 2</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>The final counter value is:</p>
+<div class="arithmatex">\[
+counter = 2
+\]</div>
+<h3 id="incorrect-execution">Incorrect execution<a class="headerlink" href="#incorrect-execution" title="Permanent link">&para;</a></h3>
+<p>Now consider a different execution order.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Step</th>
+<th>Thread A</th>
+<th>Thread B</th>
+<th style="text-align: right;">Counter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Read 0</td>
+<td>—</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>—</td>
+<td>Read 0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Calculate 0 + 1</td>
+<td>—</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>—</td>
+<td>Calculate 0 + 1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Write 1</td>
+<td>—</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>—</td>
+<td>Write 1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The final counter value in this illustrative execution sequence is:</p>
+<div class="arithmatex">\[
+counter = 1
+\]</div>
+<p>Although both threads performed an increment, one update was lost.</p>
+<p>This situation is commonly referred to as a <strong>lost update</strong>.</p>
+<p><img alt="Lost update caused by concurrent increments" src="../m2-images/figure-2.4.3-lost-update.svg" /></p>
+<p><em>Figure 2.4.3: An illustrative interleaving of two increment operations resulting in a lost update.</em></p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The read–modify–write sequence is a simplified conceptual model.</p>
+<p>In actual C++, unsynchronised concurrent access to an ordinary shared integer, where at least one access modifies it, constitutes a data race and results in undefined behaviour (<a href="https://en.cppreference.com/w/cpp/language/multithread.html">Read more: cppreference. <em>Multi-threaded executions and data races.</em></a>).</p>
+<p>Therefore, the possible outcomes are not limited to the execution sequences illustrated above.</p>
+</div>
+<h3 id="c-example-1-unsynchronised-shared-counter">C++ Example 1: Unsynchronised shared counter<a class="headerlink" href="#c-example-1-unsynchronised-shared-counter" title="Permanent link">&para;</a></h3>
+<p>The following example deliberately demonstrates incorrect concurrent programming.</p>
+<p><strong>File:</strong> <code>shared_counter.cpp</code></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">incrementCounter</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100000</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">counter</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">threadA</span><span class="p">(</span><span class="n">incrementCounter</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">threadB</span><span class="p">(</span><span class="n">incrementCounter</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">threadA</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+<span class="w">    </span><span class="n">threadB</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Expected value: 200000</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Actual value: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">counter</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Compile the program using:</p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-O0<span class="w"> </span>-pthread<span class="w"> </span>shared_counter.cpp<span class="w"> </span>-o<span class="w"> </span>shared_counter
+</code></pre></div>
+<p>Each thread attempts to increment the shared counter 100,000 times.</p>
+<p>The expected result, if all increments were performed correctly, would be:</p>
+<div class="arithmatex">\[
+100000 + 100000 = 200000
+\]</div>
+<p>However, because the programme contains a data race, its behaviour is undefined.</p>
+<p>One possible output is:</p>
+<div class="highlight"><pre><span></span><code>Expected value: 200000
+Actual value: 143728
+</code></pre></div>
+<p>Run the programme several times and observe the results.</p>
+<p>We will correct this program using synchronisation mechanisms in the next chapter.</p>
+<h2 id="244-data-races-in-c">2.4.4 Data races in C++<a class="headerlink" href="#244-data-races-in-c" title="Permanent link">&para;</a></h2>
+<p>Although the terms <strong>race condition</strong> and <strong>data race</strong> are closely related, they do not have exactly the same meaning.</p>
+<p>A data race occurs in C++ when:</p>
+<ul>
+<li>Two threads access the same memory location.</li>
+<li>At least one of the accesses modifies the data.</li>
+<li>At least one of the accesses is non-atomic.</li>
+<li>The conflicting accesses are not appropriately synchronised.</li>
+</ul>
+<p>A data race results in <strong>undefined behaviour</strong> in C++.</p>
+<p>Undefined behaviour means that the C++ standard does not impose requirements on the behaviour of the programme in that situation.</p>
+<h3 id="concurrent-access-scenarios">Concurrent access scenarios<a class="headerlink" href="#concurrent-access-scenarios" title="Permanent link">&para;</a></h3>
+<p>Consider two threads accessing the same ordinary integer variable.</p>
+<table>
+<thead>
+<tr>
+<th>Thread A</th>
+<th>Thread B</th>
+<th>Potential data race?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read</td>
+<td>Read</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Read</td>
+<td>Write</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Write</td>
+<td>Read</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Write</td>
+<td>Write</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The table assumes that the accesses are not synchronised and that the variable is not atomic.</p>
+<p>Multiple threads may safely read the same ordinary variable, provided that no thread modifies it concurrently and that the data has been properly initialised and made available to the threads.</p>
+<h3 id="race-condition-versus-data-race">Race condition versus data race<a class="headerlink" href="#race-condition-versus-data-race" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Race condition</th>
+<th>Data race</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A general concurrency-related problem.</td>
+<td>A specific problem defined by the programming language's memory model.</td>
+</tr>
+<tr>
+<td>Programme correctness depends on the timing or order of operations.</td>
+<td>Conflicting memory accesses occur without appropriate synchronisation.</td>
+</tr>
+<tr>
+<td>Can occur even when individual memory accesses are atomic.</td>
+<td>Results in undefined behaviour in C++.</td>
+</tr>
+</tbody>
+</table>
+<p>A programme can contain a race condition without containing a data race.</p>
+<p>For example, two threads may individually perform thread-safe operations but make incorrect decisions because the overall sequence of operations is not properly coordinated.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>A programme that produces the expected output during testing is not necessarily free from race conditions or data races.</p>
+<p>Correctness must be established through appropriate programme design and synchronisation, rather than relying solely on experimental observations.</p>
+</div>
+<h2 id="245-critical-sections">2.4.5 Critical sections<a class="headerlink" href="#245-critical-sections" title="Permanent link">&para;</a></h2>
+<p>A <strong>critical section</strong> is a section of programme code that accesses shared resources and requires controlled access to prevent conflicting operations [1, 4].</p>
+<p>Shared resources may include:</p>
+<ul>
+<li>Variables and objects.</li>
+<li>Data buffers.</li>
+<li>Files.</li>
+<li>Communication interfaces.</li>
+<li>Hardware peripherals.</li>
+</ul>
+<p>Consider the following operation:</p>
+<div class="highlight"><pre><span></span><code><span class="n">counter</span><span class="o">++</span><span class="p">;</span>
+</code></pre></div>
+<p>When multiple threads modify the same ordinary shared counter, this operation must be protected against conflicting concurrent accesses.</p>
+<p><img alt="Critical section and shared data" src="../m2-images/figure-2.4.4-critical-section.svg" /></p>
+<p><em>Figure 2.4.4: Multiple threads attempting to access a shared resource through a critical section.</em></p>
+<h3 id="mutual-exclusion">Mutual exclusion<a class="headerlink" href="#mutual-exclusion" title="Permanent link">&para;</a></h3>
+<p><strong>Mutual exclusion</strong> ensures that only one thread at a time executes a protected critical section associated with a particular shared resource.</p>
+<p>Conceptually, a protected critical section operates as follows:</p>
+<div class="highlight"><pre><span></span><code>Acquire exclusive access
+
+    Access or modify the shared resource
+
+Release exclusive access
+</code></pre></div>
+<p>If another thread attempts to acquire exclusive access while the resource is already protected, it must wait or follow another defined access strategy.</p>
+<p>In C++, mutual exclusion can be implemented using a <strong>mutex</strong>.</p>
+<p>Mutexes and other synchronisation mechanisms will be introduced in the next chapter.</p>
+<h3 id="critical-sections-in-real-time-systems">Critical sections in real-time systems<a class="headerlink" href="#critical-sections-in-real-time-systems" title="Permanent link">&para;</a></h3>
+<p>Although mutual exclusion helps ensure data consistency, it may also introduce waiting delays.</p>
+<p>For example, a motor-control task may need to wait while a sensor task is updating shared data.</p>
+<p>If the waiting duration becomes excessive, the motor-control task may miss its deadline.</p>
+<p>Therefore, critical sections in real-time systems should generally be kept as short as reasonably possible.</p>
+<p>Operations such as lengthy calculations, unnecessary waiting and slow input/output operations should be performed outside critical sections whenever practical.</p>
+<h2 id="246-consequences-in-robotic-systems">2.4.6 Consequences in robotic systems<a class="headerlink" href="#246-consequences-in-robotic-systems" title="Permanent link">&para;</a></h2>
+<p>Race conditions can affect both the functional correctness and timing behaviour of robotic systems.</p>
+<h3 id="example-inconsistent-sensor-data">Example: Inconsistent sensor data<a class="headerlink" href="#example-inconsistent-sensor-data" title="Permanent link">&para;</a></h3>
+<p>Consider a mobile robot with a distance-sensing task and a motor-control task.</p>
+<p>The sensor task updates two related variables:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.8</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">obstacleDetected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+</code></pre></div>
+<p>The sensor task subsequently detects an obstacle at a distance of 0.15 m and updates the variables:</p>
+<div class="highlight"><pre><span></span><code><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.15</span><span class="p">;</span>
+<span class="n">obstacleDetected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+</code></pre></div>
+<p>The intended updated state is:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>distance</code></td>
+<td>0.15 m</td>
+</tr>
+<tr>
+<td><code>obstacleDetected</code></td>
+<td>true</td>
+</tr>
+</tbody>
+</table>
+<p>However, the two assignments are separate operations.</p>
+<p>Conceptually, the motor-control task could access the data after the first variable has been updated but before the second variable has been updated.</p>
+<p>It could therefore observe an inconsistent combination:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>distance</code></td>
+<td>0.15 m</td>
+</tr>
+<tr>
+<td><code>obstacleDetected</code></td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p>If the motor-control task relies on <code>obstacleDetected</code>, it may incorrectly continue moving.</p>
+<p>In actual C++, unsynchronised conflicting accesses to these ordinary variables also constitute data races and result in undefined behaviour.</p>
+<p>Protecting individual variables is not always sufficient. Related variables may need to be updated and retrieved together as a consistent set of data.</p>
+<h3 id="example-effect-of-waiting-on-robot-movement">Example: Effect of waiting on robot movement<a class="headerlink" href="#example-effect-of-waiting-on-robot-movement" title="Permanent link">&para;</a></h3>
+<p>Consider a mobile robot travelling at a constant speed of:</p>
+<div class="arithmatex">\[
+v = 0.8\ \text{m/s}
+\]</div>
+<p>Suppose its control task experiences an additional waiting delay of:</p>
+<div class="arithmatex">\[
+t = 50\ \text{ms} = 0.05\ \text{s}
+\]</div>
+<p>If the robot continues travelling at the same speed during this delay, the additional distance travelled is:</p>
+<div class="arithmatex">\[
+d = vt
+\]</div>
+<p>Substituting the values:</p>
+<div class="arithmatex">\[
+d = 0.8 \times 0.05
+\]</div>
+<div class="arithmatex">\[
+\boxed{d = 0.04\ \text{m}}
+\]</div>
+<p>The robot travels an additional 4 cm during the waiting delay.</p>
+<p>This calculation illustrates why synchronisation-related delays must be considered when designing time-critical robotic applications.</p>
+<h3 id="potential-consequences">Potential consequences<a class="headerlink" href="#potential-consequences" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Potential consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lost updates</td>
+<td>Incorrect encoder counts or measurements.</td>
+</tr>
+<tr>
+<td>Inconsistent shared data</td>
+<td>Incorrect control decisions.</td>
+</tr>
+<tr>
+<td>Corrupted shared buffers</td>
+<td>Invalid sensor or communication data.</td>
+</tr>
+<tr>
+<td>Excessive waiting</td>
+<td>Increased response time and missed deadlines.</td>
+</tr>
+<tr>
+<td>Undefined behaviour</td>
+<td>Unpredictable programme behaviour.</td>
+</tr>
+</tbody>
+</table>
+<p>Real-time robotic systems must therefore address two fundamental requirements:</p>
+<ul>
+<li><strong>Functional correctness:</strong> Shared data must be accessed and modified correctly.</li>
+<li><strong>Timing correctness:</strong> Synchronisation must not introduce unacceptable timing delays.</li>
+</ul>
+<!--
+## 2.4.7 Check your understanding
+
+1. What is the difference between shared and private data in a multithreaded programme?
+
+2. Explain why incrementing an ordinary shared integer using `counter++` can cause a lost update.
+
+3. What is the difference between a race condition and a data race?
+
+4. Can two threads safely read the same shared variable without a mutex? Under what conditions?
+
+5. What is a critical section, and why is mutual exclusion necessary?
+
+6. Two threads each increment a shared counter 50,000 times. The final counter value is 100,000. Does this prove that the programme is free from data races? Explain.
+
+7. Why should critical sections generally be kept short in real-time robotic systems?
+
+## References and further reading
+
+[1] Silberschatz, A., Galvin, P. B. and Gagne, G. (2018).
+*Operating System Concepts.*
+10th edition. Wiley.
+Chapter 6 — Synchronisation Tools.
+
+[2] Williams, A. (2019).
+*C++ Concurrency in Action.*
+2nd edition. Manning Publications.
+Chapter 3 — Sharing data between threads.
+
+[https://www.manning.com/books/c-plus-plus-concurrency-in-action-second-edition](https://www.manning.com/books/c-plus-plus-concurrency-in-action-second-edition)
+
+[3] cppreference.
+*Multi-threaded executions and data races.*
+
+[https://en.cppreference.com/w/cpp/language/multithread.html](https://en.cppreference.com/w/cpp/language/multithread.html)
+
+[4] Buttazzo, G. C. (2011).
+*Hard Real-Time Computing Systems: Predictable Scheduling Algorithms and Applications.*
+3rd edition. Springer.
+Chapter 7 — Resource Access Protocols.
+
+[https://doi.org/10.1007/978-1-4614-0676-1](https://doi.org/10.1007/978-1-4614-0676-1)
+-->
+
+<p><a href="./">Previous: 2.4 Shared Data and Race Conditions</a> |
+<a href="../05-synchronisation/">Next: 2.5 Synchronisation Mechanisms</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/password.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

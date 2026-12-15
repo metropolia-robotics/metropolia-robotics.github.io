@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="973" height="755" viewBox="0 0 973 755" font-family="Arial, sans-serif">
+<rect x="3" y="3" width="960" height="747" rx="20" fill="#202020" stroke="#444" stroke-width="1"/>
+<rect x="27" y="25" width="912" height="645" rx="20" fill="#202020" stroke="#484848" stroke-width="2.5"/>
+<text x="62" y="82" font-size="30" fill="#ededed" text-anchor="start" font-weight="700">Relative delay — sleep_for()</text>
+<path d="M87.5 122 L87.5 559" stroke="#505050" stroke-width="2" fill="none" stroke-dasharray="8 9"/>
+<path d="M250.8 122 L250.8 559" stroke="#505050" stroke-width="2" fill="none" stroke-dasharray="8 9"/>
+<path d="M414.1 122 L414.1 559" stroke="#505050" stroke-width="2" fill="none" stroke-dasharray="8 9"/>
+<path d="M577.4 122 L577.4 559" stroke="#505050" stroke-width="2" fill="none" stroke-dasharray="8 9"/>
+<path d="M740.7 122 L740.7 559" stroke="#505050" stroke-width="2" fill="none" stroke-dasharray="8 9"/>
+<rect x="87.5" y="148" width="32.66" height="66" rx="5" fill="#0d9488" stroke="none" stroke-width="2"/>
+<rect x="120.16" y="148" width="163.3" height="66" rx="5" fill="#3c434e" stroke="#64748b" stroke-width="2.5"/>
+<text x="87.5" y="250" font-size="22" fill="#ffa500" text-anchor="middle" font-weight="400">0</text>
+<rect x="283.46000000000004" y="148" width="32.66" height="66" rx="5" fill="#0d9488" stroke="none" stroke-width="2"/>
+<rect x="316.12" y="148" width="163.3" height="66" rx="5" fill="#3c434e" stroke="#64748b" stroke-width="2.5"/>
+<text x="283.46000000000004" y="250" font-size="22" fill="#ffa500" text-anchor="middle" font-weight="400">120</text>
+<path d="M250.8 130 L283.46000000000004 130" stroke="#ffa500" stroke-width="5" fill="none" />
+<rect x="479.42" y="148" width="32.66" height="66" rx="5" fill="#0d9488" stroke="none" stroke-width="2"/>
+<rect x="512.0799999999999" y="148" width="163.3" height="66" rx="5" fill="#3c434e" stroke="#64748b" stroke-width="2.5"/>
+<text x="479.42" y="250" font-size="22" fill="#ffa500" text-anchor="middle" font-weight="400">240</text>
+<path d="M414.1 130 L479.42 130" stroke="#ffa500" stroke-width="5" fill="none" />
+<rect x="675.38" y="148" width="32.66" height="66" rx="5" fill="#0d9488" stroke="none" stroke-width="2"/>
+<rect x="708.04" y="148" width="163.3" height="66" rx="5" fill="#3c434e" stroke="#64748b" stroke-width="2.5"/>
+<text x="675.38" y="250" font-size="22" fill="#ffa500" text-anchor="middle" font-weight="400">360</text>
+<path d="M577.4 130 L675.38 130" stroke="#ffa500" stroke-width="5" fill="none" />
+<text x="62" y="314" font-size="25" fill="#ffa500" text-anchor="start" font-weight="400">Accumulated deviation from intended releases</text>
+<text x="62" y="387" font-size="30" fill="#ededed" text-anchor="start" font-weight="700">Absolute schedule — sleep_until()</text>
+<rect x="87.5" y="426" width="32.66" height="66" rx="5" fill="#0d9488" stroke="none" stroke-width="2"/>
+<rect x="120.16" y="426" width="130.64" height="66" rx="5" fill="#3c434e" stroke="#64748b" stroke-width="2.5"/>
+<text x="87.5" y="528" font-size="22" fill="#2dd4bf" text-anchor="middle" font-weight="400">0</text>
+<rect x="250.8" y="426" width="32.66" height="66" rx="5" fill="#0d9488" stroke="none" stroke-width="2"/>
+<rect x="283.46000000000004" y="426" width="130.64" height="66" rx="5" fill="#3c434e" stroke="#64748b" stroke-width="2.5"/>
+<text x="250.8" y="528" font-size="22" fill="#2dd4bf" text-anchor="middle" font-weight="400">100</text>
+<rect x="414.1" y="426" width="32.66" height="66" rx="5" fill="#0d9488" stroke="none" stroke-width="2"/>
+<rect x="446.76" y="426" width="130.64" height="66" rx="5" fill="#3c434e" stroke="#64748b" stroke-width="2.5"/>
+<text x="414.1" y="528" font-size="22" fill="#2dd4bf" text-anchor="middle" font-weight="400">200</text>
+<rect x="577.4" y="426" width="32.66" height="66" rx="5" fill="#0d9488" stroke="none" stroke-width="2"/>
+<rect x="610.06" y="426" width="130.64" height="66" rx="5" fill="#3c434e" stroke="#64748b" stroke-width="2.5"/>
+<text x="577.4" y="528" font-size="22" fill="#2dd4bf" text-anchor="middle" font-weight="400">300</text>
+<rect x="740.7" y="426" width="32.66" height="66" rx="5" fill="#0d9488" stroke="none" stroke-width="2"/>
+<text x="740.7" y="528" font-size="22" fill="#2dd4bf" text-anchor="middle" font-weight="400">400</text>
+<text x="483" y="571" font-size="25" fill="#aaa" text-anchor="middle" font-weight="400">Elapsed time (ms)</text>
+<rect x="85" y="609" width="28" height="28" rx="5" fill="#0d9488" stroke="none" stroke-width="2"/>
+<text x="125" y="632" font-size="23" fill="#ededed" text-anchor="start" font-weight="400">Operation: 20 ms</text>
+<rect x="394" y="609" width="28" height="28" rx="5" fill="#64748b" stroke="none" stroke-width="2"/>
+<text x="434" y="632" font-size="23" fill="#ededed" text-anchor="start" font-weight="400">Waiting</text>
+<path d="M631 622 L667 622" stroke="#ffa500" stroke-width="5" fill="none" />
+<text x="679" y="632" font-size="23" fill="#ededed" text-anchor="start" font-weight="400">Deviation</text>
+<text x="24" y="701" font-size="18" fill="#ccc" text-anchor="start" font-weight="400">Relative delays accumulate operation durations, whereas absolute release schedules preserve the intended timing</text>
+<text x="24" y="725" font-size="18" fill="#ccc" text-anchor="start" font-weight="400">reference.</text>
+</svg>

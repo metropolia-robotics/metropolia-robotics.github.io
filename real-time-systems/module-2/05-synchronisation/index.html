@@ -1,0 +1,3408 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning resources for robotics engineering">
+      
+      
+      
+        <link rel="canonical" href="https://metropolia-robotics.github.io/metropolia-robotics/real-time-systems/module-2/05-synchronisation/">
+      
+      
+        <link rel="prev" href="../04-shared-data/">
+      
+      
+        <link rel="next" href="../lab-2/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>2.5 Synchronisation Mechanisms - Robotics Learning Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#25-synchronisation-mechanisms" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Robotics Learning Hub" class="md-header__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Robotics Learning Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.5 Synchronisation Mechanisms
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Robotics Learning Hub" class="md-nav__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Robotics Learning Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Courses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-time Systems in Robotics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-time Systems in Robotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_2" id="__nav_2_1_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/02-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/03-real-time-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Real-time Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/04-timing-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Timing Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/05-operating-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-sequential-concurrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Sequential and Concurrent Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Multithreading in C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-periodic-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Periodic Tasks and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-shared-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#251-introduction-to-synchronisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.1 Introduction to synchronisation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#252-mutexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.2 Mutexes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.2 Mutexes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mutex-operations-in-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutex operations in C++
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-example-1-protecting-a-shared-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ Example 1: Protecting a shared counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-programme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding the programme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations-of-manual-locking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations of manual locking
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#253-automatic-locking-using-stdlock_guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.3 Automatic locking using std::lock_guard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.3 Automatic locking using std::lock_guard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basic-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic syntax
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#improving-the-shared-counter-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improving the shared counter example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-example-2-protecting-shared-sensor-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ Example 2: Protecting shared sensor data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#254-atomic-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.4 Atomic variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.4 Atomic variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c-example-3-atomic-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ Example 3: Atomic counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-atomic-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common atomic operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#applications-in-robotics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applications in robotics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mutexes-versus-atomic-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutexes versus atomic variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#255-semaphores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.5 Semaphores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.5 Semaphores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#types-of-semaphores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types of semaphores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#semaphore-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semaphore operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-producerconsumer-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Producer–consumer problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mutexes-versus-semaphores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutexes versus semaphores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#256-condition-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.6 Condition variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.6 Condition variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#condition-variable-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Condition variable operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-stdunique_lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding std::unique_lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-example-4-waiting-for-sensor-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ Example 4: Waiting for sensor data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-programme_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding the programme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-is-the-predicate-necessary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why is the predicate necessary?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#257-deadlocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.7 Deadlocks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.7 Deadlocks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-circular-waiting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Circular waiting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conditions-for-deadlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditions for deadlock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preventing-deadlocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preventing deadlocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#258-priority-inversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.8 Priority inversion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.8 Priority inversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#priority-inheritance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority inheritance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#259-selecting-a-synchronisation-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.9 Selecting a synchronisation mechanism
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.9 Selecting a synchronisation mechanism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#applications-in-robotic-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applications in robotic systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synchronisation-and-real-time-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronisation and real-time requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Concurrent Robot Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ros-sw-arch/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Operating Systems and Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Operating Systems and Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/index.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Software Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Software Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#251-introduction-to-synchronisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.1 Introduction to synchronisation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#252-mutexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.2 Mutexes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.2 Mutexes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mutex-operations-in-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutex operations in C++
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-example-1-protecting-a-shared-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ Example 1: Protecting a shared counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-programme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding the programme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations-of-manual-locking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations of manual locking
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#253-automatic-locking-using-stdlock_guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.3 Automatic locking using std::lock_guard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.3 Automatic locking using std::lock_guard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#basic-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic syntax
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#improving-the-shared-counter-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improving the shared counter example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-example-2-protecting-shared-sensor-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ Example 2: Protecting shared sensor data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#254-atomic-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.4 Atomic variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.4 Atomic variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c-example-3-atomic-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ Example 3: Atomic counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-atomic-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common atomic operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#applications-in-robotics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applications in robotics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mutexes-versus-atomic-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutexes versus atomic variables
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#255-semaphores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.5 Semaphores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.5 Semaphores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#types-of-semaphores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types of semaphores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#semaphore-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semaphore operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-producerconsumer-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Producer–consumer problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mutexes-versus-semaphores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mutexes versus semaphores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#256-condition-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.6 Condition variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.6 Condition variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#condition-variable-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Condition variable operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-stdunique_lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding std::unique_lock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-example-4-waiting-for-sensor-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ Example 4: Waiting for sensor data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-programme_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding the programme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-is-the-predicate-necessary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why is the predicate necessary?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#257-deadlocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.7 Deadlocks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.7 Deadlocks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-circular-waiting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Circular waiting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conditions-for-deadlock" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditions for deadlock
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preventing-deadlocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preventing deadlocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#258-priority-inversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.8 Priority inversion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.8 Priority inversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#priority-inheritance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority inheritance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#259-selecting-a-synchronisation-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5.9 Selecting a synchronisation mechanism
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5.9 Selecting a synchronisation mechanism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#applications-in-robotic-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applications in robotic systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synchronisation-and-real-time-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronisation and real-time requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="25-synchronisation-mechanisms">2.5 Synchronisation Mechanisms<a class="headerlink" href="#25-synchronisation-mechanisms" title="Permanent link">&para;</a></h1>
+<h2 id="251-introduction-to-synchronisation">2.5.1 Introduction to synchronisation<a class="headerlink" href="#251-introduction-to-synchronisation" title="Permanent link">&para;</a></h2>
+<p>In the previous chapter, we examined how unsynchronised access to shared data can result in race conditions, data races, and inconsistent programme behaviour.</p>
+<p><strong>Synchronisation</strong> refers to the coordination of concurrent tasks to ensure that shared resources are accessed correctly and that operations occur in an appropriate order.</p>
+<p>In robotic systems, synchronisation may be required when:</p>
+<ul>
+<li>A sensor task updates measurements used by a control task,</li>
+<li>Multiple tasks access a shared communication interface,</li>
+<li>A processing task waits for new sensor measurements,</li>
+<li>A monitoring task accesses the current state of a robot</li>
+</ul>
+<p>Synchronisation mechanisms serve two important purposes:</p>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutual exclusion</td>
+<td>Prevents conflicting simultaneous access to shared resources.</td>
+</tr>
+<tr>
+<td>Task coordination</td>
+<td>Coordinates the execution of tasks based on events, conditions, or resource availability.</td>
+</tr>
+</tbody>
+</table>
+<p>For example, a mutex can protect a shared distance measurement, while a condition variable can allow a processing task to wait until a new measurement becomes available.</p>
+<p>In real-time systems, synchronisation must address both functional correctness &amp; timing correctness.</p>
+<h2 id="252-mutexes">2.5.2 Mutexes<a class="headerlink" href="#252-mutexes" title="Permanent link">&para;</a></h2>
+<p>A <strong>mutex</strong> (mutual exclusion) is a synchronisation mechanism that allows a thread to acquire exclusive ownership of a protected resource.</p>
+<p>When a thread acquires a mutex, another thread attempting to acquire the same mutex must wait until it becomes available.</p>
+<p>A mutex therefore allows multiple threads to access a shared resource without executing conflicting operations simultaneously.</p>
+<p><img alt="Mutual exclusion using a mutex" src="../m2-images/figure-2.5.1-mutex.svg" /></p>
+<p><em>Figure 2.5.1: Thread A holds the mutex while accessing shared data. Thread B waits until the mutex is released.</em></p>
+<h3 id="mutex-operations-in-c">Mutex operations in C++<a class="headerlink" href="#mutex-operations-in-c" title="Permanent link">&para;</a></h3>
+<p>The C++ standard library provides the <code>std::mutex</code> class through the <code>&lt;mutex&gt;</code> header (<a href="https://en.cppreference.com/w/cpp/thread/mutex.html">Read more: cppreference. <em>std::mutex.</em></a>).</p>
+<p>The two fundamental operations are:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lock()</code></td>
+<td>Acquires the mutex, blocking if another thread owns it.</td>
+</tr>
+<tr>
+<td><code>unlock()</code></td>
+<td>Releases the mutex, allowing another thread to acquire it.</td>
+</tr>
+</tbody>
+</table>
+<p>The basic structure of a protected critical section is:</p>
+<div class="highlight"><pre><span></span><code><span class="n">mutex</span><span class="p">.</span><span class="n">lock</span><span class="p">();</span>
+
+<span class="c1">// Critical section:</span>
+<span class="c1">// Access or modify shared data.</span>
+
+<span class="n">mutex</span><span class="p">.</span><span class="n">unlock</span><span class="p">();</span>
+</code></pre></div>
+<p>All threads accessing the protected shared data must follow the same locking protocol.</p>
+<h3 id="c-example-1-protecting-a-shared-counter">C++ Example 1: Protecting a shared counter<a class="headerlink" href="#c-example-1-protecting-a-shared-counter" title="Permanent link">&para;</a></h3>
+<p>In previous chapter, two threads incremented a shared counter without synchronisation, resulting in a data race.</p>
+<p>We can correct the programme using a mutex.</p>
+<p><strong>File:</strong> <code>mutex_counter.cpp</code></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;mutex&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="w"> </span><span class="n">counterMutex</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">incrementCounter</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100000</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">counterMutex</span><span class="p">.</span><span class="n">lock</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">counter</span><span class="o">++</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">counterMutex</span><span class="p">.</span><span class="n">unlock</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">threadA</span><span class="p">(</span><span class="n">incrementCounter</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">threadB</span><span class="p">(</span><span class="n">incrementCounter</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">threadA</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+<span class="w">    </span><span class="n">threadB</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Expected value: 200000</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Actual value: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">counter</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>Expected value: 200000
+Actual value: 200000
+</code></pre></div>
+<p>The mutex ensures that only one thread at a time modifies the shared counter.</p>
+<h3 id="understanding-the-programme">Understanding the programme<a class="headerlink" href="#understanding-the-programme" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std::mutex counterMutex;</code></td>
+<td>Creates a mutex used to protect the counter.</td>
+</tr>
+<tr>
+<td><code>counterMutex.lock();</code></td>
+<td>Acquires exclusive ownership of the mutex.</td>
+</tr>
+<tr>
+<td><code>counter++;</code></td>
+<td>Executes the protected operation.</td>
+</tr>
+<tr>
+<td><code>counterMutex.unlock();</code></td>
+<td>Releases ownership of the mutex.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>A mutex does not automatically protect a variable.</p>
+<p>It is the responsibility of the programmer to ensure that all conflicting accesses to the shared variable are appropriately synchronised.</p>
+</div>
+<h3 id="limitations-of-manual-locking">Limitations of manual locking<a class="headerlink" href="#limitations-of-manual-locking" title="Permanent link">&para;</a></h3>
+<p>Manually calling <code>lock()</code> and <code>unlock()</code> requires careful programme design.</p>
+<p>If a thread returns from a function or an exception occurs before <code>unlock()</code> is executed, the mutex may remain locked.</p>
+<p>C++ provides automatic locking mechanisms to avoid such problems.</p>
+<h2 id="253-automatic-locking-using-stdlock_guard">2.5.3 Automatic locking using std::lock_guard<a class="headerlink" href="#253-automatic-locking-using-stdlock_guard" title="Permanent link">&para;</a></h2>
+<p>The C++ standard library provides <code>std::lock_guard</code>, which automatically manages mutex ownership (<a href="https://en.cppreference.com/w/cpp/thread/lock_guard.html">Read more: cppreference.
+<em>std::lock_guard.</em></a>).</p>
+<p>A lock guard acquires a mutex when the lock guard object is created and releases it when the object is destroyed.</p>
+<p>For a local lock guard, destruction normally occurs when execution leaves the scope in which it was declared.</p>
+<p>This approach follows a C++ resource-management technique known as <strong>Resource Acquisition Is Initialisation (RAII)</strong>.</p>
+<h3 id="basic-syntax">Basic syntax<a class="headerlink" href="#basic-syntax" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">dataMutex</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// Protected critical section.</span>
+<span class="p">}</span>
+
+<span class="c1">// The mutex has been released automatically.</span>
+</code></pre></div>
+<p><img alt="Automatic mutex locking and unlocking" src="../m2-images/figure-2.5.2-lock-guard.svg" /></p>
+<p><em>Figure 2.5.2. A lock guard manages mutex ownership throughout its lifetime.</em></p>
+<h3 id="improving-the-shared-counter-example">Improving the shared counter example<a class="headerlink" href="#improving-the-shared-counter-example" title="Permanent link">&para;</a></h3>
+<p>The <code>incrementCounter()</code> function from the previous example can be rewritten as:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">incrementCounter</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100000</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">counterMutex</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">counter</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The mutex is acquired at the beginning of each iteration and automatically released at the end of that iteration.</p>
+<p>The programmer no longer needs to call <code>unlock()</code> explicitly.</p>
+<h3 id="c-example-2-protecting-shared-sensor-data">C++ Example 2: Protecting shared sensor data<a class="headerlink" href="#c-example-2-protecting-shared-sensor-data" title="Permanent link">&para;</a></h3>
+<p>Consider a mobile robot with two concurrent tasks:</p>
+<ul>
+<li>a sensor task that updates the distance measurement and obstacle status.</li>
+<li>a control task that reads these values and determines a motor command.</li>
+</ul>
+<p>The two related variables must be updated and retrieved as a consistent set of data.</p>
+<p><strong>File:</strong> <code>protected_sensor_data.cpp</code></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;mutex&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;chrono&gt;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">chrono_literals</span><span class="p">;</span>
+
+<span class="kt">double</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.8</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">obstacleDetected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="w"> </span><span class="n">sensorMutex</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">sensorTask</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">measurements</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="p">{</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.6</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">0.15</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">};</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">measurement</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">measurements</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">sensorMutex</span><span class="p">);</span>
+
+<span class="w">            </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">measurement</span><span class="p">;</span>
+<span class="w">            </span><span class="n">obstacleDetected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">measurement</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.2</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span><span class="mi">100</span><span class="n">ms</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">controlTask</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">measuredDistance</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">obstacle</span><span class="p">;</span>
+
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">sensorMutex</span><span class="p">);</span>
+
+<span class="w">            </span><span class="n">measuredDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">distance</span><span class="p">;</span>
+<span class="w">            </span><span class="n">obstacle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obstacleDetected</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c1">// Processing outside the critical section.</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Distance: "</span>
+<span class="w">                  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">measuredDistance</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m"</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">obstacle</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" | Motor command: STOP</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" | Motor command: MOVE</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span><span class="mi">50</span><span class="n">ms</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">sensor</span><span class="p">(</span><span class="n">sensorTask</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">control</span><span class="p">(</span><span class="n">controlTask</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">sensor</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+<span class="w">    </span><span class="n">control</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The sensor task updates both shared variables while holding the mutex.</p>
+<p>The control task copies both variables into its own local variables while holding the same mutex.</p>
+<p>The motor-command decision and console output are performed after releasing the mutex.</p>
+<p><img alt="Protected sensor-data exchange" src="../m2-images/figure-2.5.3-protected-sensor-data.svg" /></p>
+<p><em>Figure 2.5.3: The sensor task updates related variables together, while the control task retrieves a consistent snapshot of the shared data.</em></p>
+<p>One possible output is:</p>
+<div class="highlight"><pre><span></span><code>Distance: 0.8 m | Motor command: MOVE
+Distance: 0.8 m | Motor command: MOVE
+Distance: 0.6 m | Motor command: MOVE
+Distance: 0.6 m | Motor command: MOVE
+Distance: 0.4 m | Motor command: MOVE
+Distance: 0.4 m | Motor command: MOVE
+Distance: 0.15 m | Motor command: STOP
+Distance: 0.15 m | Motor command: STOP
+Distance: 0.1 m | Motor command: STOP
+Distance: 0.1 m | Motor command: STOP
+</code></pre></div>
+<p>The exact sequence may vary depending on thread scheduling.</p>
+<div class="admonition tip">
+<p class="admonition-title">Keep critical sections short</p>
+<p>Perform only the necessary shared-data operations inside the critical section.</p>
+<p>Lengthy calculations, console output and waiting operations should generally be performed after releasing the mutex.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This example demonstrates synchronised data exchange rather than precise periodic scheduling.</p>
+<p>The motor commands are simulated using console output. A physical robot requires additional timing, sensor-validity and safety mechanisms.</p>
+</div>
+<h2 id="254-atomic-variables">2.5.4 Atomic variables<a class="headerlink" href="#254-atomic-variables" title="Permanent link">&para;</a></h2>
+<p>For simple shared-data operations, using a mutex may not always be necessary.</p>
+<p>The C++ standard library provides atomic types through the <code>&lt;atomic&gt;</code> header (<a href="https://en.cppreference.com/w/cpp/atomic/atomic.html">Read more: cppreference.<em>std::atomic.</em></a>).</p>
+<p>An <strong>atomic operation</strong> is indivisible with respect to other relevant atomic accesses.</p>
+<p>Atomic variables allow supported operations to be performed concurrently without introducing a data race on that variable.</p>
+<h3 id="c-example-3-atomic-counter">C++ Example 3: Atomic counter<a class="headerlink" href="#c-example-3-atomic-counter" title="Permanent link">&para;</a></h3>
+<p>The shared counter example can also be implemented using <code>std::atomic&lt;int&gt;</code>.</p>
+<p><strong>File:</strong> <code>atomic_counter.cpp</code></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;atomic&gt;</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">counter</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">incrementCounter</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100000</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">counter</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">threadA</span><span class="p">(</span><span class="n">incrementCounter</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">threadB</span><span class="p">(</span><span class="n">incrementCounter</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">threadA</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+<span class="w">    </span><span class="n">threadB</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Expected value: 200000</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Actual value: "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">counter</span><span class="p">.</span><span class="n">load</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>Expected value: 200000
+Actual value: 200000
+</code></pre></div>
+<p>Unlike an ordinary integer, the increment operation on <code>std::atomic&lt;int&gt;</code> is an atomic read–modify–write operation.</p>
+<h3 id="common-atomic-operations">Common atomic operations<a class="headerlink" href="#common-atomic-operations" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>load()</code></td>
+<td>Reads the current value atomically.</td>
+</tr>
+<tr>
+<td><code>store(value)</code></td>
+<td>Updates the value atomically.</td>
+</tr>
+<tr>
+<td><code>fetch_add(value)</code></td>
+<td>Atomically adds a value and returns the previous value.</td>
+</tr>
+<tr>
+<td><code>fetch_sub(value)</code></td>
+<td>Atomically subtracts a value and returns the previous value.</td>
+</tr>
+<tr>
+<td><code>++</code></td>
+<td>Atomically increments a supported atomic integer.</td>
+</tr>
+<tr>
+<td><code>--</code></td>
+<td>Atomically decrements a supported atomic integer.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="applications-in-robotics">Applications in robotics<a class="headerlink" href="#applications-in-robotics" title="Permanent link">&para;</a></h3>
+<p>Atomic variables are particularly useful for simple shared values such as:</p>
+<ul>
+<li>event counters.</li>
+<li>encoder pulse counters.</li>
+<li>programme termination flags.</li>
+<li>simple task-status indicators.</li>
+</ul>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">stopRequested</span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
+</code></pre></div>
+<p>One thread can request termination using:</p>
+<div class="highlight"><pre><span></span><code><span class="n">stopRequested</span><span class="p">.</span><span class="n">store</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</code></pre></div>
+<p>Another thread can check the flag using:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">stopRequested</span><span class="p">.</span><span class="n">load</span><span class="p">())</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Stop the task.</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="mutexes-versus-atomic-variables">Mutexes versus atomic variables<a class="headerlink" href="#mutexes-versus-atomic-variables" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mutex</th>
+<th>Atomic variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protects a critical section.</td>
+<td>Protects supported operations on an atomic object.</td>
+</tr>
+<tr>
+<td>Can protect multiple related variables together.</td>
+<td>Does not automatically coordinate multiple variables.</td>
+</tr>
+<tr>
+<td>May block while waiting for ownership.</td>
+<td>May be lock-free, depending on the type and implementation.</td>
+</tr>
+<tr>
+<td>Suitable for complex shared-data operations.</td>
+<td>Suitable for simple shared-data operations.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Atomic variables do not automatically eliminate all race conditions.</p>
+<p>A sequence of individually atomic operations is not necessarily atomic as a whole.</p>
+<p>Furthermore, atomic operations are not guaranteed to be lock-free on every platform.</p>
+</div>
+<h2 id="255-semaphores">2.5.5 Semaphores<a class="headerlink" href="#255-semaphores" title="Permanent link">&para;</a></h2>
+<p>A <strong>semaphore</strong> is a synchronisation mechanism that uses a counter to control access to resources or coordinate concurrent tasks.</p>
+<p>Unlike a mutex, a semaphore does not necessarily provide exclusive ownership. It can allow multiple tasks to access a limited number of available resources.</p>
+<h3 id="types-of-semaphores">Types of semaphores<a class="headerlink" href="#types-of-semaphores" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binary semaphore</td>
+<td>Has a maximum permit count of one.</td>
+</tr>
+<tr>
+<td>Counting semaphore</td>
+<td>Maintains a count of available permits.</td>
+</tr>
+</tbody>
+</table>
+<p>A binary semaphore can be used to signal an event between tasks, whereas a counting semaphore can manage multiple available resources.</p>
+<h3 id="semaphore-operations">Semaphore operations<a class="headerlink" href="#semaphore-operations" title="Permanent link">&para;</a></h3>
+<p>Two fundamental semaphore operations were originally introduced by Edsger Dijkstra:</p>
+<table>
+<thead>
+<tr>
+<th>Classical notation</th>
+<th>Modern terminology</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P()</code></td>
+<td>Wait / Acquire</td>
+<td>Acquires a permit, waiting if none is available.</td>
+</tr>
+<tr>
+<td><code>V()</code></td>
+<td>Signal / Release</td>
+<td>Releases a permit and may wake a waiting task.</td>
+</tr>
+</tbody>
+</table>
+<p>These operations are atomic.</p>
+<h3 id="example-producerconsumer-problem">Example: Producer–consumer problem<a class="headerlink" href="#example-producerconsumer-problem" title="Permanent link">&para;</a></h3>
+<p>Consider a robotic system in which:</p>
+<ul>
+<li>A sensor task produces measurements.</li>
+<li>A processing task consumes measurements.</li>
+<li>A shared buffer temporarily stores the measurements.</li>
+</ul>
+<p>The sensor task must not insert measurements when the buffer is full, and the processing task must not retrieve measurements when the buffer is empty.</p>
+<p>For a buffer with a capacity of <span class="arithmatex">\(n\)</span> measurements, two counting semaphores can be used:</p>
+<table>
+<thead>
+<tr>
+<th>Semaphore</th>
+<th style="text-align: right;">Initial value</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>empty</code></td>
+<td style="text-align: right;"><span class="arithmatex">\(n\)</span></td>
+<td>Number of available empty slots.</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td style="text-align: right;">0</td>
+<td>Number of available measurements.</td>
+</tr>
+</tbody>
+</table>
+<p>A mutex is additionally used to protect the shared buffer.</p>
+<p><img alt="Producer–consumer synchronisation" src="../m2-images/figure-2.5.4-semaphore.svg" /></p>
+<p><em>Figure 2.5.4: Producer–consumer coordination using counting semaphores and a mutex.</em></p>
+<p>The following pseudocode illustrates the operating principle.</p>
+<p><strong>Producer:</strong></p>
+<div class="highlight"><pre><span></span><code>while running:
+
+    P(empty)
+
+    lock(mutex)
+        Insert measurement into buffer
+    unlock(mutex)
+
+    V(full)
+</code></pre></div>
+<p><strong>Consumer:</strong></p>
+<div class="highlight"><pre><span></span><code>while running:
+
+    P(full)
+
+    lock(mutex)
+        Retrieve measurement from buffer
+    unlock(mutex)
+
+    V(empty)
+</code></pre></div>
+<p>The producer first reserves an empty slot and then inserts a measurement.</p>
+<p>The consumer first reserves an available measurement and then retrieves it.</p>
+<h3 id="mutexes-versus-semaphores">Mutexes versus semaphores<a class="headerlink" href="#mutexes-versus-semaphores" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mutex</th>
+<th>Semaphore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provides exclusive ownership.</td>
+<td>Controls access using permits.</td>
+</tr>
+<tr>
+<td>Protects a critical section.</td>
+<td>Coordinates resource availability or events.</td>
+</tr>
+<tr>
+<td>Must be unlocked by its owning thread.</td>
+<td>A permit may be released by another thread.</td>
+</tr>
+<tr>
+<td>Typically allows one owner at a time.</td>
+<td>Can allow multiple tasks to acquire permits.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Semaphores in C++</p>
+<p>The standard C++ semaphore classes, <code>std::binary_semaphore</code> and <code>std::counting_semaphore</code>, were introduced in C++20.</p>
+<p>Since this course uses C++17, semaphores are introduced at a conceptual level.</p>
+<p>Similar producer–consumer coordination can be implemented using mutexes and condition variables.</p>
+<p>Semaphores are also commonly provided by real-time operating systems such as FreeRTOS.</p>
+</div>
+<h2 id="256-condition-variables">2.5.6 Condition variables<a class="headerlink" href="#256-condition-variables" title="Permanent link">&para;</a></h2>
+<p>A <strong>condition variable</strong> allows a thread to wait until a particular condition is satisfied (<a href="https://en.cppreference.com/w/cpp/thread/condition_variable.html">Read more: cppreference. <em>std::condition_variable.</em></a>).</p>
+<p>Consider a sensor-processing task that must wait until a new measurement becomes available.</p>
+<p>One possible approach is to repeatedly check whether new data is available:</p>
+<div class="highlight"><pre><span></span><code><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">dataReady</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Keep checking.</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>This approach is known as <strong>busy waiting</strong>.</p>
+<p>Busy waiting can unnecessarily consume processor resources. Furthermore, if <code>dataReady</code> is an ordinary shared variable accessed without synchronisation, the programme may contain a data race.</p>
+<p>A condition variable allows a thread to block while waiting instead of continuously checking the condition.</p>
+<h3 id="condition-variable-operations">Condition variable operations<a class="headerlink" href="#condition-variable-operations" title="Permanent link">&para;</a></h3>
+<p>The C++ standard library provides <code>std::condition_variable</code> through the <code>&lt;condition_variable&gt;</code> header.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wait()</code></td>
+<td>Blocks a thread until it is notified and the required condition is satisfied when a predicate is supplied.</td>
+</tr>
+<tr>
+<td><code>notify_one()</code></td>
+<td>Notifies one waiting thread.</td>
+</tr>
+<tr>
+<td><code>notify_all()</code></td>
+<td>Notifies all waiting threads.</td>
+</tr>
+</tbody>
+</table>
+<p>A condition variable is normally used together with a mutex and a shared condition.</p>
+<h3 id="understanding-stdunique_lock">Understanding std::unique_lock<a class="headerlink" href="#understanding-stdunique_lock" title="Permanent link">&para;</a></h3>
+<p>Unlike <code>std::lock_guard</code>, <code>std::unique_lock</code> allows mutex ownership to be temporarily released and reacquired.</p>
+<p>This functionality is necessary when waiting on a condition variable.</p>
+<p>When a thread waits using a condition variable, the associated mutex is released while the thread is blocked and reacquired before the wait operation returns.</p>
+<p><img alt="Condition variable and thread coordination" src="../m2-images/figure-2.5.5-condition-variable.svg" /></p>
+<p><em>Figure 2.5.5: A consumer waits for sensor data while the producer updates the shared data and notifies the waiting thread.</em></p>
+<h3 id="c-example-4-waiting-for-sensor-data">C++ Example 4: Waiting for sensor data<a class="headerlink" href="#c-example-4-waiting-for-sensor-data" title="Permanent link">&para;</a></h3>
+<p>Consider a sensor task that produces a distance measurement and a processing task that waits until the measurement becomes available.</p>
+<p><strong>File:</strong> <code>sensor_notification.cpp</code></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;mutex&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;condition_variable&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;chrono&gt;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="o">::</span><span class="nn">chrono_literals</span><span class="p">;</span>
+
+<span class="kt">double</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">dataReady</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="w"> </span><span class="n">sensorMutex</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">condition_variable</span><span class="w"> </span><span class="n">sensorCondition</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">sensorTask</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Simulate sensor measurement.</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span><span class="mi">500</span><span class="n">ms</span><span class="p">);</span>
+
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">sensorMutex</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.15</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dataReady</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">sensorCondition</span><span class="p">.</span><span class="n">notify_one</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">processingTask</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">measuredDistance</span><span class="p">;</span>
+
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">unique_lock</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">sensorMutex</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">sensorCondition</span><span class="p">.</span><span class="n">wait</span><span class="p">(</span><span class="n">lock</span><span class="p">,</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">dataReady</span><span class="p">;</span>
+<span class="w">        </span><span class="p">});</span>
+
+<span class="w">        </span><span class="n">measuredDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">distance</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Measurement received: "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">measuredDistance</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">measuredDistance</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.2</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Obstacle detected!</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">sensor</span><span class="p">(</span><span class="n">sensorTask</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="n">processing</span><span class="p">(</span><span class="n">processingTask</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">sensor</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+<span class="w">    </span><span class="n">processing</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>Measurement received: 0.15 m
+Obstacle detected!
+</code></pre></div>
+<h3 id="understanding-the-programme_1">Understanding the programme<a class="headerlink" href="#understanding-the-programme_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std::condition_variable sensorCondition;</code></td>
+<td>Creates a condition variable.</td>
+</tr>
+<tr>
+<td><code>dataReady = true;</code></td>
+<td>Indicates that a measurement is available.</td>
+</tr>
+<tr>
+<td><code>std::unique_lock&lt;std::mutex&gt;</code></td>
+<td>Manages mutex ownership during the wait operation.</td>
+</tr>
+<tr>
+<td><code>sensorCondition.wait(...)</code></td>
+<td>Waits until the required condition is satisfied.</td>
+</tr>
+<tr>
+<td><code>sensorCondition.notify_one()</code></td>
+<td>Notifies a waiting thread.</td>
+</tr>
+</tbody>
+</table>
+<p>The following expression is called a <strong>lambda expression</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dataReady</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A lambda expression is a small unnamed function.</p>
+<p>In this example, it returns the value of <code>dataReady</code> and acts as the condition that must be satisfied before the processing task can continue.</p>
+<p>This condition-checking function is also known as a <strong>predicate</strong>.</p>
+<h3 id="why-is-the-predicate-necessary">Why is the predicate necessary?<a class="headerlink" href="#why-is-the-predicate-necessary" title="Permanent link">&para;</a></h3>
+<p>A waiting thread may occasionally wake without receiving a corresponding notification. This is known as a <strong>spurious wake-up</strong>.</p>
+<p>A notification also does not necessarily mean that the required condition is still satisfied.</p>
+<p>The predicate ensures that the thread continues only when <code>dataReady</code> is true.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>A condition variable does not store notifications as semaphore permits.</p>
+<p>The shared condition must be checked and updated using appropriate synchronisation.</p>
+<p>In time-critical applications, indefinite waiting may be unacceptable. C++ also provides timed waiting operations such as <code>wait_for()</code> and <code>wait_until()</code>.</p>
+<p>This example demonstrates a single measurement exchange. A continuous producer–consumer application requires additional buffer-management and termination logic.</p>
+</div>
+<h2 id="257-deadlocks">2.5.7 Deadlocks<a class="headerlink" href="#257-deadlocks" title="Permanent link">&para;</a></h2>
+<p>Although mutexes help prevent data races, incorrect use of multiple mutexes can introduce another problem known as <strong>deadlock</strong>.</p>
+<p>A deadlock occurs when two or more tasks are unable to proceed because each is waiting for a resource or event that another blocked task must provide.</p>
+<h3 id="example-circular-waiting">Example: Circular waiting<a class="headerlink" href="#example-circular-waiting" title="Permanent link">&para;</a></h3>
+<p>Consider two shared resources protected by two mutexes:</p>
+<ul>
+<li><code>motorMutex</code></li>
+<li><code>sensorMutex</code></li>
+</ul>
+<p>Thread A acquires <code>motorMutex</code> and then attempts to acquire <code>sensorMutex</code>.</p>
+<p>At the same time, Thread B acquires <code>sensorMutex</code> and then attempts to acquire <code>motorMutex</code>.</p>
+<p>Neither thread can proceed because each is waiting for the mutex held by the other.</p>
+<p><img alt="Deadlock caused by circular waiting" src="../m2-images/figure-2.5.6-deadlock.svg" /></p>
+<p><em>Figure 2.5.6: Two threads become blocked while waiting for mutexes held by each other.</em></p>
+<p>The following code fragments illustrate the problem.</p>
+<p><strong>Thread A:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="n">motorMutex</span><span class="p">.</span><span class="n">lock</span><span class="p">();</span>
+<span class="n">sensorMutex</span><span class="p">.</span><span class="n">lock</span><span class="p">();</span>
+
+<span class="c1">// Access shared resources.</span>
+
+<span class="n">sensorMutex</span><span class="p">.</span><span class="n">unlock</span><span class="p">();</span>
+<span class="n">motorMutex</span><span class="p">.</span><span class="n">unlock</span><span class="p">();</span>
+</code></pre></div>
+<p><strong>Thread B:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="n">sensorMutex</span><span class="p">.</span><span class="n">lock</span><span class="p">();</span>
+<span class="n">motorMutex</span><span class="p">.</span><span class="n">lock</span><span class="p">();</span>
+
+<span class="c1">// Access shared resources.</span>
+
+<span class="n">motorMutex</span><span class="p">.</span><span class="n">unlock</span><span class="p">();</span>
+<span class="n">sensorMutex</span><span class="p">.</span><span class="n">unlock</span><span class="p">();</span>
+</code></pre></div>
+<p>A deadlock may occur if both threads acquire their first mutex before attempting to acquire their second mutex.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>These code fragments deliberately illustrate an incorrect locking strategy.</p>
+<p>A deadlock does not necessarily occur during every execution, but the possibility of deadlock makes the design unsuitable.</p>
+</div>
+<h3 id="conditions-for-deadlock">Conditions for deadlock<a class="headerlink" href="#conditions-for-deadlock" title="Permanent link">&para;</a></h3>
+<p>Four necessary conditions must hold simultaneously for a classical resource deadlock to occur.</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mutual exclusion</td>
+<td>A resource can be held exclusively by one task.</td>
+</tr>
+<tr>
+<td>Hold and wait</td>
+<td>A task holds one resource while waiting for another.</td>
+</tr>
+<tr>
+<td>No preemption</td>
+<td>A resource cannot be forcibly taken away from its owner.</td>
+</tr>
+<tr>
+<td>Circular wait</td>
+<td>Tasks form a circular chain of resource dependencies.</td>
+</tr>
+</tbody>
+</table>
+<p>These are commonly known as the <strong>Coffman conditions</strong>.</p>
+<h3 id="preventing-deadlocks">Preventing deadlocks<a class="headerlink" href="#preventing-deadlocks" title="Permanent link">&para;</a></h3>
+<p>One simple prevention technique is to ensure that all threads acquire multiple mutexes in the same order.</p>
+<p>For example, both threads should acquire <code>motorMutex</code> before acquiring <code>sensorMutex</code>.</p>
+<p>C++17 also provides <code>std::scoped_lock</code>, which can acquire multiple mutexes using a deadlock-avoidance algorithm (<a href="https://en.cppreference.com/w/cpp/thread/scoped_lock.html">Read more: cppreference.<em>std::scoped_lock.</em></a>).</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">scoped_lock</span><span class="w"> </span><span class="nf">lock</span><span class="p">(</span><span class="n">motorMutex</span><span class="p">,</span><span class="w"> </span><span class="n">sensorMutex</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// Access both protected resources.</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Both mutexes are automatically released when the lock object is destroyed.</p>
+<div class="admonition tip">
+<p class="admonition-title">Good locking practices</p>
+<ul>
+<li>Keep critical sections short.</li>
+<li>Avoid acquiring multiple mutexes unnecessarily.</li>
+<li>Use a consistent locking order.</li>
+<li>Prefer automatic locking mechanisms.</li>
+<li>Avoid waiting for another task while holding a mutex that the other task needs.</li>
+</ul>
+</div>
+<h2 id="258-priority-inversion">2.5.8 Priority inversion<a class="headerlink" href="#258-priority-inversion" title="Permanent link">&para;</a></h2>
+<p>In priority-based real-time scheduling, higher-priority tasks are generally expected to execute before lower-priority tasks when both are ready.</p>
+<p>However, shared resources can interfere with this behaviour.</p>
+<p><strong>Priority inversion</strong> occurs when a higher-priority task must wait for a resource held by a lower-priority task.</p>
+<p>Consider three tasks:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor control</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Data logging</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<p>Suppose the data-logging task acquires a mutex protecting a shared resource.</p>
+<p>The following sequence may occur:</p>
+<ol>
+<li>The low-priority data-logging task acquires the mutex.</li>
+<li>The high-priority motor-control task becomes ready and attempts to acquire the same mutex.</li>
+<li>The motor-control task becomes blocked because the mutex is unavailable.</li>
+<li>The medium-priority communication task becomes ready and preempts the data-logging task.</li>
+<li>The motor-control task remains blocked until the data-logging task resumes and releases the mutex.</li>
+</ol>
+<p><img alt="Priority inversion in real-time scheduling" src="../m2-images/figure-2.5.7-priority-inversion.svg" /></p>
+<p><em>Figure 2.5.7: A medium-priority task indirectly delays a high-priority task by preempting the low-priority task that holds the required mutex.</em></p>
+<p>This example assumes a single processor and preemptive priority-based scheduling.</p>
+<h3 id="priority-inheritance">Priority inheritance<a class="headerlink" href="#priority-inheritance" title="Permanent link">&para;</a></h3>
+<p>One common mechanism for reducing the effects of priority inversion is <strong>priority inheritance</strong>.</p>
+<p>With priority inheritance, a lower-priority task holding a resource temporarily inherits the higher priority of a task blocked while waiting for that resource.</p>
+<p>This allows the resource-owning task to execute with an elevated priority, reducing interference from intermediate-priority tasks.</p>
+<p>After releasing the resource, its priority is adjusted according to the applicable priority-inheritance rules.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Priority inheritance reduces certain blocking delays but does not eliminate all blocking or prevent every possible deadline miss.</p>
+<p>The C++ standard does not guarantee priority-inheritance behaviour for <code>std::mutex</code>.</p>
+<p>Such behaviour depends on the underlying operating system and its synchronisation implementation.</p>
+<p>Detailed priority-inheritance and priority-ceiling protocols are beyond the scope of this course.</p>
+</div>
+<h2 id="259-selecting-a-synchronisation-mechanism">2.5.9 Selecting a synchronisation mechanism<a class="headerlink" href="#259-selecting-a-synchronisation-mechanism" title="Permanent link">&para;</a></h2>
+<p>Different synchronisation mechanisms address different types of concurrency problems.</p>
+<p>The appropriate mechanism depends on the shared resource, the required coordination and the timing constraints of the application.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Suitable mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protect an ordinary shared variable</td>
+<td>Mutex</td>
+</tr>
+<tr>
+<td>Automatically manage mutex ownership</td>
+<td><code>std::lock_guard</code></td>
+</tr>
+<tr>
+<td>Protect multiple related variables</td>
+<td>Mutex</td>
+</tr>
+<tr>
+<td>Increment a shared integer counter</td>
+<td><code>std::atomic&lt;int&gt;</code></td>
+</tr>
+<tr>
+<td>Share a simple termination flag</td>
+<td><code>std::atomic&lt;bool&gt;</code></td>
+</tr>
+<tr>
+<td>Wait for new sensor data</td>
+<td>Condition variable</td>
+</tr>
+<tr>
+<td>Manage a limited number of available resources</td>
+<td>Counting semaphore</td>
+</tr>
+<tr>
+<td>Acquire multiple mutexes together</td>
+<td><code>std::scoped_lock</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="applications-in-robotic-systems">Applications in robotic systems<a class="headerlink" href="#applications-in-robotic-systems" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Robotic task</th>
+<th>Synchronisation mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sharing distance and obstacle status</td>
+<td>Mutex</td>
+</tr>
+<tr>
+<td>Counting encoder events</td>
+<td>Atomic counter</td>
+</tr>
+<tr>
+<td>Requesting programme termination</td>
+<td>Atomic flag</td>
+</tr>
+<tr>
+<td>Waiting for a new camera frame</td>
+<td>Condition variable</td>
+</tr>
+<tr>
+<td>Managing available sensor-buffer slots</td>
+<td>Counting semaphore</td>
+</tr>
+<tr>
+<td>Accessing multiple protected resources</td>
+<td><code>std::scoped_lock</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="synchronisation-and-real-time-requirements">Synchronisation and real-time requirements<a class="headerlink" href="#synchronisation-and-real-time-requirements" title="Permanent link">&para;</a></h3>
+<p>Synchronisation mechanisms help ensure functional correctness, but they may also affect task execution times and response times.</p>
+<p>When designing a real-time robotic application, engineers must consider:</p>
+<ul>
+<li>The duration of critical sections.</li>
+<li>The maximum expected waiting duration.</li>
+<li>The possibility of deadlocks.</li>
+<li>The effects of priority inversion.</li>
+<li>The consequences of delayed or unavailable data.</li>
+</ul>
+<p>A synchronisation mechanism should therefore be selected based on both functional and timing requirements.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Thread-safe operation does not automatically imply real-time operation.</p>
+<p>A correctly synchronised task may still miss its deadline due to blocking, scheduling delays or resource contention.</p>
+</div>
+<!--
+## 2.5.10 Check your understanding
+
+1. What are the two main purposes of synchronisation in concurrent programmes?
+
+2. How does a mutex prevent conflicting access to shared data?
+
+3. What is the advantage of using `std::lock_guard` instead of manually calling `lock()` and `unlock()`?
+
+4. Why might a mutex be more appropriate than separate atomic variables when protecting a distance measurement and its associated obstacle status?
+
+5. What is the difference between a binary semaphore and a counting semaphore?
+
+6. How does a condition variable reduce unnecessary processor usage compared with busy waiting?
+
+7. Explain how acquiring two mutexes in different orders can result in a deadlock. How can this problem be prevented?
+
+8. What is priority inversion, and how can priority inheritance reduce its effects?
+
+## References and further reading
+
+[1] Silberschatz, A., Galvin, P. B. and Gagne, G. (2018).
+*Operating System Concepts.*
+10th edition. Wiley.
+Chapters 6–8: Synchronisation Tools, Synchronisation Examples and Deadlocks.
+
+[2] Buttazzo, G. C. (2011).
+*Hard Real-Time Computing Systems: Predictable Scheduling Algorithms and Applications.*
+3rd edition. Springer.
+Chapter 7 — Resource Access Protocols.
+
+[https://doi.org/10.1007/978-1-4614-0676-1](https://doi.org/10.1007/978-1-4614-0676-1)
+
+[3] cppreference.
+*std::mutex.*
+
+[https://en.cppreference.com/w/cpp/thread/mutex.html](https://en.cppreference.com/w/cpp/thread/mutex.html)
+
+[4] cppreference.
+*std::lock_guard.*
+
+[https://en.cppreference.com/w/cpp/thread/lock_guard.html](https://en.cppreference.com/w/cpp/thread/lock_guard.html)
+
+[5] cppreference.
+*std::atomic.*
+
+[https://en.cppreference.com/w/cpp/atomic/atomic.html](https://en.cppreference.com/w/cpp/atomic/atomic.html)
+
+[6] cppreference.
+*std::condition_variable.*
+
+[https://en.cppreference.com/w/cpp/thread/condition_variable.html](https://en.cppreference.com/w/cpp/thread/condition_variable.html)
+
+[7] cppreference.
+*std::scoped_lock.*
+
+[https://en.cppreference.com/w/cpp/thread/scoped_lock.html](https://en.cppreference.com/w/cpp/thread/scoped_lock.html)
+
+[8] Sha, L., Rajkumar, R. and Lehoczky, J. P. (1990).
+Priority Inheritance Protocols: An Approach to Real-Time Synchronization.
+*IEEE Transactions on Computers*, 39(9), pp. 1175–1185.
+
+[https://doi.org/10.1109/12.57058](https://doi.org/10.1109/12.57058)
+
+### Additional recommended reading
+
+Williams, A. (2019).
+*C++ Concurrency in Action.*
+2nd edition. Manning Publications.
+
+- Chapter 3 — Sharing data between threads.
+- Chapter 4 — Synchronizing concurrent operations.
+
+[https://www.manning.com/books/c-plus-plus-concurrency-in-action-second-edition](https://www.manning.com/books/c-plus-plus-concurrency-in-action-second-edition)
+
+-->
+
+<p><a href="../04-shared-data/">Previous: 2.4 Shared Data and Race Conditions</a> |
+<a href="../lab-2/">Lab 2: Concurrent Robot Tasks</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/password.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

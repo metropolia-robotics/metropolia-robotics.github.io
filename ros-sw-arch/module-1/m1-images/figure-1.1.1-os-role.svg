@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="title desc"><title id="title">The role of the operating system</title><desc id="desc">Applications use common OS services to access computing resources.</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/></marker></defs><rect width="1000" height="440" rx="16" fill="#101827"/>
+<text x="500" y="36" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#e2e8f0">The role of the operating system</text>
+<text x="500" y="62" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a8b8ce">Applications use common OS services to access computing resources.</text>
+<rect x="55" y="92" width="270" height="60" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="190.0" y="128.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Sensor acquisition</text>
+<line x1="190" y1="156" x2="190" y2="197" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="365" y="92" width="270" height="60" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="500.0" y="128.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Obstacle detection</text>
+<line x1="500" y1="156" x2="500" y2="197" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="675" y="92" width="270" height="60" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="810.0" y="128.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Robot diagnostics</text>
+<line x1="810" y1="156" x2="810" y2="197" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="55" y="202" width="890" height="90" rx="10" fill="#153b40" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="500.0" y="241.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Operating system</text>
+<text x="500.0" y="264.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Processor • memory • device access • files • networking</text>
+<line x1="190" y1="297" x2="190" y2="338" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="55" y="343" width="270" height="60" rx="10" fill="#3b2d27" stroke="#f59e0b" stroke-width="1.6"/>
+<text x="190.0" y="379.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">CPU and RAM</text>
+<line x1="500" y1="297" x2="500" y2="338" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="365" y="343" width="270" height="60" rx="10" fill="#3b2d27" stroke="#f59e0b" stroke-width="1.6"/>
+<text x="500.0" y="379.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Storage</text>
+<line x1="810" y1="297" x2="810" y2="338" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="675" y="343" width="270" height="60" rx="10" fill="#3b2d27" stroke="#f59e0b" stroke-width="1.6"/>
+<text x="810.0" y="379.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Hardware interfaces</text>
+</svg>

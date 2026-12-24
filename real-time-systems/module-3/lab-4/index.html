@@ -1,0 +1,3412 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning resources for robotics engineering">
+      
+      
+      
+        <link rel="canonical" href="https://metropolia-robotics.github.io/metropolia-robotics/real-time-systems/module-3/lab-4/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Lab 4: Integrated Time-critical Robotic Application - Robotics Learning Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lab-4-integrated-time-critical-robotic-application" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Robotics Learning Hub" class="md-header__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Robotics Learning Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lab 4: Integrated Time-critical Robotic Application
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Robotics Learning Hub" class="md-nav__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Robotics Learning Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Courses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-time Systems in Robotics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-time Systems in Robotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_2" id="__nav_2_1_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/02-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/03-real-time-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Real-time Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/04-timing-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Timing Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/05-operating-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-2/01-sequential-concurrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Sequential and Concurrent Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-2/02-multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Multithreading in C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-2/03-periodic-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Periodic Tasks and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-2/04-shared-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-2/05-synchronisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-2/lab-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Concurrent Robot Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-2/lab-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ros-sw-arch/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Operating Systems and Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Operating Systems and Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ros-sw-arch/module-0/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0 - Develpment Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_1" id="__nav_2_1_2_2_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 0 - Develpment Environment Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.1-environment-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1 Environment Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.2-native-ubuntu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2 Native Ubuntu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.3-ubuntu-wsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.3 Ubuntu WSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.4-ubuntu-vm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4 Ubunt VM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.5-ubuntu-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5 Ubuntu Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.6-programming-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6 Programming Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.7-ros2-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7 ROS 2 Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.8-ros2-development-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.8 ROS2 Development Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.9-visualisation-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.9 Visualisation & Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.10-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.10 Verification & Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ros-sw-arch/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_2" id="__nav_2_1_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.1-introduction-to-operating-systems.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction to OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.2-operating-systems-in-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 OS in Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.3-linux-foundations.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Linux Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.4-software-execution-and-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Software Execution & Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.5-networking-fundamentals-for-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Networking Fundamentals for Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.6-robotics-development-environment.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 Robotics Software Development Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/lab-1a-linux-terminal-filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1A - Linux Terminal and Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/lab-1b-processes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1B - Processes and Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ros-sw-arch/module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Robotics Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_3" id="__nav_2_1_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Robotics Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-2/2.1-introduction-to-software-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction to Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Software Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Software Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Learning objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-application-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Application description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-system-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. System requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. System requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-task-timing-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Task timing requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Functional requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-simulated-sensor-measurements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Simulated sensor measurements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-execution-duration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Execution duration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-milestone-1-system-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Milestone 1 —&gt; System design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Milestone 1 —&gt; System design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-11-identify-the-shared-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 1.1: Identify the shared data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-12-define-the-synchronisation-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 1.2: Define the synchronisation strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-13-design-the-control-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 1.3: Design the control algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-deliverables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone deliverables
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-milestone-2-system-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Milestone 2 —&gt; System integration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Milestone 2 —&gt; System integration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-21-implement-the-distance-sensing-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 2.1: Implement the distance-sensing task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-22-implement-the-motor-control-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 2.2: Implement the motor-control task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-23-implement-the-actuator-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 2.3: Implement the actuator task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-24-implement-the-system-monitoring-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 2.4: Implement the system-monitoring task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-25-integrate-the-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 2.5: Integrate the application
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-completion-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-milestone-3-timing-monitoring-and-fault-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Milestone 3 —&gt; Timing monitoring and fault handling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Milestone 3 —&gt; Timing monitoring and fault handling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-31-implement-timing-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 3.1: Implement timing monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-32-implement-stale-data-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 3.2: Implement stale-data handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-33-implement-period-overrun-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 3.3: Implement period-overrun handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-34-implement-a-basic-timing-fault-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 3.4: Implement a basic timing-fault response
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-completion-criteria_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-milestone-4-testing-and-evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Milestone 4 —&gt; Testing and evaluation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Milestone 4 —&gt; Testing and evaluation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-41-define-the-test-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 4.1: Define the test scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-42-verify-functional-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 4.2: Verify functional behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-43-compare-timing-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 4.3: Compare timing performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-44-evaluate-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task 4.4: Evaluate the results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#milestone-completion-criteria_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Milestone completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-submission-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Submission requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Submission requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-source-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Source code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-technical-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Technical report
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-use-of-artificial-intelligence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Use of artificial intelligence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-application-demonstration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Application demonstration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-completion-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Completion checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lab-4-integrated-time-critical-robotic-application">Lab 4: Integrated Time-critical Robotic Application<a class="headerlink" href="#lab-4-integrated-time-critical-robotic-application" title="Permanent link">&para;</a></h1>
+<p><strong>Estimated workload:</strong> 16 hours</p>
+<p><strong>Programming language:</strong> C++17</p>
+<p><strong>Prerequisites:</strong> Modules 1–3 and Labs 1–3</p>
+<p><strong>Hardware requirements:</strong> None</p>
+<h2 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">&para;</a></h2>
+<p>Throughout this course, you have investigated real-time system fundamentals, periodic task scheduling, concurrent programming, shared-data management and synchronisation mechanisms.</p>
+<p>In this final laboratory exercise, you will combine these concepts to develop an integrated time-critical robotic application.</p>
+<p>The application represents a simulated mobile robot capable of detecting obstacles, determining motor commands and monitoring its timing behaviour.</p>
+<p>Unlike the previous laboratory exercises, this assignment requires you to design and integrate the individual components into a complete application.</p>
+<p>You are encouraged to reuse and improve your implementations from Labs 2 and 3.</p>
+<h2 id="2-learning-objectives">2. Learning objectives<a class="headerlink" href="#2-learning-objectives" title="Permanent link">&para;</a></h2>
+<p>After completing this assignment, you should be able to:</p>
+<ul>
+<li>Design a robotic application consisting of concurrent periodic tasks.</li>
+<li>Integrate sensing, control and simulated actuation.</li>
+<li>Implement safe shared-data exchange between concurrent tasks.</li>
+<li>Monitor task timing and sensor-data freshness.</li>
+<li>Detect and handle selected timing failures.</li>
+<li>Evaluate the functional and timing behaviour of a robotic application.</li>
+</ul>
+<h2 id="3-application-description">3. Application description<a class="headerlink" href="#3-application-description" title="Permanent link">&para;</a></h2>
+<p>Consider a mobile robot moving through an environment containing obstacles.</p>
+<p>The robot periodically acquires distance measurements and determines whether it should continue moving or stop.</p>
+<p>The application consists of four concurrent tasks:</p>
+<ul>
+<li>Distance-sensing task.</li>
+<li>Motor-control task.</li>
+<li>Actuator task.</li>
+<li>System-monitoring task.</li>
+</ul>
+<p><img alt="Integrated robotic application architecture" src="../m3-images/figure-lab-4.1-system-architecture.svg" /></p>
+<p><em>Figure Lab 4.1: Architecture of the integrated time-critical robotic application.</em></p>
+<p>The sensor task produces distance measurements.</p>
+<p>The control task processes the available sensor information and determines the appropriate motor command.</p>
+<p>The actuator task retrieves and applies the motor command.</p>
+<p>The monitoring task displays the current system status.</p>
+<p>All sensing and actuation operations are simulated.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This assignment focuses on software architecture, concurrent programming and timing behaviour.</p>
+<p>Physical robot construction, navigation, motor-driver programming and ROS integration are outside the scope of this assignment.</p>
+</div>
+<h2 id="4-system-requirements">4. System requirements<a class="headerlink" href="#4-system-requirements" title="Permanent link">&para;</a></h2>
+<h3 id="41-task-timing-requirements">4.1 Task timing requirements<a class="headerlink" href="#41-task-timing-requirements" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th style="text-align: right;">Period</th>
+<th style="text-align: right;">Relative deadline</th>
+<th style="text-align: right;">Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance sensing</td>
+<td style="text-align: right;">50 ms</td>
+<td style="text-align: right;">50 ms</td>
+<td style="text-align: right;">20 Hz</td>
+</tr>
+<tr>
+<td>Motor control</td>
+<td style="text-align: right;">20 ms</td>
+<td style="text-align: right;">20 ms</td>
+<td style="text-align: right;">50 Hz</td>
+</tr>
+<tr>
+<td>Actuator</td>
+<td style="text-align: right;">10 ms</td>
+<td style="text-align: right;">10 ms</td>
+<td style="text-align: right;">100 Hz</td>
+</tr>
+<tr>
+<td>System monitoring</td>
+<td style="text-align: right;">200 ms</td>
+<td style="text-align: right;">200 ms</td>
+<td style="text-align: right;">5 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>All four tasks must use absolute periodic release schedules.</p>
+<h3 id="42-functional-requirements">4.2 Functional requirements<a class="headerlink" href="#42-functional-requirements" title="Permanent link">&para;</a></h3>
+<p>The robot must determine its motor command according to the following conditions.</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Motor command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No valid sensor measurement</td>
+<td>STOP</td>
+</tr>
+<tr>
+<td>Sensor-data age exceeds 100 ms</td>
+<td>STOP</td>
+</tr>
+<tr>
+<td>Distance is less than or equal to 0.2 m</td>
+<td>STOP</td>
+</tr>
+<tr>
+<td>Distance is greater than 0.2 m and data is valid and fresh</td>
+<td>MOVE</td>
+</tr>
+</tbody>
+</table>
+<p>The initial requested and applied motor commands must be STOP.</p>
+<h3 id="43-simulated-sensor-measurements">4.3 Simulated sensor measurements<a class="headerlink" href="#43-simulated-sensor-measurements" title="Permanent link">&para;</a></h3>
+<p>Use the following repeating sequence of distance measurements:</p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">measurements</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="mf">1.00</span><span class="p">,</span><span class="w"> </span><span class="mf">0.80</span><span class="p">,</span><span class="w"> </span><span class="mf">0.60</span><span class="p">,</span><span class="w"> </span><span class="mf">0.40</span><span class="p">,</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span>
+<span class="w">    </span><span class="mf">0.15</span><span class="p">,</span><span class="w"> </span><span class="mf">0.10</span><span class="p">,</span><span class="w"> </span><span class="mf">0.30</span><span class="p">,</span><span class="w"> </span><span class="mf">0.50</span><span class="p">,</span><span class="w"> </span><span class="mf">0.80</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>All measurements are expressed in metres.</p>
+<p>Each measurement represents the simulated distance between the robot and an obstacle.</p>
+<h3 id="44-execution-duration">4.4 Execution duration<a class="headerlink" href="#44-execution-duration" title="Permanent link">&para;</a></h3>
+<p>Use a common intended starting time for all four periodic tasks.</p>
+<p>The application should operate for approximately 10 seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th style="text-align: right;">Number of scheduled instances</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance sensing</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr>
+<td>Motor control</td>
+<td style="text-align: right;">500</td>
+</tr>
+<tr>
+<td>Actuator</td>
+<td style="text-align: right;">1000</td>
+</tr>
+<tr>
+<td>System monitoring</td>
+<td style="text-align: right;">50</td>
+</tr>
+</tbody>
+</table>
+<p>Skipped instances must be included in the number of scheduled instances.</p>
+<p>All worker threads must terminate correctly and be joined before the programme exits.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The specified timing requirements and obstacle threshold are illustrative values for a simulated application.</p>
+<p>They do not constitute validated safety requirements for a physical mobile robot.</p>
+</div>
+<h2 id="5-milestone-1-system-design">5. Milestone 1 —&gt; System design<a class="headerlink" href="#5-milestone-1-system-design" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 2 hours</p>
+<h3 id="objective">Objective<a class="headerlink" href="#objective" title="Permanent link">&para;</a></h3>
+<p>Design the software architecture and identify the information exchanged between concurrent tasks.</p>
+<h3 id="task-11-identify-the-shared-data">Task 1.1: Identify the shared data<a class="headerlink" href="#task-11-identify-the-shared-data" title="Permanent link">&para;</a></h3>
+<p>Determine which information must be exchanged between the four tasks.</p>
+<p>The application should maintain at least the following shared information:</p>
+<table>
+<thead>
+<tr>
+<th>Information</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance</td>
+<td>Most recent sensor measurement</td>
+</tr>
+<tr>
+<td>Sensor timestamp</td>
+<td>Time at which the measurement was acquired</td>
+</tr>
+<tr>
+<td>Sensor validity</td>
+<td>Indicates whether a valid measurement is available</td>
+</tr>
+<tr>
+<td>Requested motor command</td>
+<td>Command generated by the control task</td>
+</tr>
+<tr>
+<td>Applied motor command</td>
+<td>Command applied by the actuator task</td>
+</tr>
+</tbody>
+</table>
+<h3 id="task-12-define-the-synchronisation-strategy">Task 1.2: Define the synchronisation strategy<a class="headerlink" href="#task-12-define-the-synchronisation-strategy" title="Permanent link">&para;</a></h3>
+<p>Determine:</p>
+<ul>
+<li>Which tasks produce and consume each shared variable.</li>
+<li>Which related variables must be protected together.</li>
+<li>Which mutexes or atomic variables are required.</li>
+<li>Where the critical sections should begin and end.</li>
+</ul>
+<h3 id="task-13-design-the-control-algorithm">Task 1.3: Design the control algorithm<a class="headerlink" href="#task-13-design-the-control-algorithm" title="Permanent link">&para;</a></h3>
+<p>Develop a flowchart or pseudocode describing the decision-making process of the motor-control task.</p>
+<p>The algorithm must consider sensor validity, sensor-data age and obstacle distance.</p>
+<p>You may adapt the control algorithm introduced in Chapter 3.1.</p>
+<h3 id="milestone-deliverables">Milestone deliverables<a class="headerlink" href="#milestone-deliverables" title="Permanent link">&para;</a></h3>
+<ul>
+<li>One system architecture diagram.</li>
+<li>One controller flowchart or pseudocode description.</li>
+<li>A short table identifying shared resources and their synchronisation mechanisms.</li>
+</ul>
+<p>Keep the design documentation concise.</p>
+<h2 id="6-milestone-2-system-integration">6. Milestone 2 —&gt; System integration<a class="headerlink" href="#6-milestone-2-system-integration" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 6 hours</p>
+<h3 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Permanent link">&para;</a></h3>
+<p>Implement the four concurrent periodic tasks and integrate them into a functional robotic application.</p>
+<h3 id="task-21-implement-the-distance-sensing-task">Task 2.1: Implement the distance-sensing task<a class="headerlink" href="#task-21-implement-the-distance-sensing-task" title="Permanent link">&para;</a></h3>
+<p>The distance-sensing task must:</p>
+<ul>
+<li>Execute with a period of 50 ms.</li>
+<li>Retrieve the next simulated distance measurement.</li>
+<li>Record the measurement acquisition time using <code>std::chrono::steady_clock</code>.</li>
+<li>Update the shared distance, timestamp and validity information together.</li>
+<li>Repeat the measurement sequence throughout the application execution.</li>
+</ul>
+<p>Use a mutex to protect related sensor information.</p>
+<h3 id="task-22-implement-the-motor-control-task">Task 2.2: Implement the motor-control task<a class="headerlink" href="#task-22-implement-the-motor-control-task" title="Permanent link">&para;</a></h3>
+<p>The motor-control task must:</p>
+<ul>
+<li>Execute with a period of 20 ms.</li>
+<li>Retrieve a consistent local copy of the sensor information.</li>
+<li>Check whether a valid measurement is available.</li>
+<li>Calculate the age of the measurement.</li>
+<li>Determine the appropriate motor command.</li>
+<li>Publish the requested motor command.</li>
+</ul>
+<p>Use the functional requirements specified in Section 4.2.</p>
+<p>The sensor mutex must be released before performing the control calculations.</p>
+<h3 id="task-23-implement-the-actuator-task">Task 2.3: Implement the actuator task<a class="headerlink" href="#task-23-implement-the-actuator-task" title="Permanent link">&para;</a></h3>
+<p>The actuator task must:</p>
+<ul>
+<li>Execute with a period of 10 ms.</li>
+<li>Retrieve the requested motor command.</li>
+<li>Apply the command in the simulated application.</li>
+<li>Update the applied motor-command information.</li>
+</ul>
+<p>For this application, applying a motor command means updating the simulated actuator state.</p>
+<p>No physical motor operation is required.</p>
+<p>The actuator task should not perform console output during every instance.</p>
+<h3 id="task-24-implement-the-system-monitoring-task">Task 2.4: Implement the system-monitoring task<a class="headerlink" href="#task-24-implement-the-system-monitoring-task" title="Permanent link">&para;</a></h3>
+<p>The monitoring task must:</p>
+<ul>
+<li>Execute with a period of 200 ms.</li>
+<li>Retrieve the current sensor information.</li>
+<li>Retrieve the requested and applied motor commands.</li>
+<li>Display the current system status.</li>
+</ul>
+<p>An example output format is:</p>
+<div class="highlight"><pre><span></span><code>Time:  200 ms | Distance: 0.40 m | Age:  2 ms | Requested: MOVE | Applied: MOVE
+Time:  400 ms | Distance: 0.30 m | Age:  1 ms | Requested: MOVE | Applied: MOVE
+Time:  600 ms | Distance: 0.60 m | Age:  3 ms | Requested: MOVE | Applied: MOVE
+</code></pre></div>
+<p>The actual output will depend on the execution order and timing of the tasks.</p>
+<p>The displayed values may originate from different task instances.</p>
+<h3 id="task-25-integrate-the-application">Task 2.5: Integrate the application<a class="headerlink" href="#task-25-integrate-the-application" title="Permanent link">&para;</a></h3>
+<p>Inside <code>main()</code>:</p>
+<ol>
+<li>Initialise the shared system information.</li>
+<li>Establish a common intended starting time.</li>
+<li>Create all four worker threads.</li>
+<li>Allow the tasks to execute concurrently.</li>
+<li>Join all worker threads.</li>
+<li>Display a final application summary.</li>
+</ol>
+<p>Ensure that all conflicting accesses to shared information are appropriately synchronised.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Keep critical sections short.</p>
+<p>Do not hold a mutex while waiting for the next periodic release, performing unnecessary calculations or displaying information.</p>
+</div>
+<h3 id="milestone-completion-criteria">Milestone completion criteria<a class="headerlink" href="#milestone-completion-criteria" title="Permanent link">&para;</a></h3>
+<ul>
+<li>All four tasks execute concurrently.</li>
+<li>Absolute periodic release schedules are implemented.</li>
+<li>Sensor information is exchanged safely.</li>
+<li>Sensor-data freshness is evaluated.</li>
+<li>Requested and applied motor commands are maintained correctly.</li>
+<li>The robot responds appropriately to the simulated distance measurements.</li>
+<li>All worker threads terminate correctly.</li>
+</ul>
+<h2 id="7-milestone-3-timing-monitoring-and-fault-handling">7. Milestone 3 —&gt; Timing monitoring and fault handling<a class="headerlink" href="#7-milestone-3-timing-monitoring-and-fault-handling" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 4 hours</p>
+<h3 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Permanent link">&para;</a></h3>
+<p>Extend the application with timing measurements and basic mechanisms for detecting and handling timing failures.</p>
+<h3 id="task-31-implement-timing-monitoring">Task 3.1: Implement timing monitoring<a class="headerlink" href="#task-31-implement-timing-monitoring" title="Permanent link">&para;</a></h3>
+<p>Extend the motor-control task to record:</p>
+<ul>
+<li>Actual task start times.</li>
+<li>Actual periods between consecutive task starts.</li>
+<li>Response times.</li>
+<li>Deadline misses.</li>
+<li>Skipped task instances.</li>
+</ul>
+<p>Use the timing-measurement techniques introduced in Labs 1–3.</p>
+<p>At the end of the application, calculate and display:</p>
+<table>
+<thead>
+<tr>
+<th>Performance indicator</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of scheduled instances</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Number of executed instances</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Number of skipped instances</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Average actual period</td>
+<td>ms</td>
+</tr>
+<tr>
+<td>Maximum absolute period deviation</td>
+<td>ms</td>
+</tr>
+<tr>
+<td>Average response time</td>
+<td>ms</td>
+</tr>
+<tr>
+<td>Maximum observed response time</td>
+<td>ms</td>
+</tr>
+<tr>
+<td>Number of executed instances missing deadlines</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Executed-instance deadline miss ratio</td>
+<td>%</td>
+</tr>
+</tbody>
+</table>
+<p>Detailed timing statistics are required only for the motor-control task.</p>
+<p>Store the timing measurements locally within the motor-control task and process them after its periodic execution loop has completed.</p>
+<p>If the task skips scheduled instances, distinguish the longer intervals caused by skipped releases from ordinary period jitter.</p>
+<h3 id="task-32-implement-stale-data-handling">Task 3.2: Implement stale-data handling<a class="headerlink" href="#task-32-implement-stale-data-handling" title="Permanent link">&para;</a></h3>
+<p>The motor-control task must continuously evaluate sensor-data freshness.</p>
+<p>The maximum acceptable sensor-data age is:</p>
+<div class="arithmatex">\[
+A_{\max} = 100\ \text{ms}
+\]</div>
+<p>If the measurement is invalid or its age exceeds this limit, the controller must request STOP.</p>
+<p>Introduce a test condition in which the sensor task temporarily stops publishing new measurements for 250 ms.</p>
+<p>During this interval:</p>
+<ul>
+<li>The previous sensor measurement remains available.</li>
+<li>Its timestamp must not be updated.</li>
+<li>The motor-control task continues executing.</li>
+<li>The controller must detect when the measurement becomes stale.</li>
+<li>The actuator must subsequently apply the STOP command.</li>
+</ul>
+<p>For this simulated application, normal operation may resume when fresh and valid sensor information becomes available.</p>
+<h3 id="task-33-implement-period-overrun-handling">Task 3.3: Implement period-overrun handling<a class="headerlink" href="#task-33-implement-period-overrun-handling" title="Permanent link">&para;</a></h3>
+<p>Introduce an additional simulated operation lasting 45 ms during every 50th scheduled motor-control instance.</p>
+<p>The intended motor-control period remains 20 ms.</p>
+<p>Implement the skip-overdue strategy introduced in Chapter 3.2.</p>
+<p>The motor-control task must:</p>
+<ol>
+<li>Detect whether the executed instance missed its deadline.</li>
+<li>Identify scheduled release times that have already passed.</li>
+<li>Skip the corresponding overdue instances.</li>
+<li>Resume execution according to the original release schedule.</li>
+<li>Record the number of skipped instances.</li>
+</ol>
+<p>Skipped instances and executed instances missing their deadlines must be reported separately.</p>
+<h3 id="task-34-implement-a-basic-timing-fault-response">Task 3.4: Implement a basic timing-fault response<a class="headerlink" href="#task-34-implement-a-basic-timing-fault-response" title="Permanent link">&para;</a></h3>
+<p>If a motor-control instance misses its deadline, the controller must publish a STOP command when the timing failure is detected.</p>
+<p>A subsequent instance may request MOVE again if:</p>
+<ul>
+<li>Valid sensor information is available.</li>
+<li>The sensor information is sufficiently recent.</li>
+<li>No obstacle is detected.</li>
+<li>The subsequent instance satisfies its deadline.</li>
+</ul>
+<p>The requested command must be protected using the appropriate synchronisation mechanism.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A deadline miss detected at task completion cannot prevent the delay that has already occurred.</p>
+<p>This mechanism demonstrates basic timing-fault handling rather than a guaranteed emergency-stop mechanism.</p>
+</div>
+<h3 id="milestone-completion-criteria_1">Milestone completion criteria<a class="headerlink" href="#milestone-completion-criteria_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Motor-control timing measurements are implemented.</li>
+<li>Deadline misses are detected.</li>
+<li>Skipped instances are counted.</li>
+<li>Sensor-data freshness is monitored.</li>
+<li>Stale sensor information results in a STOP request.</li>
+<li>Overdue motor-control instances are skipped.</li>
+<li>A detected motor-control deadline miss results in a STOP request.</li>
+</ul>
+<h2 id="8-milestone-4-testing-and-evaluation">8. Milestone 4 —&gt; Testing and evaluation<a class="headerlink" href="#8-milestone-4-testing-and-evaluation" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 4 hours</p>
+<h3 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Permanent link">&para;</a></h3>
+<p>Evaluate the functional and timing behaviour of the integrated robotic application under normal and degraded operating conditions.</p>
+<h3 id="task-41-define-the-test-scenarios">Task 4.1: Define the test scenarios<a class="headerlink" href="#task-41-define-the-test-scenarios" title="Permanent link">&para;</a></h3>
+<p>Evaluate the application using the following four scenarios.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Scenario</th>
+<th>Test condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Normal operation</td>
+<td>No intentional timing disturbances</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Stale sensor data</td>
+<td>Suspend sensor-data updates for 250 ms</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Motor-control overrun</td>
+<td>Introduce a 45 ms operation during every 50th scheduled control instance</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Background load</td>
+<td>Execute additional computational activities while the application is running</td>
+</tr>
+</tbody>
+</table>
+<p>Introduce only one test condition at a time.</p>
+<p>For Test T2, suspend sensor updates while the robot is in the MOVE state, so that the transition to STOP can be observed.</p>
+<p>For Test T4, you may use an existing computationally demanding application or adapt the background-load implementation from Lab 1.</p>
+<h3 id="task-42-verify-functional-behaviour">Task 4.2: Verify functional behaviour<a class="headerlink" href="#task-42-verify-functional-behaviour" title="Permanent link">&para;</a></h3>
+<p>Complete the following table based on your observations.</p>
+<table>
+<thead>
+<tr>
+<th>Functional requirement</th>
+<th>Expected behaviour</th>
+<th>Observed behaviour</th>
+<th>Pass/Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application initialisation</td>
+<td>Initial motor command is STOP</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Valid distance greater than 0.2 m</td>
+<td>MOVE</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Valid distance less than or equal to 0.2 m</td>
+<td>STOP</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Invalid sensor data</td>
+<td>STOP</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sensor-data age exceeds 100 ms</td>
+<td>STOP</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fresh sensor data becomes available again</td>
+<td>Appropriate command is restored</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Motor-control deadline miss</td>
+<td>STOP requested when detected</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Period overrun</td>
+<td>Overdue instances are skipped</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Record relevant state transitions with timestamps.</p>
+<p>The periodic monitoring output alone may not capture every short-duration STOP command. Additional event records may therefore be necessary.</p>
+<h3 id="task-43-compare-timing-performance">Task 4.3: Compare timing performance<a class="headerlink" href="#task-43-compare-timing-performance" title="Permanent link">&para;</a></h3>
+<p>Complete the following table using your measured motor-control timing results.</p>
+<table>
+<thead>
+<tr>
+<th>Performance indicator</th>
+<th style="text-align: right;">T1</th>
+<th style="text-align: right;">T2</th>
+<th style="text-align: right;">T3</th>
+<th style="text-align: right;">T4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scheduled instances</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Executed instances</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Skipped instances</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Average actual period (ms)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Maximum absolute period deviation (ms)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Average response time (ms)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Maximum response time (ms)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Executed instances missing deadlines</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Executed-instance deadline miss ratio (%)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Calculate the executed-instance deadline miss ratio as:</p>
+<div class="arithmatex">\[
+M =
+\frac{N_{\text{missed}}}
+{N_{\text{executed}}}
+\times 100\%
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\(M\)</span> is the executed-instance deadline miss ratio.</li>
+<li><span class="arithmatex">\(N_{\text{missed}}\)</span> is the number of executed instances missing their deadlines.</li>
+<li><span class="arithmatex">\(N_{\text{executed}}\)</span> is the total number of executed instances.</li>
+</ul>
+<p>Skipped instances are reported separately.</p>
+<h3 id="task-44-evaluate-the-results">Task 4.4: Evaluate the results<a class="headerlink" href="#task-44-evaluate-the-results" title="Permanent link">&para;</a></h3>
+<p>Discuss the following questions briefly:</p>
+<ol>
+<li>
+<p>Did the application behave correctly under normal operating conditions?</p>
+</li>
+<li>
+<p>How did the application respond to stale sensor information?</p>
+</li>
+<li>
+<p>How did intentional motor-control overruns affect the response times and deadline miss ratio?</p>
+</li>
+<li>
+<p>Did the background load influence the timing behaviour?</p>
+</li>
+<li>
+<p>Why do the experimental results not establish hard real-time guarantees?</p>
+</li>
+</ol>
+<p>Support your conclusions using the collected measurements.</p>
+<h3 id="milestone-completion-criteria_2">Milestone completion criteria<a class="headerlink" href="#milestone-completion-criteria_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>All four test scenarios have been evaluated.</li>
+<li>Functional behaviour has been verified.</li>
+<li>Timing measurements have been recorded.</li>
+<li>Normal and degraded operating conditions have been compared.</li>
+<li>The limitations of the implementation have been identified.</li>
+</ul>
+<h2 id="9-submission-requirements">9. Submission requirements<a class="headerlink" href="#9-submission-requirements" title="Permanent link">&para;</a></h2>
+<p>Submit the following:</p>
+<h3 id="91-source-code">9.1 Source code<a class="headerlink" href="#91-source-code" title="Permanent link">&para;</a></h3>
+<p>Submit all C++ source files required to compile and execute the application.</p>
+<p>Include a short <code>README.md</code> file containing:</p>
+<ul>
+<li>Compilation instructions.</li>
+<li>Execution instructions.</li>
+<li>Instructions for activating each test scenario.</li>
+</ul>
+<p>Do not submit compiled executable files.</p>
+<p>You may implement the application in a single C++ source file or organise it into multiple source and header files.</p>
+<h3 id="92-technical-report">9.2 Technical report<a class="headerlink" href="#92-technical-report" title="Permanent link">&para;</a></h3>
+<p>Submit a concise technical report of approximately 3–5 pages, excluding the cover page and appendices.</p>
+<p>The report should contain:</p>
+<ol>
+<li>System architecture and control algorithm.</li>
+<li>Shared-data and synchronisation strategy.</li>
+<li>Functional verification results.</li>
+<li>Timing measurement results.</li>
+<li>Discussion and conclusions.</li>
+</ol>
+<p>Include the diagrams and tables developed during the four milestones.</p>
+<p>There is no need to reproduce theoretical explanations from the course material.</p>
+<h3 id="93-use-of-artificial-intelligence">9.3 Use of artificial intelligence<a class="headerlink" href="#93-use-of-artificial-intelligence" title="Permanent link">&para;</a></h3>
+<p>AI-based tools may be used to clarify concepts, understand compiler errors and assist with debugging.</p>
+<p>If AI-based tools are used, document:</p>
+<ul>
+<li>The purpose for which the tools were used.</li>
+<li>Which parts of the implementation were assisted by AI.</li>
+<li>How the suggested solutions were verified and modified.</li>
+</ul>
+<p>You must understand the submitted implementation and be able to explain and modify it independently.</p>
+<h2 id="10-application-demonstration">10. Application demonstration<a class="headerlink" href="#10-application-demonstration" title="Permanent link">&para;</a></h2>
+<p>During the final demonstration, you should be prepared to:</p>
+<ul>
+<li>Compile and execute your application.</li>
+<li>Demonstrate normal obstacle-response behaviour.</li>
+<li>Demonstrate stale-data handling.</li>
+<li>Demonstrate period-overrun handling.</li>
+<li>Explain your synchronisation strategy.</li>
+<li>Interpret the collected timing measurements.</li>
+<li>Make a small modification to your implementation when requested.</li>
+</ul>
+<p>The demonstration assesses both the functionality of the application and your understanding of the implemented concepts.</p>
+<h2 id="11-completion-checklist">11. Completion checklist<a class="headerlink" href="#11-completion-checklist" title="Permanent link">&para;</a></h2>
+<p>Before submitting your assignment, ensure that:</p>
+<ul>
+<li>[ ] All four periodic tasks are implemented.</li>
+<li>[ ] Absolute periodic release schedules are used.</li>
+<li>[ ] Shared information is appropriately synchronised.</li>
+<li>[ ] Sensor-data freshness is evaluated.</li>
+<li>[ ] Obstacle detection and motor commands operate correctly.</li>
+<li>[ ] Response times and deadline misses are recorded.</li>
+<li>[ ] Overdue motor-control instances are skipped.</li>
+<li>[ ] Timing failures result in appropriate simulated responses.</li>
+<li>[ ] All four test scenarios have been evaluated.</li>
+<li>[ ] All worker threads terminate correctly.</li>
+<li>[ ] The source code and compilation instructions are included.</li>
+<li>[ ] The technical report is complete.</li>
+<li>[ ] You can explain and modify your implementation independently.</li>
+</ul>
+<!--
+## 12. Laboratory summary
+
+In this assignment, you have integrated the fundamental concepts of real-time systems into a complete simulated robotic application.
+
+You have implemented concurrent periodic tasks, synchronised data exchange, sensor-data freshness monitoring, timing measurements and basic fault-handling mechanisms.
+
+You have also evaluated the application under normal and degraded operating conditions.
+
+This completes the practical component of the Real-time Systems in Robotics course.
+-->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/password.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

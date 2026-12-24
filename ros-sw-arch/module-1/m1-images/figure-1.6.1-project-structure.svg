@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="375" viewBox="0 0 1000 375" role="img" aria-labelledby="title desc"><title id="title">Robotics project structure</title><desc id="desc">Separate files by responsibility.</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/></marker></defs><rect width="1000" height="375" rx="16" fill="#101827"/>
+<text x="500" y="36" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#e2e8f0">Robotics project structure</text>
+<text x="500" y="62" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a8b8ce">Separate files by responsibility.</text>
+<rect x="360" y="90" width="280" height="60" rx="10" fill="#153b40" stroke="#2dd4bf" stroke-width="1.7"/>
+<text x="500.0" y="126.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">robot_demo/</text>
+<line x1="500" y1="154" x2="500" y2="183" stroke="#94a3b8" stroke-width="2"/>
+<line x1="140" y1="183" x2="860" y2="183" stroke="#94a3b8" stroke-width="2"/>
+<line x1="140" y1="183" x2="140" y2="217" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="222" width="210" height="77" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.7"/>
+<text x="140.0" y="255.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">src/</text>
+<text x="140.0" y="278.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">obstacle_check.py</text>
+<line x1="380" y1="183" x2="380" y2="217" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="275" y="222" width="210" height="77" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.7"/>
+<text x="380.0" y="255.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">config/</text>
+<text x="380.0" y="278.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">parameters.json</text>
+<line x1="620" y1="183" x2="620" y2="217" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="515" y="222" width="210" height="77" rx="10" fill="#3b2d27" stroke="#f59e0b" stroke-width="1.7"/>
+<text x="620.0" y="255.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">logs/</text>
+<text x="620.0" y="278.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">run.log</text>
+<line x1="860" y1="183" x2="860" y2="217" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="755" y="222" width="210" height="77" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.7"/>
+<text x="860.0" y="255.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">README.md</text>
+<text x="860.0" y="278.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Run instructions</text>
+<text x="500" y="347" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#a8b8ce">Track source, configuration and documentation; usually ignore generated logs.</text>
+</svg>

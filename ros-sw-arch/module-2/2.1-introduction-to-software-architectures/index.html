@@ -1,0 +1,3908 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning resources for robotics engineering">
+      
+      
+      
+        <link rel="canonical" href="https://metropolia-robotics.github.io/metropolia-robotics/ros-sw-arch/module-2/2.1-introduction-to-software-architectures/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../../robotics-sw-prjct/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>2.1 Introduction to Software Architectures - Robotics Learning Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#21-introduction-to-software-architectures" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Robotics Learning Hub" class="md-header__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Robotics Learning Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.1 Introduction to Software Architectures
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Robotics Learning Hub" class="md-nav__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Robotics Learning Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Courses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-time Systems in Robotics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-time Systems in Robotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_2" id="__nav_2_1_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/02-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/03-real-time-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Real-time Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/04-timing-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Timing Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/05-operating-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/lab-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/01-sequential-concurrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Sequential and Concurrent Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/02-multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Multithreading in C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/03-periodic-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Periodic Tasks and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/04-shared-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/05-synchronisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Concurrent Robot Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Operating Systems and Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Operating Systems and Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-0/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0 - Develpment Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_1" id="__nav_2_1_2_2_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 0 - Develpment Environment Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.1-environment-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1 Environment Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.2-native-ubuntu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2 Native Ubuntu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.3-ubuntu-wsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.3 Ubuntu WSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.4-ubuntu-vm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4 Ubunt VM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.5-ubuntu-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5 Ubuntu Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.6-programming-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6 Programming Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.7-ros2-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7 ROS 2 Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.8-ros2-development-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.8 ROS2 Development Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.9-visualisation-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.9 Visualisation & Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.10-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.10 Verification & Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_2" id="__nav_2_1_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.1-introduction-to-operating-systems.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction to OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.2-operating-systems-in-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 OS in Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.3-linux-foundations.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Linux Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.4-software-execution-and-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Software Execution & Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.5-networking-fundamentals-for-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Networking Fundamentals for Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.6-robotics-development-environment.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 Robotics Software Development Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1a-linux-terminal-filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1A - Linux Terminal and Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1b-processes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1B - Processes and Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Robotics Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_3" id="__nav_2_1_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Robotics Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction to Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction to Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#211-what-is-software-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.1 What is software architecture?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#212-system-architecture-software-architecture-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.2 System architecture, software architecture, &amp; implementation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#213-architectural-elements-and-their-relationships" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.3 Architectural elements and their relationships
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.3 Architectural elements and their relationships">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-specifying-an-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: specifying an interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#214-functional-requirements-and-quality-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.4 Functional requirements and quality attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#215-from-a-single-program-to-separated-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.5 From a single program to separated responsibilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.5 From a single program to separated responsibilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparing-the-linux-terminal-and-practice-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparing the Linux terminal and practice directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-implementation-single-flow-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python implementation: single-flow design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-implementation-of-the-same-single-flow-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ implementation of the same single-flow design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-implementation-with-separated-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python implementation with separated responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-implementation-with-separated-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ implementation with separated responsibilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C++ implementation with separated responsibilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-one-function-to-multiple-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From one function to multiple source files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-a-header-file-hpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is a header file (.hpp)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-declaration-definition-and-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Function declaration, definition and call
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-three-files-work-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the three files work together
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-1-create-the-header-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Create the header file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-create-the-implementation-source-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Create the implementation source file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-create-the-application-source-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Create the application source file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-build-and-execute-the-multi-file-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Build and execute the multi-file program
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-verify-that-the-program-behaves-as-before" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Verify that the program behaves as before
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#216-testing-an-architectural-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.6 Testing an architectural decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.6 Testing an architectural decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-tests-of-the-same-decision-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ tests of the same decision interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparison-of-the-two-implementations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison of the two implementations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-programming-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent programming exercise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting-source-files-and-program-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting source files and program execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#217-different-views-of-the-same-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.7 Different views of the same architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#218-operating-systems-software-architecture-ros-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.8 Operating systems, software architecture, &amp; ROS 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#219-summary-and-self-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.9 Summary and self-check
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Software Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Software Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#211-what-is-software-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.1 What is software architecture?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#212-system-architecture-software-architecture-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.2 System architecture, software architecture, &amp; implementation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#213-architectural-elements-and-their-relationships" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.3 Architectural elements and their relationships
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.3 Architectural elements and their relationships">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-specifying-an-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: specifying an interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#214-functional-requirements-and-quality-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.4 Functional requirements and quality attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#215-from-a-single-program-to-separated-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.5 From a single program to separated responsibilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.5 From a single program to separated responsibilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparing-the-linux-terminal-and-practice-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparing the Linux terminal and practice directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-implementation-single-flow-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python implementation: single-flow design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-implementation-of-the-same-single-flow-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ implementation of the same single-flow design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-implementation-with-separated-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python implementation with separated responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-implementation-with-separated-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ implementation with separated responsibilities
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C++ implementation with separated responsibilities">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-one-function-to-multiple-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From one function to multiple source files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-a-header-file-hpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is a header file (.hpp)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-declaration-definition-and-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Function declaration, definition and call
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-three-files-work-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the three files work together
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-1-create-the-header-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Create the header file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-create-the-implementation-source-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Create the implementation source file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-create-the-application-source-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Create the application source file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-build-and-execute-the-multi-file-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Build and execute the multi-file program
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-verify-that-the-program-behaves-as-before" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Verify that the program behaves as before
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#216-testing-an-architectural-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.6 Testing an architectural decision
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.6 Testing an architectural decision">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-tests-of-the-same-decision-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ tests of the same decision interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparison-of-the-two-implementations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison of the two implementations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-programming-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent programming exercise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting-source-files-and-program-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting source files and program execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#217-different-views-of-the-same-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.7 Different views of the same architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#218-operating-systems-software-architecture-ros-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.8 Operating systems, software architecture, &amp; ROS 2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#219-summary-and-self-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.9 Summary and self-check
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="21-introduction-to-software-architectures">2.1 Introduction to Software Architectures<a class="headerlink" href="#21-introduction-to-software-architectures" title="Permanent link">&para;</a></h1>
+<p>A robot may move correctly in a laboratory demonstration but still be difficult to modify, test or troubleshoot. Consider an autonomous car that reads an ultrasonic sensor, decides whether an obstacle is present and issues motor commands. Initially, the entire program may fit into a single source file. When you add a camera, wheel encoders, remote monitoring and navigation, it becomes much more challenging to understand how all the functions interact.</p>
+<p>Software architecture helps us manage this complexity by establishing the main parts of a system, their responsibilities and the ways in which they interact.</p>
+<div class="admonition note">
+<p class="admonition-title">What you need to know before starting</p>
+<p>This chapter builds on variables, conditions, loops, and basic functions from introductory programming. Previous experience of object-oriented programming, C++ header files, multi-file compilation, or ROS 2 programming is not required. We introduce each of these ideas when needed. Classes and objects will be taught from first principles in Chapter 2.2.</p>
+</div>
+<h2 id="211-what-is-software-architecture">2.1.1 What is software architecture?<a class="headerlink" href="#211-what-is-software-architecture" title="Permanent link">&para;</a></h2>
+<p>Software architecture describes the important structures of a software system: its elements, their relevant properties and the relationships between them. It identifies which parts are responsible for particular functions and how those parts depend on or communicate with each other.</p>
+<p>Imagine designing a mobile robot with the following requirements:</p>
+<ul>
+<li>Read distance measurements.</li>
+<li>Determine whether an obstacle is present.</li>
+<li>Select an appropriate movement command.</li>
+<li>Make the command available to a motor controller.</li>
+<li>Record useful diagnostic information.</li>
+</ul>
+<p>Before writing every detail of the application, we should consider how responsibilities are divided.</p>
+<p>For example, one component could acquire sensor measurements, another could decide whether movement is appropriate, and a third could communicate with the motor controller. We also need to define what data they exchange and what happens if a measurement is unavailable.</p>
+<p><img alt="Example software architecture of an obstacle-aware mobile robot" src="../m2-images/figure-2.1.1-robot-components.svg" /></p>
+<p><em>Figure 2.1.1: A conceptual robot software architecture with separate sensor acquisition, decision-making, command output and diagnostics. The arrows show the direction of information flow.</em></p>
+<p>The diagram does not require each component to be a separate program, process, class or hardware device. Components can be implemented in many ways. A process is a running instance of a program, as discussed in Module 1. A class is a C++ language feature used to define a type that can bring data and related operations together; we will learn how to create and use classes in Chapter 2.2. For now, ordinary functions are sufficient.</p>
+<div class="admonition note">
+<p class="admonition-title">Architecture is not a programming language</p>
+<p>The same conceptual architecture could be implemented in C++, Python or a combination of languages. Architecture concerns how the system is organised; the programming language provides the means to implement it. In this chapter we illustrate both languages. From Chapter 2.2, C++ is the primary language.</p>
+</div>
+<h2 id="212-system-architecture-software-architecture-implementation">2.1.2 System architecture, software architecture, &amp; implementation<a class="headerlink" href="#212-system-architecture-software-architecture-implementation" title="Permanent link">&para;</a></h2>
+<p>Several levels of design describe different aspects of a robot.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Main question</th>
+<th>Mobile robot example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System architecture</td>
+<td>How do physical and computational parts work together?</td>
+<td>Sensors, onboard computer, microcontroller, motor drivers and communication links</td>
+</tr>
+<tr>
+<td>Software architecture</td>
+<td>How is the software organised and how do its main elements interact?</td>
+<td>Sensor acquisition, obstacle detection, motion commands and diagnostics</td>
+</tr>
+<tr>
+<td>Detailed software design</td>
+<td>How are individual components implemented and organised internally?</td>
+<td>Classes, functions, data structures and interfaces</td>
+</tr>
+<tr>
+<td>Algorithm</td>
+<td>Which sequence of computational steps solves a problem?</td>
+<td>Compare a distance measurement with a configured threshold</td>
+</tr>
+<tr>
+<td>Implementation</td>
+<td>How is the design expressed and executed in code?</td>
+<td>C++ or Python program implementing the decision</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Levels of design in a robotic system" src="../m2-images/figure-2.1.2-design-levels.svg" /></p>
+<p><em>Figure 2.1.2: Different levels of design answer different questions, from the organisation of the complete robot to the implementation of an individual function.</em></p>
+<p>For example, a distance-threshold algorithm may be written as:</p>
+<div class="highlight"><pre><span></span><code>IF measurement is unavailable
+    SELECT STOP
+ELSE IF measured distance is below threshold
+    SELECT STOP
+ELSE
+    SELECT FORWARD
+END IF
+</code></pre></div>
+<p>This algorithm does not tell us whether the software executes on an Arduino, an Ubuntu computer or within a ROS 2 package. That decision belongs to system deployment and software architecture.</p>
+<p>The algorithm is a simplified educational example and is not sufficient for physical robot safety.</p>
+<h2 id="213-architectural-elements-and-their-relationships">2.1.3 Architectural elements and their relationships<a class="headerlink" href="#213-architectural-elements-and-their-relationships" title="Permanent link">&para;</a></h2>
+<p>A software component is an identifiable part of an application with a defined role. For our mobile robot, possible elements are:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+<th>Example inputs</th>
+<th>Example outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensor acquisition</td>
+<td>Obtain and represent measurements</td>
+<td>Sensor data</td>
+<td>Distance in metres or unavailable status</td>
+</tr>
+<tr>
+<td>Obstacle decision</td>
+<td>Evaluate a measurement</td>
+<td>Distance and threshold</td>
+<td>Simulated movement decision</td>
+</tr>
+<tr>
+<td>Command output</td>
+<td>Communicate or represent the decision</td>
+<td>Movement decision</td>
+<td>Motor-interface command or console output</td>
+</tr>
+<tr>
+<td>Diagnostics</td>
+<td>Record useful information</td>
+<td>Measurements and decisions</td>
+<td>Log entries</td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>responsibility</strong> describes what an element is expected to do.</p>
+<p>An <strong>interface</strong> specifies how another component interacts with the element. In the example, the obstacle-decision component must know how distance is represented, but it does not necessarily need to know whether the measurement came from an ultrasonic sensor or a simulator.</p>
+<p>A <strong>relationship</strong> describes an interaction or dependency, such as a function call, exchanged message or use of a shared library. If component A calls a function provided by B, A depends on the interface provided by B.</p>
+<p>Information-flow arrows and dependency arrows can mean different things. Always label or explain what the arrows in a diagram represent.</p>
+<h3 id="example-specifying-an-interface">Example: specifying an interface<a class="headerlink" href="#example-specifying-an-interface" title="Permanent link">&para;</a></h3>
+<p>Consider the following conceptual interface:</p>
+<div class="highlight"><pre><span></span><code>decide_motion(distance_m, threshold_m) -&gt; decision
+</code></pre></div>
+<p>A minimal description should state:</p>
+<ul>
+<li>distance_m is a distance in metres, or an explicitly represented unavailable reading.</li>
+<li>threshold_m is a positive, finite distance in metres.</li>
+<li>The result is either STOP or FORWARD.</li>
+<li>Invalid or unavailable measurements select STOP in this teaching example.</li>
+</ul>
+<p>A clear interface describes more than just the variable names. It includes the expected units, acceptable values, result and relevant error behaviour. Interfaces and abstraction will be studied in greater depth in Chapter 2.6.</p>
+<h2 id="214-functional-requirements-and-quality-attributes">2.1.4 Functional requirements and quality attributes<a class="headerlink" href="#214-functional-requirements-and-quality-attributes" title="Permanent link">&para;</a></h2>
+<p>When designing a robot application, we must consider both what it does and how well it achieves its objectives.</p>
+<p><strong>Functional requirements</strong> describe behaviour or services that the system must provide. For example, an obstacle-aware application should process a distance measurement and produce a movement decision.</p>
+<p><strong>Quality attributes</strong> describe important characteristics of the system, for example maintainability, testability and performance. Architectural decisions can significantly influence whether quality requirements can be met.</p>
+<table>
+<thead>
+<tr>
+<th>Quality attribute</th>
+<th>Robotics example</th>
+<th>Possible design consideration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maintainability</td>
+<td>Change the obstacle-detection algorithm</td>
+<td>Separate it from motor-interface code</td>
+</tr>
+<tr>
+<td>Testability</td>
+<td>Test perception without connecting hardware</td>
+<td>Provide simulated sensor input</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Handle missing sensor measurements</td>
+<td>Define explicit invalid-data behaviour</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Process camera data at a required rate</td>
+<td>Consider data volume and computational resources</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Replace an ultrasonic sensor with another device</td>
+<td>Use a common measurement interface</td>
+</tr>
+<tr>
+<td>Interoperability</td>
+<td>Connect software on different computers</td>
+<td>Define communication protocols and data formats</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Prevent unauthorised access to functions</td>
+<td>Limit permissions and appropriately control communication</td>
+</tr>
+</tbody>
+</table>
+<p>Quality attributes should be made measurable wherever possible. For example, "the robot should be responsive" is vague. An engineering requirement might specify a response deadline under defined conditions and a procedure for demonstrating compliance. This course does not establish a safety-rated response deadline for a physical robot.</p>
+<p>Architectural decisions often involve trade-offs. Separating a software application into independently communicating processes may improve isolation or flexibility, but can introduce communication overhead and more deployment complexity.</p>
+<div class="admonition important">
+<p class="admonition-title">Safety is a system-level concern</p>
+<p>A well-organised program can make fault handling easier to reason about and test. It does not by itself establish functional safety. Physical robot operation requires an appropriate risk assessment, safety functions and validation of the complete system.</p>
+</div>
+<h2 id="215-from-a-single-program-to-separated-responsibilities">2.1.5 From a single program to separated responsibilities<a class="headerlink" href="#215-from-a-single-program-to-separated-responsibilities" title="Permanent link">&para;</a></h2>
+<p>A simple application can be implemented using a single program. This is often appropriate for a small educational robot. As the application grows, however, mixing sensor access, decision logic, motor-interface commands and diagnostics in one flow can make modification more difficult.</p>
+<p>The following examples use the same simulated measurements, first in Python and then in C++. The purpose is to compare architecture independently of implementation language. C++ is the primary language for subsequent programming chapters.</p>
+<h3 id="preparing-the-linux-terminal-and-practice-directory">Preparing the Linux terminal and practice directory<a class="headerlink" href="#preparing-the-linux-terminal-and-practice-directory" title="Permanent link">&para;</a></h3>
+<p>Open the Ubuntu terminal (or the Ubuntu profile in Windows Terminal if you are using WSL). Do not enter the following commands directly into Windows PowerShell or Command Prompt.</p>
+<p>Check that the required tools are available:</p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>--version
+python3<span class="w"> </span>--version
+g++<span class="w"> </span>--version
+</code></pre></div>
+<p>Nano is a terminal-based text editor, Python 3 runs the Python examples, and g++ compiles the C++ examples. If any of these commands returns <code>command not found</code>, install the required tools in Ubuntu:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nano<span class="w"> </span>python3<span class="w"> </span>build-essential
+</code></pre></div>
+<p>If sudo requests your Ubuntu password, type it and press Enter. No characters appear as you type; this is normal. If asked whether to continue, type <code>y</code> and press Enter. On a managed laboratory computer, ask the instructor if you do not have permission to install software.</p>
+<p>These examples do not require ROS 2, colcon or a ROS 2 workspace.</p>
+<p>Create a new practice directory by entering these commands one at a time and pressing Enter after each:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>~/robotics/module2/chapter2_1
+<span class="nb">cd</span><span class="w"> </span>~/robotics/module2/chapter2_1
+<span class="nb">pwd</span>
+</code></pre></div>
+<ul>
+<li><code>~</code> represents your Linux home directory.</li>
+<li><code>mkdir -p</code> creates the directory and any missing parent directories. It does not erase existing files.</li>
+<li><code>cd</code> changes the current working directory.</li>
+<li><code>pwd</code> prints the current working directory.</li>
+</ul>
+<p>For example, if your Ubuntu username is <code>student</code>, the last command displays:</p>
+<div class="highlight"><pre><span></span><code>/home/student/robotics/module2/chapter2_1
+</code></pre></div>
+<p>Your actual username will be different. Keep all the files for this chapter in this directory. When opening a new terminal later, use the same <code>cd</code> command to return to it.</p>
+<h3 id="python-implementation-single-flow-design">Python implementation: single-flow design<a class="headerlink" href="#python-implementation-single-flow-design" title="Permanent link">&para;</a></h3>
+<p><strong>Step 1: Open the source file in Nano</strong></p>
+<p>Enter the following command at the terminal prompt:</p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>robot_single.py
+</code></pre></div>
+<p>Nano opens the file for editing. If it does not exist yet, Nano starts with an empty editing area; the file is created when you save it. If the file already exists, Nano opens its existing contents.</p>
+<p><strong>Step 2: Enter the Python program</strong></p>
+<p>Copy only the Python code from the following code block, not the surrounding Markdown or terminal commands. Paste it into the Nano editing area (usually Ctrl+Shift+V in an Ubuntu terminal or Windows Terminal, or use the terminal's Paste command). You can also type the program manually.</p>
+<p>Preserve the indentation exactly as shown: Python uses indentation to determine which statements belong inside loops and conditions.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">threshold_m</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="n">measurements_m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">distance_m</span> <span class="ow">in</span> <span class="n">measurements_m</span><span class="p">:</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">distance_m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span>
+            <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">distance_m</span><span class="p">)</span> <span class="ow">or</span> <span class="n">distance_m</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="n">decision</span> <span class="o">=</span> <span class="s2">"STOP"</span>
+    <span class="k">elif</span> <span class="n">distance_m</span> <span class="o">&lt;</span> <span class="n">threshold_m</span><span class="p">:</span>
+        <span class="n">decision</span> <span class="o">=</span> <span class="s2">"STOP"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">decision</span> <span class="o">=</span> <span class="s2">"FORWARD"</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Distance: </span><span class="si">{</span><span class="n">distance_m</span><span class="si">}</span><span class="s2">, command: </span><span class="si">{</span><span class="n">decision</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>Step 3: Save the file and exit Nano</strong></p>
+<ol>
+<li>Press <strong>Ctrl+O</strong> (the letter O) to write the file to disk.</li>
+<li>Nano displays the proposed filename, <code>robot_single.py</code>, at the bottom. Press <strong>Enter</strong> to confirm it.</li>
+<li>Press <strong>Ctrl+X</strong> to exit the editor and return to the terminal prompt.</li>
+</ol>
+<p>At the bottom of Nano, <code>^O</code> means Ctrl+O and <code>^X</code> means Ctrl+X. Hold Ctrl and press the indicated letter; do not type these characters into the source code.</p>
+<p>Check that the file has been saved:</p>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w"> </span>robot_single.py
+cat<span class="w"> </span>robot_single.py
+</code></pre></div>
+<p>The first command lists the file; the second displays its contents without opening an editor.</p>
+<p><strong>Step 4: Run the program</strong></p>
+<p>Enter this at the terminal prompt (not inside Nano):</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>robot_single.py
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>Distance: 0.8, command: FORWARD
+Distance: 0.4, command: STOP
+Distance: None, command: STOP
+Distance: 0.5, command: FORWARD
+Distance: 0.7, command: FORWARD
+</code></pre></div>
+<p><strong>Step 5: Reopen and edit a saved program</strong></p>
+<p>To practise editing, open the same file again:</p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>robot_single.py
+</code></pre></div>
+<p>Use the arrow keys to reach the first measurement, change <code>0.8</code> to <code>0.3</code>, then save with Ctrl+O, Enter and exit with Ctrl+X. Run <code>python3 robot_single.py</code> again. The first command printed by the program should now be STOP.</p>
+<p>Before continuing, reopen the file, restore the original measurement of <code>0.8</code>, save and exit, and run it again to confirm the original output.</p>
+<p>The example treats exactly 0.5 m as FORWARD because the specified comparison is less than the threshold. This is an explicit modelling choice, not a recommended stopping distance for a real robot.</p>
+<h3 id="c-implementation-of-the-same-single-flow-design">C++ implementation of the same single-flow design<a class="headerlink" href="#c-implementation-of-the-same-single-flow-design" title="Permanent link">&para;</a></h3>
+<p><strong>Step 1: Create the C++ source file</strong></p>
+<p>From the same practice directory, open a new file:</p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>robot_single.cpp
+</code></pre></div>
+<p><strong>Step 2: Enter the C++ program</strong></p>
+<p>Copy the following C++ code into the Nano editing area:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">threshold_m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">measurements_m</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.7</span><span class="p">};</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">measurements_m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">decision</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">std</span><span class="o">::</span><span class="n">isfinite</span><span class="p">(</span><span class="n">distance_m</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">distance_m</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">distance_m</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">threshold_m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"FORWARD"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Distance: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">distance_m</span>
+<span class="w">                  </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", command: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">decision</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Step 3: Save and exit</strong></p>
+<p>Press Ctrl+O, Enter and Ctrl+X. Verify that the source file exists with <code>ls -l robot_single.cpp</code>.</p>
+<p><strong>Step 4: Compile the program</strong></p>
+<p>Unlike the Python example, the C++ source code must be compiled before it can be executed. Enter:</p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>robot_single.cpp<span class="w"> </span>-o<span class="w"> </span>robot_single
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Part of the command</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>g++</code></td>
+<td>Starts the C++ compiler.</td>
+</tr>
+<tr>
+<td><code>-std=c++17</code></td>
+<td>Selects the C++17 language standard.</td>
+</tr>
+<tr>
+<td><code>-Wall -Wextra</code></td>
+<td>Enables useful compiler warnings.</td>
+</tr>
+<tr>
+<td><code>robot_single.cpp</code></td>
+<td>The input source file.</td>
+</tr>
+<tr>
+<td><code>-o robot_single</code></td>
+<td>Names the output executable.</td>
+</tr>
+</tbody>
+</table>
+<p>A successful compilation of this example normally produces no terminal output. Check that the executable has been created:</p>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w"> </span>robot_single
+</code></pre></div>
+<p>If compilation reports an error, reopen <code>robot_single.cpp</code> in Nano, correct the source, save and compile again. Do not run an old executable after a failed compilation.</p>
+<p><strong>Step 5: Execute the compiled program</strong></p>
+<p>After successful compilation, enter:</p>
+<div class="highlight"><pre><span></span><code>./robot_single
+</code></pre></div>
+<p>The prefix <code>./</code> tells the shell to execute the file in the current directory. The file <code>robot_single.cpp</code> is the editable source code; <code>robot_single</code> is the generated executable. Always edit the source file, not the executable, and recompile after every source-code change.</p>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>Distance: 0.8, command: FORWARD
+Distance: 0.4, command: STOP
+Distance: -1, command: STOP
+Distance: 0.5, command: FORWARD
+Distance: 0.7, command: FORWARD
+</code></pre></div>
+<p>Before comparing the programs, notice that <code>import math</code> makes Python's mathematical functions available, including <code>math.isfinite()</code>. The function checks whether a number is finite. NaN (Not a Number) and positive or negative infinity are examples of non-finite floating-point values; they cannot be treated as valid distance measurements.</p>
+<p>The Python example uses None to represent an unavailable measurement. In the introductory C++ example, -1.0 is a <strong>reserved invalid-data value</strong>, not a physical negative distance. Both examples select STOP for invalid or unavailable input. The C++ standard library also provides std::optional for explicitly representing absent values; we will keep the introductory example numeric to focus on software structure.</p>
+<table>
+<thead>
+<tr>
+<th>C++ expression</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#include &lt;iostream&gt;</code></td>
+<td>Makes declarations for the standard input/output facilities available, such as <code>std::cout</code>.</td>
+</tr>
+<tr>
+<td><code>#include &lt;cmath&gt;</code></td>
+<td>Makes mathematical facilities available, including <code>std::isfinite()</code>.</td>
+</tr>
+<tr>
+<td><code>#include &lt;string&gt;</code></td>
+<td>Makes the standard C++ string type available.</td>
+</tr>
+<tr>
+<td><code>std::</code></td>
+<td>Identifies a name in the C++ standard-library namespace (a named group of related identifiers).</td>
+</tr>
+<tr>
+<td><code>int main()</code></td>
+<td>The function where this C++ program begins executing; it returns an integer status.</td>
+</tr>
+<tr>
+<td>const double</td>
+<td>A floating-point value that cannot be changed through this variable</td>
+</tr>
+<tr>
+<td>double measurements_m[]</td>
+<td>An array of floating-point measurements</td>
+</tr>
+<tr>
+<td>for (double distance_m : measurements_m)</td>
+<td>Iterate over all array elements</td>
+</tr>
+<tr>
+<td>std::string</td>
+<td>A standard-library string type</td>
+</tr>
+<tr>
+<td>std::isfinite()</td>
+<td>Check that a value is neither infinity nor NaN</td>
+</tr>
+<tr>
+<td>std::cout</td>
+<td>Write information to standard output (normally the terminal). The <code>&lt;&lt;</code> operator sends each value to it.</td>
+</tr>
+<tr>
+<td><code>\n</code></td>
+<td>Starts a new line in the printed output.</td>
+</tr>
+<tr>
+<td><code>return 0;</code></td>
+<td>Reports successful completion of the program to the operating system.</td>
+</tr>
+</tbody>
+</table>
+<p>Lines beginning with <code>#include</code> are handled before the C++ source is compiled. They introduce declarations provided by other files. We will examine this mechanism in more detail when creating our own header file below.</p>
+<p>The two implementations make the same movement decisions for equivalent input, even though their representations of an unavailable measurement differ. This is the first illustration that architecture is not tied to a programming language.</p>
+<p>Changing this small program is relatively easy. However, the decision logic is embedded inside the loop, and alternative applications cannot call it directly without extracting or duplicating the code.</p>
+<h3 id="python-implementation-with-separated-responsibilities">Python implementation with separated responsibilities<a class="headerlink" href="#python-implementation-with-separated-responsibilities" title="Permanent link">&para;</a></h3>
+<p>Now separate the responsibilities into functions. Open the file <code>robot_structured.py</code> in Nano:</p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>robot_structured.py
+</code></pre></div>
+<p>Enter the following code, then save with Ctrl+O, Enter and exit with Ctrl+X:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">decide_motion</span><span class="p">(</span><span class="n">distance_m</span><span class="p">,</span> <span class="n">threshold_m</span><span class="p">):</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">distance_m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span>
+            <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">distance_m</span><span class="p">)</span> <span class="ow">or</span> <span class="n">distance_m</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"STOP"</span>
+
+    <span class="k">if</span> <span class="n">distance_m</span> <span class="o">&lt;</span> <span class="n">threshold_m</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"STOP"</span>
+
+    <span class="k">return</span> <span class="s2">"FORWARD"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">output_command</span><span class="p">(</span><span class="n">distance_m</span><span class="p">,</span> <span class="n">decision</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Distance: </span><span class="si">{</span><span class="n">distance_m</span><span class="si">}</span><span class="s2">, command: </span><span class="si">{</span><span class="n">decision</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">threshold_m</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="n">measurements_m</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">]</span>
+
+    <span class="k">for</span> <span class="n">distance_m</span> <span class="ow">in</span> <span class="n">measurements_m</span><span class="p">:</span>
+        <span class="n">decision</span> <span class="o">=</span> <span class="n">decide_motion</span><span class="p">(</span><span class="n">distance_m</span><span class="p">,</span> <span class="n">threshold_m</span><span class="p">)</span>
+        <span class="n">output_command</span><span class="p">(</span><span class="n">distance_m</span><span class="p">,</span> <span class="n">decision</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre></div>
+<p>Run it:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>robot_structured.py
+</code></pre></div>
+<p>The output should be identical to that produced by robot_single.py.</p>
+<p>The original program carried out all tasks inside one loop. Here, we give each operation a name and separate its responsibility:</p>
+<ul>
+<li><code>decide_motion(distance_m, threshold_m)</code> receives two arguments (values passed into a function) and returns a decision. It does not print anything.</li>
+<li><code>output_command(distance_m, decision)</code> receives a distance and decision and prints them.</li>
+<li><code>main()</code> coordinates the application: it supplies measurements, calls the decision function and calls the output function.</li>
+<li><code>if __name__ == "__main__":</code> calls <code>main()</code> only when this file is executed directly. Later, the test program will import the decision function without automatically running the whole application.</li>
+</ul>
+<p>This is function-based, or procedural, organisation. We do not yet need classes or objects.</p>
+<h3 id="c-implementation-with-separated-responsibilities">C++ implementation with separated responsibilities<a class="headerlink" href="#c-implementation-with-separated-responsibilities" title="Permanent link">&para;</a></h3>
+<h4 id="from-one-function-to-multiple-source-files">From one function to multiple source files<a class="headerlink" href="#from-one-function-to-multiple-source-files" title="Permanent link">&para;</a></h4>
+<p>Before creating any new files, consider what happens when we extract the obstacle decision into a C++ function. Recall that a function is a named block of code that can accept input values, perform a task and optionally return a result.</p>
+<p>For instance, the following <strong>illustrative fragment</strong> is a simplified function (not the full robot program. <strong>DO NOT</strong> create a file for it):</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">decide_motion</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">threshold_m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">distance_m</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">threshold_m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"FORWARD"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Here, <code>std::string</code> is the return type, <code>decide_motion</code> is the function name, and the two <code>double</code> parameters receive decimal-valued measurements. The code between the braces is the function body. The keyword <code>return</code> passes the result back to the caller. The full example below also checks for invalid measurements.</p>
+<p>When the function is needed later, we can call it instead of writing the decision algorithm again:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decide_motion</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">);</span>
+</code></pre></div>
+<p>This passes 0.4 m and 0.5 m as arguments and stores the returned string, STOP, in <code>decision</code>.</p>
+<p>A function can be defined in the same source file as <code>main()</code>. However, imagine adding a separate test program that also needs exactly the same decision function. Copying the function into both programs creates two versions that could become inconsistent when someone modifies one of them.</p>
+<p>A better approach is to place the function in its own source file and make its interface available to other source files.</p>
+<h4 id="what-is-a-header-file-hpp">What is a header file (.hpp)?<a class="headerlink" href="#what-is-a-header-file-hpp" title="Permanent link">&para;</a></h4>
+<p>A header file is a text file containing C++ declarations and other information that can be included in source files. A declaration tells the compiler that a named item exists and describes how it can be used. The file extension <code>.hpp</code> is a common naming convention for C++ headers (other conventions, such as <code>.h</code>, also exist). It is not a special executable file.</p>
+<p>A C++ source file, commonly ending in <code>.cpp</code>, generally contains the implementation: the instructions that carry out the actual task.</p>
+<p>We have already used headers such as <code>&lt;iostream&gt;</code>, <code>&lt;cmath&gt;</code> and <code>&lt;string&gt;</code> in the single-file example. Those are supplied by the C++ standard library. Now we will create our own header for the decision function.</p>
+<table>
+<thead>
+<tr>
+<th>File type</th>
+<th>Role in this example</th>
+<th>What it contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.hpp</code></td>
+<td>Header: describes what can be called</td>
+<td>Function declaration</td>
+</tr>
+<tr>
+<td><code>.cpp</code></td>
+<td>Source: describes how the task is performed</td>
+<td>Function definition or application code</td>
+</tr>
+<tr>
+<td>Executable (no extension here)</td>
+<td>Program that Linux can run</td>
+<td>Compiled and linked machine code</td>
+</tr>
+</tbody>
+</table>
+<p>A header can contain other C++ constructs, including class definitions, which will be introduced later. At this stage, it contains only a function declaration and supporting preprocessor directives.</p>
+<p>Think of a motor controller: its interface might specify that it accepts a speed command in metres per second (m/s). The caller needs to know what command to send, but does not need the details of how the motor controller calculates its output. In a similar way, a function declaration tells the C++ compiler how the function can be called, the body of the function supplies the actual calculation.</p>
+<h4 id="function-declaration-definition-and-call">Function declaration, definition and call<a class="headerlink" href="#function-declaration-definition-and-call" title="Permanent link">&para;</a></h4>
+<p>The distinction between the following three terms is important:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Example</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declaration</td>
+<td><code>std::string decide_motion(double distance_m, double threshold_m);</code></td>
+<td>Tells the compiler the function's name, return type, and parameter types. <strong>Notice the semicolon and absence of a function body.</strong></td>
+</tr>
+<tr>
+<td>Definition</td>
+<td><code>std::string decide_motion(double distance_m, double threshold_m) { ... }</code></td>
+<td>Supplies the function body and therefore the algorithm. The ellipsis here represents omitted code, not valid code to type.</td>
+</tr>
+<tr>
+<td>Call</td>
+<td><code>decide_motion(0.4, 0.5)</code></td>
+<td>Asks the function to perform its task using two supplied values.</td>
+</tr>
+</tbody>
+</table>
+<p>The declaration must be visible to the compiler before a call can be checked. The definition may appear later or in another source file. We put the declaration in a header so that every source file using the function can include the same declaration.</p>
+<h4 id="how-the-three-files-work-together">How the three files work together<a class="headerlink" href="#how-the-three-files-work-together" title="Permanent link">&para;</a></h4>
+<p>We will create three separate files in the same practice directory:</p>
+<div class="highlight"><pre><span></span><code>chapter2_1/
+    decision.hpp          Function declaration
+    decision.cpp          Function implementation
+    robot_structured.cpp  Main application
+</code></pre></div>
+<p>Both C++ source files include the header: the application uses the declaration to call the function, and the implementation includes it so the compiler can check that the definition agrees with the declared interface. Later, the test program will include the same header and reuse the implementation.</p>
+<div class="admonition note">
+<p class="admonition-title">No object-oriented programming yet</p>
+<p>Separating a program into functions, headers and source files is an organisational technique, not object-oriented programming by itself. We deliberately start here so that you understand functions and interfaces before learning classes, objects, and encapsulation in Chapter 2.2.</p>
+</div>
+<h4 id="step-1-create-the-header-file">Step 1: Create the header file<a class="headerlink" href="#step-1-create-the-header-file" title="Permanent link">&para;</a></h4>
+<p>Open the file <code>decision.hpp</code> in Nano:</p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>decision.hpp
+</code></pre></div>
+<p>Enter the following code, then save with Ctrl+O, Enter and exit with Ctrl+X:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifndef DECISION_HPP</span>
+<span class="cp">#define DECISION_HPP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="c1">// Return STOP or FORWARD for a simulated measurement.</span>
+<span class="c1">// Invalid measurements include non-positive and non-finite values.</span>
+<span class="c1">// Precondition: threshold_m is positive and finite.</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">decide_motion</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">threshold_m</span><span class="p">);</span>
+
+<span class="cp">#endif</span>
+</code></pre></div>
+<p>Let us examine the header line by line.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#ifndef DECISION_HPP</code></td>
+<td>Checks whether the name DECISION_HPP has been defined.</td>
+</tr>
+<tr>
+<td><code>#define DECISION_HPP</code></td>
+<td>Defines that name as a marker so that a later inclusion can recognise it.</td>
+</tr>
+<tr>
+<td><code>#include &lt;string&gt;</code></td>
+<td>Makes the declaration of <code>std::string</code> available, since the decision function returns a string.</td>
+</tr>
+<tr>
+<td>Lines beginning with <code>//</code></td>
+<td>Comments for the reader. Here they explain invalid measurements and the precondition (an assumption that must hold before calling the function).</td>
+</tr>
+<tr>
+<td><code>std::string decide_motion(double distance_m, double threshold_m);</code></td>
+<td>Declares the decision function without supplying its body.</td>
+</tr>
+<tr>
+<td><code>#endif</code></td>
+<td>Marks the end of the conditional section started by <code>#ifndef</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The lines beginning with <code>#</code> are <strong>preprocessor directives</strong>. The preprocessor handles instructions such as including headers and checking defined names before compilation.</p>
+<p>The combination of <code>#ifndef</code>, <code>#define</code> and <code>#endif</code> is called a <strong>header guard</strong>. If the same header is included again while preparing one source file for compilation, the guard causes the contents to be skipped on that later inclusion. This avoids repeated processing that could otherwise lead to redefinition errors in more complex headers. The name DECISION_HPP is a convention chosen to identify this header, it is not a variable and does not store a distance or other measurement. Each header should use its own unique guard name.</p>
+<div class="admonition note">
+<p class="admonition-title">What a header does not do</p>
+<p>In this example, the header does not calculate the decision. It only announces that the function exists and specifies its interface. The full function body is written in the next file.</p>
+</div>
+<h4 id="step-2-create-the-implementation-source-file">Step 2: Create the implementation source file<a class="headerlink" href="#step-2-create-the-implementation-source-file" title="Permanent link">&para;</a></h4>
+<p>Open the file <code>decision.cpp</code> in Nano:</p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>decision.cpp
+</code></pre></div>
+<p>Enter the following code, then save with Ctrl+O, Enter and exit with Ctrl+X:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"decision.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">decide_motion</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">threshold_m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">std</span><span class="o">::</span><span class="n">isfinite</span><span class="p">(</span><span class="n">distance_m</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">distance_m</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">distance_m</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">threshold_m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"FORWARD"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Notice the first line of the implementation, <code>#include "decision.hpp"</code>. The quotation marks indicate that this is a project header, which the compiler can find in the same directory as the source file in this exercise. Angle brackets, as in <code>#include &lt;cmath&gt;</code>, are conventionally used for standard or installed library headers. The include directive makes the declarations in the header available to the following source code. It does not execute the decision function.</p>
+<p>The definition here has the same return type and parameter types as the declaration. Its body checks invalid readings first, then compares a valid reading with the threshold, and returns a string. It does not print the result. This means that different applications can reuse the function and decide for themselves what to do with its output.</p>
+<h4 id="step-3-create-the-application-source-file">Step 3: Create the application source file<a class="headerlink" href="#step-3-create-the-application-source-file" title="Permanent link">&para;</a></h4>
+<p>Open the file <code>robot_structured.cpp</code> in Nano:</p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>robot_structured.cpp
+</code></pre></div>
+<p>Enter the following code, then save with Ctrl+O, Enter and exit with Ctrl+X:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"decision.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">output_command</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">decision</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Distance: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">distance_m</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", command: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">decision</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">threshold_m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">measurements_m</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.7</span><span class="p">};</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">measurements_m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">decision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">decide_motion</span><span class="p">(</span><span class="n">distance_m</span><span class="p">,</span><span class="w"> </span><span class="n">threshold_m</span><span class="p">);</span>
+<span class="w">        </span><span class="n">output_command</span><span class="p">(</span><span class="n">distance_m</span><span class="p">,</span><span class="w"> </span><span class="n">decision</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>In this file, <code>output_command()</code> prints the given values. The return type <code>void</code> means that this function does not return a value to its caller. The <code>main()</code> function coordinates the program, calling the decision function and then the output function for each measurement.</p>
+<p>Notice that the complete decision algorithm does not appear in the application source file. The call uses the declaration from the header and the implementation from the separate source file.</p>
+<h4 id="step-4-build-and-execute-the-multi-file-program">Step 4 — Build and execute the multi-file program<a class="headerlink" href="#step-4-build-and-execute-the-multi-file-program" title="Permanent link">&para;</a></h4>
+<p>Check that the three new C++ files have been saved while keeping the earlier files:</p>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w"> </span>decision.hpp<span class="w"> </span>decision.cpp<span class="w"> </span>robot_structured.cpp
+</code></pre></div>
+<p>Each file must be separate, with exactly the specified filename. Do not place all three code blocks in one source file.</p>
+<p>Compile the structured C++ application by passing both source files to g++. Execute the second command only if compilation succeeds:</p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>robot_structured.cpp<span class="w"> </span>decision.cpp<span class="w"> </span>-o<span class="w"> </span>robot_structured
+./robot_structured
+</code></pre></div>
+<p>The generated output must be identical to that of robot_single.</p>
+<p>In the earlier single-file example, we only passed one <code>.cpp</code> file to g++. This time, the command passes two. The build process can be understood in three stages:</p>
+<ol>
+<li><strong>Preprocessing:</strong> each source file is prepared for compilation, including processing its header directives.</li>
+<li><strong>Compilation:</strong> the C++ source code is translated into object code (machine-code instructions and information required to combine them with other compiled code).</li>
+<li><strong>Linking:</strong> the compiled parts are combined and references between them are resolved. For example, the call to <code>decide_motion()</code> in the application is connected to its compiled implementation.</li>
+</ol>
+<p>The g++ command performs these stages for us. We do not need to run the stages separately in this exercise. The generated executable is named robot_structured. The header is not passed as an independent compilation input: the include directives already make its contents available to the source files.</p>
+<p>A common mistake is to compile only the application file. The compiler can check the function call against the declaration, but the linker cannot find the missing implementation. This typically produces an undefined reference error. Correct the build command by including both source files, as shown above.</p>
+<h4 id="step-5-verify-that-the-program-behaves-as-before">Step 5 — Verify that the program behaves as before<a class="headerlink" href="#step-5-verify-that-the-program-behaves-as-before" title="Permanent link">&para;</a></h4>
+<p>Verify the refactoring:</p>
+<div class="highlight"><pre><span></span><code>./robot_single<span class="w"> </span>&gt;<span class="w"> </span>single_output.txt
+./robot_structured<span class="w"> </span>&gt;<span class="w"> </span>structured_output.txt
+diff<span class="w"> </span>-u<span class="w"> </span>single_output.txt<span class="w"> </span>structured_output.txt
+</code></pre></div>
+<p>The <code>&gt;</code> operator (output redirection) sends printed output to a text file instead of the terminal, creating the file or replacing its previous contents. The <code>diff -u</code> command compares the two text files and displays any differences in a readable format.</p>
+<p>If both outputs match exactly, diff prints nothing and returns exit status zero. You can inspect the status immediately after running diff using <code>echo $?</code> (zero indicates that the files matched). This comparison provides evidence that we have not changed behaviour for the tested measurements.</p>
+<div class="admonition tip">
+<p class="admonition-title">Why use a header and source file?</p>
+<p>The header describes the interface of the decision function. The source file contains the implementation. This separation is a foundation for organising larger C++ programs and ROS 2 packages. If you forget decision.cpp in the build command, you may receive an undefined reference linker error.</p>
+</div>
+<p>Drawing these responsibilities separately helps us understand what changed:</p>
+<p><img alt="Single flow compared with responsibility-based design" src="../m2-images/figure-2.1.3-single-vs-structured.svg" /></p>
+<p><em>Figure 2.1.3: Extracting decision logic and command output into functions creates clearer responsibilities without changing the externally observable results.</em></p>
+<p>This is an introductory example of <strong>refactoring</strong>: reorganising implementation while preserving its intended behaviour. Both examples still execute as one process. A change to function structure does not require a separate process or a distributed system, and a single program can be internally modular.</p>
+<p>Both simplified decision functions assume that the threshold is a valid, positive, finite number. Python measurements are numbers or None; C++ measurements are double values, where -1.0 represents unavailable data in this example. Later examples will address interface validation more systematically.</p>
+<h2 id="216-testing-an-architectural-decision">2.1.6 Testing an architectural decision<a class="headerlink" href="#216-testing-an-architectural-decision" title="Permanent link">&para;</a></h2>
+<p>The extracted function can be tested independently in either language. A test supplies a known input, specifies the expected result and compares the actual result with that expectation. For example, if the distance is 0.4 m and the threshold is 0.5 m, the expected decision is STOP. This is a simple unit test (a test of an individual function or other small software element). We do not need physical sensors or motors because the input values are supplied directly.</p>
+<h3 id="python-tests">Python tests<a class="headerlink" href="#python-tests" title="Permanent link">&para;</a></h3>
+<p>Open the file <code>test_decision.py</code> in Nano:</p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>test_decision.py
+</code></pre></div>
+<p>Enter the following code, then save with Ctrl+O, Enter and exit with Ctrl+X:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">robot_structured</span><span class="w"> </span><span class="kn">import</span> <span class="n">decide_motion</span>
+
+<span class="k">assert</span> <span class="n">decide_motion</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"FORWARD"</span>
+<span class="k">assert</span> <span class="n">decide_motion</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"STOP"</span>
+<span class="k">assert</span> <span class="n">decide_motion</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"FORWARD"</span>
+<span class="k">assert</span> <span class="n">decide_motion</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"STOP"</span>
+<span class="k">assert</span> <span class="n">decide_motion</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"STOP"</span>
+<span class="k">assert</span> <span class="n">decide_motion</span><span class="p">(</span><span class="o">-</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"STOP"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"All decision checks passed."</span><span class="p">)</span>
+</code></pre></div>
+<p>Run:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>test_decision.py
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>All decision checks passed.
+</code></pre></div>
+<p>The line <code>from robot_structured import decide_motion</code> makes the function from the earlier Python file available in the test. The <code>if __name__ == "__main__":</code> check in that earlier file prevents its main routine from running when the function is imported.</p>
+<p>Each assert checks an expected result from a given input. The comparison operator <code>==</code> checks equality (unlike the assignment operator <code>=</code>, which stores a value). For example, <code>assert decide_motion(0.8, 0.5) == "FORWARD"</code> evaluates the function and checks that its returned string is FORWARD. If the condition is false, Python normally raises AssertionError. Run using ordinary python3 (not with the optimisation option that disables assertions).</p>
+<p>These checks help verify the modelled behaviour. They do not prove that all possible inputs, communication faults or physical conditions have been handled.</p>
+<h3 id="c-tests-of-the-same-decision-interface">C++ tests of the same decision interface<a class="headerlink" href="#c-tests-of-the-same-decision-interface" title="Permanent link">&para;</a></h3>
+<p>Open the file <code>test_decision.cpp</code> in Nano:</p>
+<div class="highlight"><pre><span></span><code>nano<span class="w"> </span>test_decision.cpp
+</code></pre></div>
+<p>Enter the following code, then save with Ctrl+O, Enter and exit with Ctrl+X:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"decision.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cassert&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Normal, obstacle and threshold-boundary cases</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide_motion</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"FORWARD"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide_motion</span><span class="p">(</span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide_motion</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"FORWARD"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// Invalid and unavailable measurements</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide_motion</span><span class="p">(</span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide_motion</span><span class="p">(</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;::</span><span class="n">quiet_NaN</span><span class="p">(),</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide_motion</span><span class="p">(</span><span class="mf">-0.2</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"All decision checks passed.</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Compile the test program, then execute the second command only if compilation succeeds:</p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>test_decision.cpp<span class="w"> </span>decision.cpp<span class="w"> </span>-o<span class="w"> </span>test_decision
+./test_decision
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>All decision checks passed.
+</code></pre></div>
+<p>The <code>&lt;cassert&gt;</code> header provides <code>assert</code>, a macro (a name processed by the preprocessor) that checks a condition. For our purposes, it behaves like an automatic check: if the condition is true, the program continues; if it is false, execution normally terminates with a diagnostic. The <code>&lt;limits&gt;</code> header provides facilities for describing numeric types, including the NaN value used in this test. Do not compile this exercise with -DNDEBUG, which disables assertions. The quiet_NaN expression supplies a deliberately invalid floating-point test value.</p>
+<p>Notice that the C++ test program links the same decision.cpp used by robot_structured.cpp, not a second copy of the decision algorithm. Similarly, the Python test imports the original function. Both designs support independent verification of the same responsibility.</p>
+<h3 id="comparison-of-the-two-implementations">Comparison of the two implementations<a class="headerlink" href="#comparison-of-the-two-implementations" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Python</th>
+<th>C++</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-flow implementation</td>
+<td>robot_single.py</td>
+<td>robot_single.cpp</td>
+</tr>
+<tr>
+<td>Extracted decision</td>
+<td>Function in robot_structured.py</td>
+<td>Function declared in decision.hpp and defined in decision.cpp</td>
+</tr>
+<tr>
+<td>Independent test</td>
+<td>test_decision.py</td>
+<td>test_decision.cpp linked with decision.cpp</td>
+</tr>
+<tr>
+<td>Program execution</td>
+<td>Python interpreter</td>
+<td>Compiled and linked executable</td>
+</tr>
+<tr>
+<td>Unavailable measurement</td>
+<td>None</td>
+<td>Reserved value -1.0 in this example</td>
+</tr>
+<tr>
+<td>Architectural principle</td>
+<td>Separate logic from output</td>
+<td>Separate logic from output</td>
+</tr>
+</tbody>
+</table>
+<p>The examples illustrate equivalent responsibilities and behaviour, but use different language and build mechanisms. C++ will be the primary language from Chapter 2.2 onwards, preparing us to implement ROS 2 applications using rclcpp.</p>
+<h3 id="independent-programming-exercise">Independent programming exercise<a class="headerlink" href="#independent-programming-exercise" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open <code>nano robot_single.cpp</code> and change the value of <code>threshold_m</code> from 0.5 to 0.7. Save and exit. Then open <code>nano robot_structured.cpp</code>, make the same change, save and exit.</li>
+<li>Predict which results will change before compiling and running either program.</li>
+<li>Recompile both programs with the same g++ commands from Section 2.1.5. After successful compilation, execute them and compare their output with the diff commands in that section.</li>
+<li>Open <code>nano test_decision.cpp</code> and add a new assertion inside <code>main()</code> for a measurement exactly equal to 0.7 m and a threshold of 0.7 m. Save and exit, rebuild the test using the earlier g++ command, and run it.</li>
+<li>Explain why testing decide_motion independently is easier than testing a complete robot with motors and sensors connected.</li>
+<li>Optionally repeat the same exercise in Python and compare the results.</li>
+</ol>
+<h3 id="troubleshooting-source-files-and-program-execution">Troubleshooting source files and program execution<a class="headerlink" href="#troubleshooting-source-files-and-program-execution" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nano: command not found</code></td>
+<td>Check that Nano is installed in Ubuntu.</td>
+</tr>
+<tr>
+<td><code>No such file or directory</code></td>
+<td>Use <code>pwd</code> and <code>ls</code> to check your directory and filename. Return to the practice directory if necessary.</td>
+</tr>
+<tr>
+<td>Python <code>IndentationError</code></td>
+<td>Open the source file in Nano and compare the indentation with the example.</td>
+</tr>
+<tr>
+<td><code>g++: command not found</code></td>
+<td>Check that build-essential is installed.</td>
+</tr>
+<tr>
+<td>Compiler reports a missing semicolon or other syntax error</td>
+<td>Read the filename and line number in the diagnostic. Open the corresponding source file and check that line and the preceding lines.</td>
+</tr>
+<tr>
+<td>Compiler reports that <code>decision.hpp</code> is missing</td>
+<td>Check the filename and that the header is in the same directory as the source files.</td>
+</tr>
+<tr>
+<td><code>undefined reference to decide_motion</code></td>
+<td>Include <code>decision.cpp</code> in the g++ command for the structured application or test.</td>
+</tr>
+<tr>
+<td>Your C++ output has not changed after editing</td>
+<td>Save the source file and compile again successfully before running the executable.</td>
+</tr>
+<tr>
+<td><code>diff</code> prints nothing</td>
+<td>This normally means that both files have identical contents.</td>
+</tr>
+</tbody>
+</table>
+<p>Do not use these examples to issue actual actuator commands. The programs only print simulated commands.</p>
+<h2 id="217-different-views-of-the-same-architecture">2.1.7 Different views of the same architecture<a class="headerlink" href="#217-different-views-of-the-same-architecture" title="Permanent link">&para;</a></h2>
+<p>A single diagram cannot answer every architectural question. Different views describe different aspects of an application's structure.</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Question answered</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Module or component view</td>
+<td>What are the major software parts and their responsibilities?</td>
+<td>Sensor, decision and command components</td>
+</tr>
+<tr>
+<td>Interaction view</td>
+<td>How do software elements exchange information during operation?</td>
+<td>A measurement is passed to the decision component, then a command is produced</td>
+</tr>
+<tr>
+<td>Deployment view</td>
+<td>Where does the software execute?</td>
+<td>Onboard Linux computer and microcontroller</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Three views of a robot application" src="../m2-images/figure-2.1.4-architecture-views.svg" /></p>
+<p><em>Figure 2.1.4: The component, interaction, and deployment views represent different aspects of one illustrative robot system.</em></p>
+<p>A component diagram is not necessarily a network topology, and an interaction diagram is not necessarily an implementation flowchart. Choosing the appropriate view makes it easier to explain the design to different team members.</p>
+<p>In Chapter 2.8, you will learn to create basic component, sequence, and deployment diagrams.</p>
+<h2 id="218-operating-systems-software-architecture-ros-2">2.1.8 Operating systems, software architecture, &amp; ROS 2<a class="headerlink" href="#218-operating-systems-software-architecture-ros-2" title="Permanent link">&para;</a></h2>
+<p>As discussed in Module 1, an operating system manages processor execution, memory, hardware, and communication resources. ROS 2 provides libraries, middleware, and tools for developing and integrating robotic applications. A library is reusable code that provides operations to other programs. Middleware is software that helps separate application components exchange information without requiring each application to implement all of the underlying communication mechanisms itself. Neither determines the complete architecture of your robot.</p>
+<p>A designer must still decide:</p>
+<ul>
+<li>Which software elements will exist.</li>
+<li>What their responsibilities and interfaces will be.</li>
+<li>Which elements will run in each process or computing device.</li>
+<li>How information will be exchanged and what failures will need handling.</li>
+</ul>
+<p>For example, the obstacle-decision function could be called directly within a C++ or Python application, or exposed as part of a ROS 2 node. In our course, we will develop those nodes in C++ using rclcpp. A node is a logical ROS 2 participant, several nodes may also execute within one process, depending on the implementation and deployment. We'll examine this later in Module 3.</p>
+<p>An application using ROS 2 is not automatically modular, well-designed, or reliably integrated. The architectural decisions must be made deliberately.</p>
+<h2 id="219-summary-and-self-check">2.1.9 Summary and self-check<a class="headerlink" href="#219-summary-and-self-check" title="Permanent link">&para;</a></h2>
+<p>Software architecture defines important system structures and responsibilities. It supports reasoning about behaviour, dependencies and quality attributes. By separating responsibilities and defining explicit interfaces, we can make robotic software easier to understand, modify and test.</p>
+<ol>
+<li>How does software architecture differ from a programming algorithm?</li>
+<li>Identify three possible components of an obstacle-aware robot and their responsibilities.</li>
+<li>What information should be included in an interface that supplies distance measurements?</li>
+<li>Is a modular program required to run its components in separate processes?</li>
+<li>Why might a component accepting simulated measurements be easier to test?</li>
+<li>Does installing ROS 2 automatically establish a suitable architecture?</li>
+<li>What is the difference between decision.hpp and decision.cpp?</li>
+<li>Why does the multi-file build command include decision.cpp but not decision.hpp as a separate input?</li>
+<li>Does using header files and functions mean that a program is object-oriented?</li>
+</ol>
+<details class="success">
+<summary>Suggested answers</summary>
+<ol>
+<li>An architecture describes major elements and relationships; an algorithm describes steps solving a specific problem.</li>
+<li>Sensor acquisition obtains measurements, decision-making evaluates them, command output communicates the selected decision.</li>
+<li>Units, data type, accepted range, representation of invalid or unavailable values, and relevant timing requirements.</li>
+<li>No. Responsibilities can be separated within one process.</li>
+<li>Tests can supply controlled inputs without dependence on physical sensors, and can reproduce exceptional cases.</li>
+<li>No. ROS 2 provides integration facilities, but the developer must design the components and interactions.</li>
+<li>The header declares the function and its interface; the source file defines its implementation.</li>
+<li>The implementation must be compiled and linked. The header is already included by the source files using their include directives.</li>
+<li>No. These techniques can be used in procedural programming as well. Object-oriented concepts will be introduced in the next chapter.</li>
+</ol>
+</details>
+<!--
+## References
+
+1. Bass, L., Clements, P. and Kazman, R. (2003). *Software Architecture in Practice*, 2nd ed. Addison-Wesley. See also Len Bass, [The Importance of Software Architecture](https://resources.sei.cmu.edu/asset_files/Presentation/2010_017_001_32479.pdf), Software Engineering Institute, 2010.
+2. Software Engineering Institute (2003). [Using the Architecture Tradeoff Analysis Method](https://resources.sei.cmu.edu/asset_files/TechnicalNote/2003_004_001_14150.pdf), CMU/SEI-2003-TN-012, Section 2.
+-->
+
+<div class="chapter-nav">
+  <a href="../">← Module 2 overview</a>
+
+  <span class="separator">|</span>
+
+  <a href="../2.2-object-oriented-programming-fundamentals/">
+    2.2 OOP Fundamentals →
+  </a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/password.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

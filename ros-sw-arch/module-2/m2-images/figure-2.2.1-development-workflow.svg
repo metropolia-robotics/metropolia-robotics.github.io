@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc"><title id="title">One Linux toolchain, two development environments</title><desc id="desc">Native Ubuntu VS Code or Windows VS Code with WSL connects to the Linux project. Source code is built with g++ and executed in Ubuntu.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8Z" fill="#9cabc0"/></marker></defs><rect width="1000" height="460" rx="16" fill="#101827"/>
+<text x="500" y="40" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="700" fill="#e2e8f0">One Linux toolchain, two development environments</text>
+<rect x="45" y="75" width="430" height="92" rx="12" fill="#1d304d" stroke="#6b9de5" stroke-width="2"/>
+<rect x="525" y="75" width="430" height="92" rx="12" fill="#1d304d" stroke="#6b9de5" stroke-width="2"/>
+<text x="260" y="110" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#e2e8f0">Native Ubuntu</text>
+<text x="260" y="141" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#e2e8f0">VS Code runs directly in Linux</text>
+<text x="740" y="110" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#e2e8f0">Windows + WSL2</text>
+<text x="740" y="141" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#e2e8f0">Windows editor connects to Ubuntu</text>
+<path d="M260 167 V199 H500 V221" fill="none" stroke="#9cabc0" stroke-width="2.5" marker-end="url(#arrow)" />
+<path d="M740 167 V199 H500 V221" fill="none" stroke="#9cabc0" stroke-width="2.5" marker-end="url(#arrow)" />
+<rect x="50" y="235" width="900" height="175" rx="12" fill="#19263a" stroke="#6b7b92" stroke-width="2"/>
+<text x="500" y="266" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#e2e8f0">Ubuntu environment</text>
+<rect x="76" y="286" width="230" height="84" rx="12" fill="#1c3a36" stroke="#62bda6" stroke-width="2"/>
+<text x="191.0" y="319" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">Source files</text>
+<text x="191.0" y="345" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Edit and save .cpp</text>
+<rect x="385" y="286" width="230" height="84" rx="12" fill="#1c3a36" stroke="#62bda6" stroke-width="2"/>
+<text x="500.0" y="319" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">g++ compiler</text>
+<text x="500.0" y="345" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Build in terminal</text>
+<rect x="694" y="286" width="230" height="84" rx="12" fill="#1c3a36" stroke="#62bda6" stroke-width="2"/>
+<text x="809.0" y="319" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">Executable</text>
+<text x="809.0" y="345" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Run in terminal</text>
+<path d="M306 328 H379" fill="none" stroke="#9cabc0" stroke-width="2.5" marker-end="url(#arrow)" />
+<path d="M615 328 H688" fill="none" stroke="#9cabc0" stroke-width="2.5" marker-end="url(#arrow)" />
+<text x="500" y="438" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#a8b8ce">ROS 2 is not required for these standalone C++ examples.</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc"><title id="title">Simulation and visualisation</title><desc id="desc">ROS nodes exchange commands and sensor data through ros_gz with Gazebo. RViz subscribes to ROS data for visualisation.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#94a3b8"/></marker></defs><rect width="960" height="380" rx="16" fill="#111827"/>
+<rect x="28" y="40" width="250" height="86" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="153.0" y="78.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">ROS application</text>
+<text x="153.0" y="102.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Decision and control</text>
+<rect x="355" y="40" width="250" height="86" rx="10" fill="#312e81" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="480.0" y="78.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">ros_gz bridge</text>
+<text x="480.0" y="102.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Selected message types</text>
+<rect x="682" y="40" width="250" height="86" rx="10" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="807.0" y="78.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Gazebo Jetty</text>
+<text x="807.0" y="102.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Physics and sensors</text>
+<path d="M280 83 H352" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M607 83 H679" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="317" y="67" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="400" fill="#e2e8f0">ROS</text>
+<text x="644" y="67" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="400" fill="#e2e8f0">GZ</text>
+<rect x="28" y="175" width="904" height="66" rx="10" fill="#233247" stroke="#64748b" stroke-width="1.5"/>
+<text x="480" y="201" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="600" fill="#e2e8f0">ROS topics and transforms</text>
+<text x="480" y="224" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Sensor data, robot state and other ROS messages</text>
+<path d="M153 128 V172" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M480 128 V172" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="355" y="281" width="250" height="68" rx="10" fill="#49351b" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="480.0" y="310.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">RViz 2</text>
+<text x="480.0" y="334.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Visualises ROS data</text>
+<path d="M480 243 V278" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+</svg>

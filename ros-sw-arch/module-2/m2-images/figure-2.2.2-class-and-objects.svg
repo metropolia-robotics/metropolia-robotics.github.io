@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title desc"><title id="title">One class, independent object state</title><desc id="desc">MotorCommand defines the speed and stop operation. Left and right objects have distinct speed values. Stopping left does not modify right.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8Z" fill="#9cabc0"/></marker></defs><rect width="1000" height="450" rx="16" fill="#101827"/>
+<text x="500" y="38" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="27" font-weight="700" fill="#e2e8f0">One class, independent object state</text>
+<rect x="260" y="65" width="480" height="112" rx="12" fill="#1d304d" stroke="#6b9de5" stroke-width="2"/>
+<text x="500" y="95" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#e2e8f0">Class: MotorCommand</text>
+<text x="500" y="126" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#e2e8f0">Data member: speed_mps</text>
+<text x="500" y="153" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#e2e8f0">Member function: stop()</text>
+<path d="M385 177 V205 H265 V230" fill="none" stroke="#9cabc0" stroke-width="2.5" marker-end="url(#arrow)" />
+<path d="M615 177 V205 H735 V230" fill="none" stroke="#9cabc0" stroke-width="2.5" marker-end="url(#arrow)" />
+<text x="280" y="198" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a8b8ce">instance</text>
+<text x="720" y="198" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a8b8ce">instance</text>
+<rect x="55" y="236" width="420" height="149" rx="12" fill="#1c3a36" stroke="#62bda6" stroke-width="2"/>
+<text x="265" y="270" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#e2e8f0">Object: left</text>
+<text x="265" y="304" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#e2e8f0">speed_mps = 0.25 m/s</text>
+<text x="265" y="350" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#b8ebd9">0 m/s after left.stop()</text>
+<rect x="525" y="236" width="420" height="149" rx="12" fill="#1c3a36" stroke="#62bda6" stroke-width="2"/>
+<text x="735" y="270" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#e2e8f0">Object: right</text>
+<text x="735" y="304" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#e2e8f0">speed_mps = 0.75 m/s</text>
+<text x="735" y="350" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#b8ebd9">0.75 m/s (unchanged)</text>
+<text x="500" y="420" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#a8b8ce">Same class definition; different stored values for each object.</text>
+</svg>

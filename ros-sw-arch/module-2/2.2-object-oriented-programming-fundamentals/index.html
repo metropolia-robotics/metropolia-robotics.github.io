@@ -1,0 +1,3095 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning resources for robotics engineering">
+      
+      
+      
+        <link rel="canonical" href="https://metropolia-robotics.github.io/metropolia-robotics/ros-sw-arch/module-2/2.2-object-oriented-programming-fundamentals/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>2.2 Object-Oriented Programming Fundamentals - Robotics Learning Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#22-object-oriented-programming-fundamentals" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Robotics Learning Hub" class="md-header__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Robotics Learning Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.2 Object-Oriented Programming Fundamentals
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Robotics Learning Hub" class="md-nav__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Robotics Learning Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Courses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-time Systems in Robotics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-time Systems in Robotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_2" id="__nav_2_1_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/02-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/03-real-time-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Real-time Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/04-timing-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Timing Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/05-operating-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/lab-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/01-sequential-concurrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Sequential and Concurrent Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/02-multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Multithreading in C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/03-periodic-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Periodic Tasks and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/04-shared-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/05-synchronisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Concurrent Robot Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Operating Systems and Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Operating Systems and Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-0/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0 - Develpment Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_1" id="__nav_2_1_2_2_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 0 - Develpment Environment Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.1-environment-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1 Environment Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.2-native-ubuntu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2 Native Ubuntu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.3-ubuntu-wsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.3 Ubuntu WSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.4-ubuntu-vm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4 Ubunt VM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.5-ubuntu-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5 Ubuntu Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.6-programming-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6 Programming Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.7-ros2-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7 ROS 2 Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.8-ros2-development-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.8 ROS2 Development Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.9-visualisation-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.9 Visualisation & Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.10-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.10 Verification & Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_2" id="__nav_2_1_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.1-introduction-to-operating-systems.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction to OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.2-operating-systems-in-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 OS in Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.3-linux-foundations.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Linux Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.4-software-execution-and-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Software Execution & Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.5-networking-fundamentals-for-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Networking Fundamentals for Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.6-robotics-development-environment.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 Robotics Software Development Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1a-linux-terminal-filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1A - Linux Terminal and Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1b-processes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1B - Processes and Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Robotics Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_3" id="__nav_2_1_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Robotics Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.1-introduction-to-software-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction to Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Software Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Software Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#221-setting-up-vs-code-for-c-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1 Setting up VS Code for C++ development
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.1 Setting up VS Code for C++ development">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-native-ubuntu-laboratory-computer-or-personal-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A: Native Ubuntu (laboratory computer or personal installation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-windows-with-ubuntu-in-wsl2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B: Windows with Ubuntu in WSL2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create-the-chapter-project-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the chapter project folder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#install-the-c-extension-and-verify-the-compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install the C++ extension and verify the compiler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#first-program-in-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First program in VS Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#222-why-object-oriented-programming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.2 Why object-oriented programming?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#223-defining-a-class-and-creating-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.3 Defining a class and creating objects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.3 Defining a class and creating objects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-syntax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding the syntax
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#224-encapsulation-and-access-modifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.4 Encapsulation and access modifiers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#225-constructors-and-a-controlled-class-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.5 Constructors and a controlled class interface
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.5 Constructors and a controlled class interface">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding the constructor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#understanding-the-member-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Understanding the member functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#226-separating-a-class-into-header-and-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.6 Separating a class into header and source files
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2.6 Separating a class into header and source files">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-class-header-motor_commandhpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Class header (motor_command.hpp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-implementation-motor_commandcpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Implementation (motor_command.cpp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-main-application-motor_democpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Main application (motor_demo.cpp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#227-testing-an-object-oriented-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.7 Testing an object-oriented class
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#228-independent-programming-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.8 Independent programming exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#229-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.9 Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2210-summary-and-self-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.10 Summary and self-check
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="22-object-oriented-programming-fundamentals">2.2 Object-Oriented Programming Fundamentals<a class="headerlink" href="#22-object-oriented-programming-fundamentals" title="Permanent link">&para;</a></h1>
+<p>In the previous chapter, we separated a robot application's responsibilities into functions and source files. A function can receive data, process it, &amp; return a result. However, a robotic system often contains several similar elements that must each maintain their own data. A mobile robot, for example, has left and right wheel drives. Both perform similar operations, but each has its own requested speed.</p>
+<p>In this chapter, we introduce <strong>object-oriented programming (OOP)</strong> in C++ to organise related data and operations together. We will also move from <strong>Nano</strong> to <strong>Visual Studio Code (VS Code)</strong>, while continuing to compile &amp; execute programs in the Ubuntu terminal.</p>
+<h2 id="221-setting-up-vs-code-for-c-development">2.2.1 Setting up VS Code for C++ development<a class="headerlink" href="#221-setting-up-vs-code-for-c-development" title="Permanent link">&para;</a></h2>
+<p>Visual Studio Code is a source-code editor. It helps you write, organise and navigate code and can offer suggestions and diagnostics through extensions. An extension adds functionality to the editor. VS Code is <strong>not itself a C++ compiler</strong>: we will still use Ubuntu's g++ compiler in the integrated terminal (a terminal panel inside the editor).</p>
+<p>Use the instructions corresponding to your environment. You do not need to install VS Code twice.</p>
+<h3 id="option-a-native-ubuntu-laboratory-computer-or-personal-installation">Option A: Native Ubuntu (laboratory computer or personal installation)<a class="headerlink" href="#option-a-native-ubuntu-laboratory-computer-or-personal-installation" title="Permanent link">&para;</a></h3>
+<p>If VS Code is already installed, open it from the applications menu and skip the installation.</p>
+<p>If it is not installed:</p>
+<ol>
+<li>Go to the <a href="https://code.visualstudio.com/download">official VS Code download page</a>.</li>
+<li>Download the Debian/Ubuntu package (.deb) matching your machine's architecture (usually x64 on the laboratory PCs; run <code>dpkg --print-architecture</code> in Ubuntu if unsure: amd64 corresponds to x64, arm64 to Arm64).</li>
+<li>Open the downloaded .deb file using the graphical package installer and follow its instructions. Alternatively, in the Ubuntu terminal, enter <code>cd ~/Downloads</code> and <code>ls</code>. Use <code>sudo apt install ./</code> followed immediately by the exact downloaded filename, including .deb. The filename depends on the version downloaded.</li>
+<li>Launch Visual Studio Code from the applications menu.</li>
+</ol>
+<p>On managed laboratory computers, ask your instructor or IT support if installation requires administrator permissions. Do not attempt to bypass restrictions. Further details are in the official Linux installation guide.</p>
+<h3 id="option-b-windows-with-ubuntu-in-wsl2">Option B: Windows with Ubuntu in WSL2<a class="headerlink" href="#option-b-windows-with-ubuntu-in-wsl2" title="Permanent link">&para;</a></h3>
+<p>Module 0 established the course environment: Ubuntu 26.04 LTS and ROS 2 Lyrical. You should already have an Ubuntu distribution running under Windows Subsystem for Linux (WSL2).</p>
+<ol>
+<li>If VS Code is not present, download the <strong>Windows</strong> installer from the <a href="https://code.visualstudio.com/download">official download page</a>. Install it on Windows, not inside Ubuntu. Enable the option to add VS Code to PATH during installation if offered.</li>
+<li>Launch VS Code in Windows.</li>
+<li>Open Extensions on the left sidebar (Ctrl+Shift+X).</li>
+<li>Search for <strong>WSL</strong>, published by Microsoft (extension ID <code>ms-vscode-remote.remote-wsl</code>), and install it.</li>
+<li>Open your Ubuntu terminal from the Windows Start menu or Windows Terminal. We will launch VS Code from this Linux terminal below.</li>
+</ol>
+<p>The WSL extension connects the Windows graphical editor to the Linux environment. The first connection may download server components into Ubuntu. Your source files, compiler and commands remain in Linux. See the official WSL guide.</p>
+<p><img alt="VS Code and the Linux development environment" src="../m2-images/figure-2.2.1-development-workflow.svg" /></p>
+<p><em>Figure 2.2.1: Both native Ubuntu and WSL2 use Ubuntu tools to compile and run the same code. The editor assists with writing code; it does not replace the compiler.</em></p>
+<h3 id="create-the-chapter-project-folder">Create the chapter project folder<a class="headerlink" href="#create-the-chapter-project-folder" title="Permanent link">&para;</a></h3>
+<p>In either environment, open an <strong>Ubuntu terminal</strong> and enter the following commands individually:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>~/robotics/module2/chapter2_2
+<span class="nb">cd</span><span class="w"> </span>~/robotics/module2/chapter2_2
+<span class="nb">pwd</span>
+code<span class="w"> </span>.
+</code></pre></div>
+<p>Recall that <code>mkdir -p</code> creates the directory, <code>cd</code> moves into it and <code>pwd</code> displays its full path. In the last command, the dot means the current directory. VS Code should open the entire folder as a workspace.</p>
+<p>If <code>code .</code> is not recognised on native Ubuntu, open VS Code from the applications menu, select File &gt; Open Folder and choose the directory created above. On WSL, reopen the Ubuntu terminal after installing the Windows editor. If necessary, in Windows VS Code use F1 &gt; WSL: Connect to WSL, select the Ubuntu distribution, then File &gt; Open Folder and select the Linux path from pwd. On WSL, verify that the lower-left remote indicator identifies the Ubuntu/WSL environment; do not develop in a local Windows window by accident.</p>
+<p>If VS Code asks whether you trust the folder, only trust folders whose contents you know and control, such as the practice folder you just created.</p>
+<h3 id="install-the-c-extension-and-verify-the-compiler">Install the C++ extension and verify the compiler<a class="headerlink" href="#install-the-c-extension-and-verify-the-compiler" title="Permanent link">&para;</a></h3>
+<p>In the open project window:</p>
+<ol>
+<li>Press Ctrl+Shift+X to open Extensions.</li>
+<li>Search for <strong>C/C++</strong>, published by Microsoft (extension ID <code>ms-vscode.cpptools</code>).</li>
+<li>Install it. On a WSL window, select the installation option for WSL if prompted, so the extension can access the Linux compiler.</li>
+<li>Select Terminal &gt; New Terminal. A terminal panel should appear at the bottom of the window.</li>
+</ol>
+<p>Enter these commands in the integrated terminal:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">pwd</span>
+uname<span class="w"> </span>-s
+g++<span class="w"> </span>--version
+</code></pre></div>
+<p>Expected results: pwd shows the chapter folder, uname -s prints Linux, and g++ displays its version. The version number may differ across installations. If g++ is missing, install the compiler tools in Ubuntu (if authorised):</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>build-essential
+</code></pre></div>
+<p>If you receive a PowerShell prompt or uname does not work, you are probably using a Windows terminal rather than Ubuntu. Reconnect VS Code to WSL. The C/C++ extension provides editing assistance, not installation of the compiler.</p>
+<p>For consistent indentation, open Settings (Ctrl+,), search for <strong>Editor: Tab Size</strong> and set it to 4, and ensure <strong>Editor: Insert Spaces</strong> is enabled. VS Code normally detects indentation in existing files; for new examples use four spaces. Ctrl+S saves changes; Shift+Alt+F can format a C++ file if a formatter is available.</p>
+<h3 id="first-program-in-vs-code">First program in VS Code<a class="headerlink" href="#first-program-in-vs-code" title="Permanent link">&para;</a></h3>
+<p>We will check the workflow before adding OOP concepts.</p>
+<ol>
+<li>Select the Explorer view (Ctrl+Shift+E).</li>
+<li>In your chapter folder, select New File (or right-click the folder and choose New File).</li>
+<li>Type <code>environment_check.cpp</code> and press Enter.</li>
+<li>In the editing area, type or paste the following complete program. Do not paste Bash commands into this source file.</li>
+<li>Press Ctrl+S to save the file.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"C++ development environment ready.</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Open the integrated terminal (Terminal &gt; New Terminal if needed) and enter:</p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>environment_check.cpp<span class="w"> </span>-o<span class="w"> </span>environment_check
+./environment_check
+</code></pre></div>
+<p>Only run the second command if compilation succeeds. Expected output:</p>
+<div class="highlight"><pre><span></span><code>C++ development environment ready.
+</code></pre></div>
+<p>Edit the message in the source file, save it with Ctrl+S, recompile and run again. The new message should appear. This demonstrates that saved source code and the generated executable are separate files. VS Code may offer a Run button or a build configuration, but we will continue using explicit g++ commands so that you understand which files are compiled and linked.</p>
+<h2 id="222-why-object-oriented-programming">2.2.2 Why object-oriented programming?<a class="headerlink" href="#222-why-object-oriented-programming" title="Permanent link">&para;</a></h2>
+<p>Consider the two wheel drives of a simulated mobile robot. We want to store a speed command for the left wheel and a different speed command for the right wheel. A procedural program might use two variables and call a function on each:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">left_speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25</span><span class="p">;</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">right_speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.75</span><span class="p">;</span>
+</code></pre></div>
+<p>This is an illustrative fragment, not a complete program. The values represent requested linear wheel speeds in metres per second (m/s), not measured speeds. Suppose we add each wheel's name, enabled state and operations for changing or stopping the commanded speed. As more devices are added, keeping the correct variables together becomes increasingly difficult.</p>
+<p>OOP is a way of organising programs into objects that combine related data with operations on that data. Instead of having many independent variables and functions, we can describe a type called MotorCommand, and create two objects of that type, one for each wheel.</p>
+<p>This is a software model of a command; it does not control any physical hardware. A class need not represent a physical component: classes can also represent a software controller, a measurement or a communication participant.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class</td>
+<td>A user-defined type that describes data and operations</td>
+<td>MotorCommand</td>
+</tr>
+<tr>
+<td>Object</td>
+<td>An instance of a class with its own lifetime and state</td>
+<td>left, right</td>
+</tr>
+<tr>
+<td>State</td>
+<td>The values stored by an object at a particular moment</td>
+<td>Requested speed 0.25 m/s</td>
+</tr>
+<tr>
+<td>Data member (attribute)</td>
+<td>A variable belonging to the class's object</td>
+<td>speed_mps</td>
+</tr>
+<tr>
+<td>Member function (method)</td>
+<td>A function associated with a class</td>
+<td>stop()</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="A class and two independent objects" src="../m2-images/figure-2.2.2-class-and-objects.svg" /></p>
+<p><em>Figure 2.2.2: The class defines what each MotorCommand object contains and can do. The two objects have separate state.</em></p>
+<h2 id="223-defining-a-class-and-creating-objects">2.2.3 Defining a class and creating objects<a class="headerlink" href="#223-defining-a-class-and-creating-objects" title="Permanent link">&para;</a></h2>
+<p>We begin with a small class containing a data member and a member function. We deliberately allow public access to the data so that we can see how this works before improving the design.</p>
+<p>In VS Code Explorer, create a new file <code>motor_basic.cpp</code> in the same chapter folder. Enter the complete program and save with Ctrl+S.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MotorCommand</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span><span class="w"> </span><span class="c1">// in metres/second</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">stop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span><span class="w">    </span><span class="c1">// m/s</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">left</span><span class="p">;</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">right</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">left</span><span class="p">.</span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25</span><span class="p">;</span>
+<span class="w">    </span><span class="n">right</span><span class="p">.</span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.75</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Left: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">speed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Right: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">speed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">left</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Left after stop: "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">speed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Right after left stops: "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">speed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Compile and run from the integrated terminal:</p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>motor_basic.cpp<span class="w"> </span>-o<span class="w"> </span>motor_basic
+./motor_basic
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>Left: 0.25 m/s
+Right: 0.75 m/s
+Left after stop: 0 m/s
+Right after left stops: 0.75 m/s
+</code></pre></div>
+<h3 id="understanding-the-syntax">Understanding the syntax<a class="headerlink" href="#understanding-the-syntax" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class MotorCommand</code></td>
+<td>Defines a new type named MotorCommand.</td>
+</tr>
+<tr>
+<td><code>{ ... }</code></td>
+<td>Contains the members of the class. The closing brace of the class is followed by a semicolon.</td>
+</tr>
+<tr>
+<td><code>public:</code></td>
+<td>Allows code outside the class to access the following members.</td>
+</tr>
+<tr>
+<td><code>double speed_ = 0.0;</code></td>
+<td>Defines a data member with initial value zero for each new object.</td>
+</tr>
+<tr>
+<td><code>void stop()</code></td>
+<td>Defines a member function with no input parameters and no returned value (void).</td>
+</tr>
+<tr>
+<td><code>MotorCommand left;</code></td>
+<td>Creates an object named left of type MotorCommand.</td>
+</tr>
+<tr>
+<td><code>left.speed_</code></td>
+<td>Uses the dot operator to access the speed member of the left object.</td>
+</tr>
+<tr>
+<td><code>left.stop()</code></td>
+<td>Calls stop() on the left object.</td>
+</tr>
+</tbody>
+</table>
+<p>Notice that calling left.stop() changes only the left object's speed. The right object has a different stored value. The same class definition is reused to create both objects; its member functions operate on the object on which they are called.</p>
+<p><strong>Predict before running:</strong> What happens if you add <code>right.stop();</code> before the final two print statements? Modify the file, save, recompile and run. Restore the original code afterwards.</p>
+<h2 id="224-encapsulation-and-access-modifiers">2.2.4 Encapsulation and access modifiers<a class="headerlink" href="#224-encapsulation-and-access-modifiers" title="Permanent link">&para;</a></h2>
+<p>Our first class allows any part of the application to directly change the speed. For example, the statement below would compile and store a negative value, even if the command is meant to be forward-only:</p>
+<div class="highlight"><pre><span></span><code><span class="n">left</span><span class="p">.</span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">-10.0</span><span class="p">;</span>
+</code></pre></div>
+<p>This is a disadvantage of public mutable data. We want to define a clear interface for changing the command, and ensure that the object's stored speed always satisfies the model's rules.</p>
+<p><strong>Encapsulation</strong> means organising related data and operations together and controlling how that data is accessed. A C++ class can make its data private and provide public functions to read or change it in a controlled way.</p>
+<table>
+<thead>
+<tr>
+<th>Access modifier</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>public</td>
+<td>Outside code can access the member through the object.</td>
+</tr>
+<tr>
+<td>private</td>
+<td>Outside code cannot directly access the member; class member functions may access it.</td>
+</tr>
+</tbody>
+</table>
+<p>In a C++ class, members are private by default if no access modifier is written. We use explicit public and private labels for clarity. A third modifier, protected, is relevant to inheritance and will be introduced in Chapter 2.3.</p>
+<p>An <strong>invariant</strong> is a condition that our design aims to keep true for every valid object state. For this simulated forward-only command model, the stored speed must be finite and between 0.0 and 1.0 m/s, inclusive. These limits are illustrative software rules, not physical robot safety limits.</p>
+<p><img alt="Controlled access to the command state" src="../m2-images/figure-2.2.3-encapsulation.svg" /></p>
+<p><em>Figure 2.2.3: The application cannot directly modify private speed data. Instead, it calls public member functions, which enforce the chosen rules.</em></p>
+<h2 id="225-constructors-and-a-controlled-class-interface">2.2.5 Constructors and a controlled class interface<a class="headerlink" href="#225-constructors-and-a-controlled-class-interface" title="Permanent link">&para;</a></h2>
+<p>A <strong>constructor</strong> is a special member function that runs automatically when an object is created. It has the same name as the class and no declared return type (not even void). Its purpose is to initialise the object.</p>
+<p>In our improved class, every MotorCommand needs a name, and its initial commanded speed must be zero.</p>
+<p>Create <code>motor_encapsulated.cpp</code> using VS Code Explorer. Save the following code with Ctrl+S.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MotorCommand</span><span class="w"> </span><span class="p">{</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name_</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">speed_</span><span class="p">;</span>
+
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">MotorCommand</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">name_</span><span class="p">(</span><span class="n">name</span><span class="p">),</span><span class="w"> </span><span class="n">speed_</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">set_speed</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">requested_mps</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">std</span><span class="o">::</span><span class="n">isfinite</span><span class="p">(</span><span class="n">requested_mps</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
+<span class="w">            </span><span class="n">requested_mps</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="o">||</span>
+<span class="w">            </span><span class="n">requested_mps</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">speed_mps_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">requested_mps</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">speed_</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">get_name</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">name_</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">stop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">speed_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">left</span><span class="p">(</span><span class="s">"Left"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">right</span><span class="p">(</span><span class="s">"Right"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">get_name</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" initial speed: "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">left</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">0.25</span><span class="p">);</span>
+<span class="w">    </span><span class="n">right</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">0.75</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">left</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">1.5</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Invalid command rejected.</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Left: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Right: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">left</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Left after stop: "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Right after left stops: "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>motor_encapsulated.cpp<span class="w"> </span>-o<span class="w"> </span>motor_encapsulated
+./motor_encapsulated
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>Left initial speed: 0 m/s
+Invalid command rejected.
+Left: 0.25 m/s
+Right: 0.75 m/s
+Left after stop: 0 m/s
+Right after left stops: 0.75 m/s
+</code></pre></div>
+<h3 id="understanding-the-constructor">Understanding the constructor<a class="headerlink" href="#understanding-the-constructor" title="Permanent link">&para;</a></h3>
+<p>Consider the following part of the class:</p>
+<div class="highlight"><pre><span></span><code><span class="k">explicit</span><span class="w"> </span><span class="n">MotorCommand</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">name_</span><span class="p">(</span><span class="n">name</span><span class="p">),</span><span class="w"> </span><span class="n">speed_mps_</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>MotorCommand is the constructor name, matching the class name.</li>
+<li>std::string name is the input parameter supplied when creating the object.</li>
+<li>The colon introduces the <strong>member initialiser list</strong>. It sets name_ to the supplied name and speed_ to zero before entering the constructor body.</li>
+<li>The empty braces form the constructor body. There are no additional instructions to perform.</li>
+<li>explicit prevents a single name value from being implicitly converted into a MotorCommand. We want objects to be created deliberately using the constructor. Implicit conversions are not necessary for this exercise.</li>
+<li><strong>NOTE:</strong> The trailing underscore used in <strong>name_</strong> and <strong>speed_</strong> is a naming convention identifying private data members, not a requirement of C++.</li>
+</ul>
+<p>When the program executes <code>MotorCommand left("Left");</code>, the constructor initialises a new left object. right is created separately with a different name. Both begin with zero commanded speed.</p>
+<h3 id="understanding-the-member-functions">Understanding the member functions<a class="headerlink" href="#understanding-the-member-functions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Member function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_speed(double requested_mps)</code></td>
+<td>Checks a proposed command and stores it only if valid. Returns true if accepted, false if rejected.</td>
+</tr>
+<tr>
+<td><code>get_speed() const</code></td>
+<td>Returns the current stored command.</td>
+</tr>
+<tr>
+<td><code>get_name() const</code></td>
+<td>Returns the stored object name.</td>
+</tr>
+<tr>
+<td><code>stop()</code></td>
+<td>Resets the simulated requested speed to zero.</td>
+</tr>
+</tbody>
+</table>
+<p>The keyword <code>bool</code> defines a Boolean value (true or false). <code>! left.set_speed(1.5)</code> tests whether the function returned false; the exclamation mark means logical NOT. Here the setter rejects 1.5 because it exceeds the model limit. The earlier speed remains 0.25.</p>
+<p>The trailing <code>const</code> on a member function such as get_speed() indicates that the function will not modify the ordinary data members of the object through which it is called. It is suitable for operations that only inspect state. This is different from const before a variable declaration, which prevents modification through that variable.</p>
+<div class="admonition important">
+<p class="admonition-title">Simulated commands only</p>
+<p>Rejection leaves the last accepted command unchanged in this example. Real robot command handling requires explicitly designed fault behaviour, including appropriate stopping mechanisms, timeouts and safety functions. None of the examples in this chapter connects to a motor.</p>
+</div>
+<h2 id="226-separating-a-class-into-header-and-source-files">2.2.6 Separating a class into header and source files<a class="headerlink" href="#226-separating-a-class-into-header-and-source-files" title="Permanent link">&para;</a></h2>
+<p>The preceding program uses a complete class definition inside one .cpp file. This is useful for learning, but previous chapter showed why several source files may share an interface.</p>
+<p>Here we reuse the same class from both a demonstration and a test. We create the following files:</p>
+<div class="highlight"><pre><span></span><code>chapter2_2/
+    motor_command.hpp        Class definition and interface
+    motor_command.cpp        Member-function definitions
+    motor_demo.cpp           Main application
+    test_motor_command.cpp   Independent test (created next)
+</code></pre></div>
+<p>Keep these filenames distinct from motor_basic.cpp and motor_encapsulated.cpp. In each build, we choose exactly one file containing main().</p>
+<h3 id="step-1-class-header-motor_commandhpp">Step 1: Class header (motor_command.hpp)<a class="headerlink" href="#step-1-class-header-motor_commandhpp" title="Permanent link">&para;</a></h3>
+<p>In Explorer, create motor_command.hpp, type or paste the code and save.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifndef MOTOR_COMMAND_HPP</span>
+<span class="cp">#define MOTOR_COMMAND_HPP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MotorCommand</span><span class="w"> </span><span class="p">{</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name_</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">speed_</span><span class="p">;</span>
+
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">MotorCommand</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">set_speed</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">requested_mps</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">get_speed</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">get_name</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">stop</span><span class="p">();</span>
+<span class="p">};</span>
+
+<span class="cp">#endif</span>
+</code></pre></div>
+<p>As in Chapter 2.1, the header guard avoids repeated processing of the header within a single source file's build. The header defines the class, including its data members, but the member functions are now only declared (ending in semicolons). This tells the compiler how the class may be used.</p>
+<h3 id="step-2-implementation-motor_commandcpp">Step 2: Implementation (motor_command.cpp)<a class="headerlink" href="#step-2-implementation-motor_commandcpp" title="Permanent link">&para;</a></h3>
+<p>Create motor_command.cpp and save the following code.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"motor_command.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+
+<span class="n">MotorCommand</span><span class="o">::</span><span class="n">MotorCommand</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">name_</span><span class="p">(</span><span class="n">name</span><span class="p">),</span><span class="w"> </span><span class="n">speed_</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="n">MotorCommand</span><span class="o">::</span><span class="n">set_speed</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">requested_mps</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">std</span><span class="o">::</span><span class="n">isfinite</span><span class="p">(</span><span class="n">requested_mps</span><span class="p">)</span><span class="w"> </span><span class="o">||</span>
+<span class="w">        </span><span class="n">requested_mps</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="o">||</span>
+<span class="w">        </span><span class="n">requested_mps</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">speed_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">requested_mps</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">double</span><span class="w"> </span><span class="n">MotorCommand</span><span class="o">::</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">speed_</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">MotorCommand</span><span class="o">::</span><span class="n">get_name</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">name_</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">MotorCommand</span><span class="o">::</span><span class="n">stop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">speed_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The double colon <code>::</code> is the C++ <strong>scope resolution operator</strong>. For example, MotorCommand::set_speed identifies the set_speed member of class MotorCommand. It connects a function definition written outside the class body to the member declared inside the class. The constructor uses MotorCommand::MotorCommand. The trailing const must match the corresponding declaration in the header.</p>
+<p>We include our own .hpp file with quotation marks so that its definitions and declarations are available. The compiler can check that each function definition matches its declaration.</p>
+<h3 id="step-3-main-application-motor_democpp">Step 3: Main application (motor_demo.cpp)<a class="headerlink" href="#step-3-main-application-motor_democpp" title="Permanent link">&para;</a></h3>
+<p>Create motor_demo.cpp and save the following code.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"motor_command.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">left</span><span class="p">(</span><span class="s">"Left"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">right</span><span class="p">(</span><span class="s">"Right"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">left</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">0.25</span><span class="p">);</span>
+<span class="w">    </span><span class="n">right</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">0.75</span><span class="p">);</span>
+<span class="w">    </span><span class="n">left</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">get_name</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">": "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">get_name</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">": "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Check the files using Explorer or enter <code>ls -l motor_command.hpp motor_command.cpp motor_demo.cpp</code> in the terminal.</p>
+<p>Build and run:</p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>motor_demo.cpp<span class="w"> </span>motor_command.cpp<span class="w"> </span>-o<span class="w"> </span>motor_demo
+./motor_demo
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>Left: 0 m/s
+Right: 0.75 m/s
+</code></pre></div>
+<p>The application uses the public interface and does not contain the speed validation algorithm. Both .cpp files are compiled and linked into a single executable. The header is included by the source files, not separately compiled in this example. Do not compile every .cpp file together using a wildcard: the folder contains several independent programs, each with its own main() function.</p>
+<h2 id="227-testing-an-object-oriented-class">2.2.7 Testing an object-oriented class<a class="headerlink" href="#227-testing-an-object-oriented-class" title="Permanent link">&para;</a></h2>
+<p>We can test the class without a physical robot by creating objects, calling member functions and checking the resulting state. Recall assert from Chapter 2.1: it checks that a condition is true, and normally stops the program if the check fails.</p>
+<p>Create <code>test_motor_command.cpp</code> in VS Code and save:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"motor_command.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cassert&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">left</span><span class="p">(</span><span class="s">"Left"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">right</span><span class="p">(</span><span class="s">"Right"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">left</span><span class="p">.</span><span class="n">get_name</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Left"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">right</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">accepted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">0.25</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">accepted</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.25</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">accepted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">0.75</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">accepted</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">right</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.75</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">accepted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">-0.25</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="o">!</span><span class="n">accepted</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.25</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">accepted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">1.5</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="o">!</span><span class="n">accepted</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.25</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">accepted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;::</span><span class="n">quiet_NaN</span><span class="p">());</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="o">!</span><span class="n">accepted</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.25</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">accepted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">1.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">accepted</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">left</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">right</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.75</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"All MotorCommand checks passed.</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Compile only the test and shared implementation. Run after a successful build:</p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>test_motor_command.cpp<span class="w"> </span>motor_command.cpp<span class="w"> </span>-o<span class="w"> </span>test_motor_command
+./test_motor_command
+</code></pre></div>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>All MotorCommand checks passed.
+</code></pre></div>
+<p>The checks verify constructor initialisation, accepted and rejected commands, boundary values, and independence of the two objects. NaN (Not a Number) represents invalid numeric data, as introduced in Chapter 2.1. The chosen values are exactly representable in binary floating-point; for general calculations, comparisons may need a tolerance. Run without -DNDEBUG, which disables assertions. The state-changing calls are written outside the assertions so the operations remain explicit.</p>
+<p>Testing the class independently is possible because it provides a well-defined public interface and the implementation is shared. These tests are evidence for the simulated model only.</p>
+<h2 id="228-independent-programming-exercise">2.2.8 Independent programming exercise<a class="headerlink" href="#228-independent-programming-exercise" title="Permanent link">&para;</a></h2>
+<p>Complete these tasks after working through the examples. They prepare you for Lab 2A.</p>
+<ol>
+<li>Predict what happens if a third object named rear is created and commanded to 0.5 m/s. Extend motor_demo.cpp to demonstrate that all three objects keep separate state. Rebuild and verify.</li>
+<li>Before editing motor_command.cpp, predict the result of a command equal to 0.0 m/s and one equal to 1.25 m/s. Add checks in test_motor_command.cpp for both cases and run the test.</li>
+<li>Add a public member function <code>bool is_stopped() const;</code> to motor_command.hpp. Before writing the definition, decide what Boolean expression should be returned. Implement it in motor_command.cpp and test both a stopped and non-stopped object. Rebuild both the demonstration and tests.</li>
+<li>Explain in your own words why exposing the speed variable publicly makes it harder to enforce the model's range. Explain why two objects of one class do not necessarily have the same state.</li>
+</ol>
+<p>For each task, briefly record what you predicted, modified, observed and learned. Do not use any of these simulated commands to drive real hardware.</p>
+<h2 id="229-troubleshooting">2.2.9 Troubleshooting<a class="headerlink" href="#229-troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>code: command not found</td>
+<td>Follow the appropriate native Ubuntu or WSL setup above.</td>
+</tr>
+<tr>
+<td>PowerShell appears in the integrated terminal</td>
+<td>Reopen the project in WSL or select the Linux terminal. Verify with uname -s.</td>
+</tr>
+<tr>
+<td>g++: command not found</td>
+<td>Check Ubuntu's compiler installation. The VS Code extension is not a compiler.</td>
+</tr>
+<tr>
+<td>File not found</td>
+<td>Save the file and check the folder using pwd and ls.</td>
+</tr>
+<tr>
+<td>Missing semicolon after class</td>
+<td>Class definitions end with };, unlike a function definition.</td>
+</tr>
+<tr>
+<td>Member is private</td>
+<td>Use the public function instead of accessing the private member directly.</td>
+</tr>
+<tr>
+<td>No matching constructor</td>
+<td>Provide the required name argument when creating the object.</td>
+</tr>
+<tr>
+<td>Undefined reference</td>
+<td>Include motor_command.cpp when compiling the demo or test and check names, parameter types and const match the header.</td>
+</tr>
+<tr>
+<td>Multiple definition of main</td>
+<td>Compile only one program containing main(), together with its required implementation files.</td>
+</tr>
+<tr>
+<td>Old output after editing</td>
+<td>Save with Ctrl+S and rebuild successfully before running.</td>
+</tr>
+<tr>
+<td>Red underline but g++ succeeds</td>
+<td>Check that the C/C++ extension is installed in the correct environment. The compiler output determines whether this build succeeded.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2210-summary-and-self-check">2.2.10 Summary and self-check<a class="headerlink" href="#2210-summary-and-self-check" title="Permanent link">&para;</a></h2>
+<p>OOP allows related state and operations to be organised into classes. Each created object has its own state. Constructors initialise that state, and encapsulation enables a class to control how its state is changed. Separating the public interface from the implementation makes it easier to reuse and test our simulated robotic components.</p>
+<ol>
+<li>What is the difference between a class and an object?</li>
+<li>Why does stopping the left object not change the right object?</li>
+<li>What is the purpose of a constructor?</li>
+<li>Why is speed_ private in the improved design?</li>
+<li>What does const after get_speed() mean?</li>
+<li>Why do we include the implementation file when building the test?</li>
+<li>Does this class guarantee the safety of a real wheel drive?</li>
+</ol>
+<details class="success">
+<summary>Suggested answers</summary>
+<ol>
+<li>A class defines a type; an object is a particular instance of that type.</li>
+<li>Each object stores its own speed value.</li>
+<li>It initialises an object when the object is created.</li>
+<li>To restrict uncontrolled changes and allow validation through the public functions.</li>
+<li>The member function does not modify ordinary data members of the object through which it is called.</li>
+<li>The test needs the compiled definitions of the functions declared in the header.</li>
+<li>No. The class models commands only; actual safety is a system-level concern.</li>
+</ol>
+</details>
+<p>In the next chapter, we will build on these foundations to learn how different classes relate to one another and how they can be used to design increasingly modular robotic systems. We will introduce references, pointers, composition, inheritance and polymorphism with individual examples rather than assuming them now.</p>
+<!--
+## References
+
+1. Microsoft. [Installing Visual Studio Code on Linux](https://code.visualstudio.com/docs/setup/linux).
+2. Microsoft. [Developing in WSL](https://code.visualstudio.com/docs/remote/wsl).
+3. Microsoft. [Using C++ on Linux in VS Code](https://code.visualstudio.com/docs/cpp/config-linux).
+4. Stroustrup, B. (2018). *A Tour of C++*, 2nd edition. Addison-Wesley.
+5. [C++ reference: classes](https://en.cppreference.com/w/cpp/language/classes.html) and [constructors](https://en.cppreference.com/w/cpp/language/initializer_list.html).
+-->
+
+<div class="chapter-nav">
+  <a href="../2.1-introduction-to-software-architectures/">← 2.1 Introduction to Software Architectures</a>
+
+  <span class="separator">|</span>
+
+  <a href="../2.2-object-oriented-programming-fundamentals/">
+    2.3 OOP Design for Robotics →
+  </a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/password.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

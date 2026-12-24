@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="526" viewBox="0 0 1000 526" role="img" aria-labelledby="title desc"><title id="title">User space and kernel space</title><desc id="desc">A controlled interface separates applications from protected resources.</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/></marker></defs><rect width="1000" height="526" rx="16" fill="#101827"/>
+<text x="500" y="36" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="24" font-weight="700" fill="#e2e8f0">User space and kernel space</text>
+<text x="500" y="62" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a8b8ce">A controlled interface separates applications from protected resources.</text>
+<rect x="45" y="82" width="910" height="144" rx="12" fill="#17283c" stroke="#3b82f6"/>
+<text x="66" y="108" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#93c5fd">USER SPACE</text>
+<rect x="75" y="120" width="385" height="75" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="267.5" y="152.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Python / C++ application</text>
+<text x="267.5" y="175.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">ROS 2 or other user software</text>
+<rect x="540" y="120" width="385" height="75" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="732.5" y="152.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Libraries and runtime</text>
+<text x="732.5" y="175.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">File, device or network APIs</text>
+<line x1="465" y1="157" x2="535" y2="157" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<line x1="733" y1="200" x2="733" y2="272" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="500" y="252" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#cbd5e1">System-call boundary</text>
+<rect x="45" y="279" width="910" height="115" rx="12" fill="#143938" stroke="#2dd4bf"/>
+<text x="66" y="305" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#5eead4">KERNEL SPACE</text>
+<rect x="75" y="314" width="850" height="62" rx="10" fill="#1d4b48" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="500.0" y="351.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Linux kernel: scheduler, memory, networking and drivers</text>
+<line x1="500" y1="399" x2="500" y2="434" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="75" y="440" width="850" height="58" rx="10" fill="#3b2d27" stroke="#f59e0b" stroke-width="1.6"/>
+<text x="500.0" y="475.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">Hardware: processor, memory, storage and interfaces</text>
+</svg>

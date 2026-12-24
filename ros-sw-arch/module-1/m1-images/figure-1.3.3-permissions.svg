@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="355" viewBox="0 0 1000 355" role="img" aria-labelledby="title desc"><title id="title">Linux file permissions</title><desc id="desc">Example mode: -rwxr-xr--</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/></marker></defs><rect width="1000" height="355" rx="16" fill="#101827"/>
+<text x="500" y="36" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#e2e8f0">Linux file permissions</text>
+<text x="500" y="62" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a8b8ce">Example mode: -rwxr-xr--</text>
+<rect x="65" y="113" width="180" height="76" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.7"/>
+<text x="155.0" y="145.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">−</text>
+<text x="155.0" y="168.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">File type</text>
+<rect x="295" y="113" width="180" height="76" rx="10" fill="#153b40" stroke="#2dd4bf" stroke-width="1.7"/>
+<text x="385.0" y="145.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">rwx</text>
+<text x="385.0" y="168.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Owner</text>
+<text x="385" y="231" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#e2e8f0">4 + 2 + 1 = 7</text>
+<rect x="525" y="113" width="180" height="76" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.7"/>
+<text x="615.0" y="145.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">r-x</text>
+<text x="615.0" y="168.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Group</text>
+<text x="615" y="231" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#e2e8f0">4 + 0 + 1 = 5</text>
+<rect x="755" y="113" width="180" height="76" rx="10" fill="#3b2d27" stroke="#f59e0b" stroke-width="1.7"/>
+<text x="845.0" y="145.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">r--</text>
+<text x="845.0" y="168.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Others</text>
+<text x="845" y="231" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#e2e8f0">4 + 0 + 0 = 4</text>
+<text x="500" y="287" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#5eead4">Numeric mode: 754</text>
+<text x="500" y="322" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#e2e8f0">r = read (4)     w = write (2)     x = execute (1)</text>
+</svg>

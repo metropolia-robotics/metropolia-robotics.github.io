@@ -1,0 +1,5041 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning resources for robotics engineering">
+      
+      
+      
+        <link rel="canonical" href="https://metropolia-robotics.github.io/metropolia-robotics/real-time-systems/module-2/lab-3/">
+      
+      
+        <link rel="prev" href="../lab-2/">
+      
+      
+        <link rel="next" href="../../module-3/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Lab 3: Safe Sensor-data Sharing - Robotics Learning Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lab-3-safe-sensor-data-sharing" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Robotics Learning Hub" class="md-header__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Robotics Learning Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lab 3: Safe Sensor-data Sharing
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Robotics Learning Hub" class="md-nav__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Robotics Learning Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Courses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-time Systems in Robotics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-time Systems in Robotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_2" id="__nav_2_1_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/02-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/03-real-time-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Real-time Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/04-timing-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Timing Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/05-operating-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-sequential-concurrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Sequential and Concurrent Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Multithreading in C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-periodic-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Periodic Tasks and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-shared-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-synchronisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Concurrent Robot Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Learning objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-system-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. System description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Preparation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-exercise-a-investigating-a-data-race" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Exercise A: Investigating a data race
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Exercise A: Investigating a data race">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-a1-declare-a-shared-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task A1: Declare a shared counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-a2-implement-the-counting-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task A2: Implement the counting function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-a3-create-two-concurrent-threads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task A3: Create two concurrent threads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-a4-investigate-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task A4: Investigate the results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-exercise-b-protecting-shared-data-using-mutexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Exercise B: Protecting shared data using mutexes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Exercise B: Protecting shared data using mutexes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-b1-declare-a-mutex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task B1: Declare a mutex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-b2-protect-the-shared-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task B2: Protect the shared counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-b3-evaluate-the-corrected-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task B3: Evaluate the corrected implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-b4-measure-the-elapsed-duration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task B4: Measure the elapsed duration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-exercise-c-automatic-locking-using-stdlock_guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Exercise C: Automatic locking using std::lock_guard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Exercise C: Automatic locking using std::lock_guard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-c1-modify-the-counting-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task C1: Modify the counting function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-c2-verify-the-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task C2: Verify the implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-c3-investigate-the-effect-of-critical-section-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task C3: Investigate the effect of critical-section size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-exercise-d-atomic-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Exercise D: Atomic variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Exercise D: Atomic variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-d1-declare-an-atomic-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task D1: Declare an atomic counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-d2-implement-atomic-increments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task D2: Implement atomic increments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-d3-read-the-final-counter-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task D3: Read the final counter value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-d4-compare-synchronisation-mechanisms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task D4: Compare synchronisation mechanisms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-d5-investigate-atomic-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task D5: Investigate atomic support
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-exercise-e-safe-sensor-data-exchange-between-periodic-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Exercise E: Safe sensor-data exchange between periodic tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Exercise E: Safe sensor-data exchange between periodic tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e1-declare-the-shared-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E1: Declare the shared data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e2-implement-the-distance-sensing-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E2: Implement the distance-sensing task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e3-implement-the-motor-control-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E3: Implement the motor-control task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e4-implement-the-system-monitoring-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E4: Implement the system-monitoring task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e5-create-the-concurrent-threads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E5: Create the concurrent threads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e6-verify-the-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E6: Verify the implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-exercise-f-synchronisation-delays-and-deadline-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Exercise F: Synchronisation delays and deadline monitoring
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Exercise F: Synchronisation delays and deadline monitoring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f1-measure-mutex-acquisition-delay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F1: Measure mutex acquisition delay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f2-implement-deadline-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F2: Implement deadline monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f3-evaluate-normal-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F3: Evaluate normal operation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f4-introduce-an-excessively-long-critical-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F4: Introduce an excessively long critical section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f5-improve-the-critical-section-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F5: Improve the critical-section design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f6-compare-the-three-implementations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F6: Compare the three implementations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-exercise-g-independent-programming-challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Exercise G: Independent programming challenge
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Exercise G: Independent programming challenge">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#additional-requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Additional requirement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-exercise-h-event-based-coordination-using-condition-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Exercise H: Event-based coordination using condition variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Exercise H: Event-based coordination using condition variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-h1-declare-the-shared-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task H1: Declare the shared resources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-h2-implement-the-producer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task H2: Implement the producer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-h3-implement-the-consumer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task H3: Implement the consumer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-h4-verify-the-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task H4: Verify the implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-submission-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Submission requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Submission requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#use-of-artificial-intelligence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use of artificial intelligence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-laboratory-completion-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Laboratory completion checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-laboratory-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Laboratory summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ros-sw-arch/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Operating Systems and Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Operating Systems and Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ros-sw-arch/module-0/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0 - Develpment Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_1" id="__nav_2_1_2_2_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 0 - Develpment Environment Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.1-environment-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1 Environment Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.2-native-ubuntu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2 Native Ubuntu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.3-ubuntu-wsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.3 Ubuntu WSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.4-ubuntu-vm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4 Ubunt VM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.5-ubuntu-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5 Ubuntu Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.6-programming-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6 Programming Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.7-ros2-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7 ROS 2 Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.8-ros2-development-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.8 ROS2 Development Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.9-visualisation-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.9 Visualisation & Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-0/0.10-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.10 Verification & Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ros-sw-arch/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_2" id="__nav_2_1_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.1-introduction-to-operating-systems.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction to OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.2-operating-systems-in-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 OS in Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.3-linux-foundations.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Linux Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.4-software-execution-and-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Software Execution & Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.5-networking-fundamentals-for-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Networking Fundamentals for Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/1.6-robotics-development-environment.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 Robotics Software Development Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/lab-1a-linux-terminal-filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1A - Linux Terminal and Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-1/lab-1b-processes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1B - Processes and Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../ros-sw-arch/module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Robotics Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_3" id="__nav_2_1_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Robotics Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ros-sw-arch/module-2/2.1-introduction-to-software-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction to Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Software Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Software Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Learning objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-system-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. System description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Preparation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-exercise-a-investigating-a-data-race" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Exercise A: Investigating a data race
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Exercise A: Investigating a data race">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-a1-declare-a-shared-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task A1: Declare a shared counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-a2-implement-the-counting-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task A2: Implement the counting function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-a3-create-two-concurrent-threads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task A3: Create two concurrent threads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-a4-investigate-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task A4: Investigate the results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-exercise-b-protecting-shared-data-using-mutexes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Exercise B: Protecting shared data using mutexes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Exercise B: Protecting shared data using mutexes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-b1-declare-a-mutex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task B1: Declare a mutex
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-b2-protect-the-shared-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task B2: Protect the shared counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-b3-evaluate-the-corrected-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task B3: Evaluate the corrected implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-b4-measure-the-elapsed-duration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task B4: Measure the elapsed duration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-exercise-c-automatic-locking-using-stdlock_guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Exercise C: Automatic locking using std::lock_guard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Exercise C: Automatic locking using std::lock_guard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-c1-modify-the-counting-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task C1: Modify the counting function
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-c2-verify-the-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task C2: Verify the implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-c3-investigate-the-effect-of-critical-section-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task C3: Investigate the effect of critical-section size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-exercise-d-atomic-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Exercise D: Atomic variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Exercise D: Atomic variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-d1-declare-an-atomic-counter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task D1: Declare an atomic counter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-d2-implement-atomic-increments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task D2: Implement atomic increments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-d3-read-the-final-counter-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task D3: Read the final counter value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-d4-compare-synchronisation-mechanisms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task D4: Compare synchronisation mechanisms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-d5-investigate-atomic-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task D5: Investigate atomic support
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-exercise-e-safe-sensor-data-exchange-between-periodic-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Exercise E: Safe sensor-data exchange between periodic tasks
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Exercise E: Safe sensor-data exchange between periodic tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e1-declare-the-shared-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E1: Declare the shared data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e2-implement-the-distance-sensing-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E2: Implement the distance-sensing task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e3-implement-the-motor-control-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E3: Implement the motor-control task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e4-implement-the-system-monitoring-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E4: Implement the system-monitoring task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e5-create-the-concurrent-threads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E5: Create the concurrent threads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-e6-verify-the-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task E6: Verify the implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-exercise-f-synchronisation-delays-and-deadline-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Exercise F: Synchronisation delays and deadline monitoring
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Exercise F: Synchronisation delays and deadline monitoring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f1-measure-mutex-acquisition-delay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F1: Measure mutex acquisition delay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f2-implement-deadline-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F2: Implement deadline monitoring
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f3-evaluate-normal-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F3: Evaluate normal operation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f4-introduce-an-excessively-long-critical-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F4: Introduce an excessively long critical section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f5-improve-the-critical-section-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F5: Improve the critical-section design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-f6-compare-the-three-implementations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task F6: Compare the three implementations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#completion-criteria_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Completion criteria
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-exercise-g-independent-programming-challenge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Exercise G: Independent programming challenge
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Exercise G: Independent programming challenge">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#additional-requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Additional requirement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-exercise-h-event-based-coordination-using-condition-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Exercise H: Event-based coordination using condition variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Exercise H: Event-based coordination using condition variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objective_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objective
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-h1-declare-the-shared-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task H1: Declare the shared resources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-h2-implement-the-producer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task H2: Implement the producer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-h3-implement-the-consumer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task H3: Implement the consumer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task-h4-verify-the-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task H4: Verify the implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#questions_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-submission-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Submission requirements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Submission requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#use-of-artificial-intelligence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use of artificial intelligence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-laboratory-completion-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Laboratory completion checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-laboratory-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Laboratory summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lab-3-safe-sensor-data-sharing">Lab 3: Safe Sensor-data Sharing<a class="headerlink" href="#lab-3-safe-sensor-data-sharing" title="Permanent link">&para;</a></h1>
+<p><strong>Estimated workload:</strong> 5 hours</p>
+<p><strong>Programming language:</strong> C++17</p>
+<p><strong>Prerequisites:</strong> Chapters 2.1–2.5 &amp; Labs 1–2</p>
+<p><strong>Hardware requirements:</strong> None</p>
+<h2 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">&para;</a></h2>
+<p>Concurrent tasks in robotic systems frequently exchange information.</p>
+<p>For example, a distance-sensing task may periodically update the distance to an obstacle, while a motor-control task uses this information to determine whether the robot should continue moving or stop.</p>
+<p>If multiple tasks access shared data without appropriate synchronisation, race conditions, data races and inconsistent program behaviour may occur.</p>
+<p>In this laboratory exercise, you will investigate these problems and implement synchronisation mechanisms using the C++ standard library.</p>
+<p>You will also investigate how synchronisation affects the timing behaviour of concurrent robotic tasks.</p>
+<h2 id="2-learning-objectives">2. Learning objectives<a class="headerlink" href="#2-learning-objectives" title="Permanent link">&para;</a></h2>
+<p>After completing this laboratory exercise, you should be able to:</p>
+<ul>
+<li>Identify shared-data access problems in concurrent programs.</li>
+<li>Explain the consequences of data races.</li>
+<li>Protect shared variables using mutexes.</li>
+<li>Use automatic mutex management through <code>std::lock_guard</code>.</li>
+<li>Implement simple shared-data operations using atomic variables.</li>
+<li>Exchange related sensor measurements safely between periodic tasks.</li>
+<li>Measure synchronisation-related waiting delays.</li>
+<li>Evaluate the effects of synchronisation on task response times and deadlines.</li>
+</ul>
+<h2 id="3-system-description">3. System description<a class="headerlink" href="#3-system-description" title="Permanent link">&para;</a></h2>
+<p>Consider a simulated mobile robot performing three concurrent tasks.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th style="text-align: right;">Intended period</th>
+<th style="text-align: right;">Relative deadline</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance sensing</td>
+<td style="text-align: right;">50 ms</td>
+<td style="text-align: right;">50 ms</td>
+<td>Update distance measurements and obstacle status.</td>
+</tr>
+<tr>
+<td>Motor control</td>
+<td style="text-align: right;">20 ms</td>
+<td style="text-align: right;">20 ms</td>
+<td>Determine the appropriate motor command.</td>
+</tr>
+<tr>
+<td>System monitoring</td>
+<td style="text-align: right;">200 ms</td>
+<td style="text-align: right;">200 ms</td>
+<td>Display the current sensor and motor-control status.</td>
+</tr>
+</tbody>
+</table>
+<p>The distance-sensing task produces measurements that are used by the motor-control and system-monitoring tasks.</p>
+<p>The motor-control task produces a simulated motor command that is also accessed by the system-monitoring task.</p>
+<p><img alt="Shared-data exchange between concurrent robotic tasks" src="../m2-images/figure-lab-3.1-shared-data-exchange.svg" /></p>
+<p><em>Figure Lab 3.1: Concurrent robotic tasks exchanging sensor measurements and motor commands through protected shared data.</em></p>
+<p>Unlike the independent tasks implemented in Lab 2, these tasks depend on information produced by other tasks.</p>
+<p>Appropriate synchronisation is therefore required to ensure that shared information remains consistent.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All sensor measurements and motor commands are simulated.</p>
+<p>This laboratory exercise does not require a physical robot, sensors or motor drivers.</p>
+</div>
+<h2 id="4-preparation">4. Preparation<a class="headerlink" href="#4-preparation" title="Permanent link">&para;</a></h2>
+<p>Create a directory named <code>lab-3</code> in your C++ laboratory workspace.</p>
+<p>Create separate C++ source files for the exercises:</p>
+<div class="highlight"><pre><span></span><code>lab-3/
+├── exercise-a.cpp
+├── exercise-b.cpp
+├── exercise-c.cpp
+├── exercise-d.cpp
+├── exercise-e.cpp
+├── exercise-f.cpp
+├── exercise-g.cpp
+└── exercise-h.cpp    # Optional
+</code></pre></div>
+<p>The following standard library headers will be useful:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;chrono&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;mutex&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;atomic&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iomanip&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;condition_variable&gt;</span>
+</code></pre></div>
+<p>Include only the headers required by each program.</p>
+<p>Compile your programs using the C++17 standard.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code><span class="n">g</span><span class="p">++</span> <span class="n">-std</span><span class="p">=</span><span class="n">c</span><span class="p">++</span><span class="n">17</span> <span class="n">-O0</span> <span class="n">-pthread</span> <span class="n">exercise-a</span><span class="p">.</span><span class="nb">cpp </span><span class="n">-o</span> <span class="n">exercise-a</span><span class="p">.</span><span class="n">exe</span>
+</code></pre></div>
+<p>Execute the program using:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">exercise-a</span><span class="p">.</span><span class="n">exe</span>
+</code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Programming requirements</p>
+<p>You are expected to implement the exercises yourself using the concepts introduced in Chapters 2.4 and 2.5.</p>
+<p>Code fragments are provided to guide your implementation.</p>
+<p>You must be able to explain the purpose and behaviour of every part of your submitted code.</p>
+</div>
+<h2 id="5-exercise-a-investigating-a-data-race">5. Exercise A: Investigating a data race<a class="headerlink" href="#5-exercise-a-investigating-a-data-race" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 30 minutes</p>
+<p><strong>File:</strong> <code>exercise-a.cpp</code></p>
+<h3 id="objective">Objective<a class="headerlink" href="#objective" title="Permanent link">&para;</a></h3>
+<p>Investigate the consequences of unsynchronised access to a shared variable.</p>
+<h3 id="scenario">Scenario<a class="headerlink" href="#scenario" title="Permanent link">&para;</a></h3>
+<p>Consider two simulated event-counting tasks that increment the same shared counter.</p>
+<p>For example, the counter could represent the total number of events detected by two sensors.</p>
+<h3 id="task-a1-declare-a-shared-counter">Task A1: Declare a shared counter<a class="headerlink" href="#task-a1-declare-a-shared-counter" title="Permanent link">&para;</a></h3>
+<p>Declare an ordinary global integer variable:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">eventCounter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="task-a2-implement-the-counting-function">Task A2: Implement the counting function<a class="headerlink" href="#task-a2-implement-the-counting-function" title="Permanent link">&para;</a></h3>
+<p>Create a function named <code>countEvents()</code>.</p>
+<p>The function should increment the shared counter 100,000 times.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">countEvents</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">100000</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">eventCounter</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="task-a3-create-two-concurrent-threads">Task A3: Create two concurrent threads<a class="headerlink" href="#task-a3-create-two-concurrent-threads" title="Permanent link">&para;</a></h3>
+<p>Inside <code>main()</code>, create two threads that execute the <code>countEvents()</code> function.</p>
+<p>Ensure that both threads are created before either thread is joined.</p>
+<p>After both threads have completed, display the expected and actual counter values.</p>
+<h3 id="task-a4-investigate-the-results">Task A4: Investigate the results<a class="headerlink" href="#task-a4-investigate-the-results" title="Permanent link">&para;</a></h3>
+<p>Execute the program five times.</p>
+<p>Record the results in the following table.</p>
+<table>
+<thead>
+<tr>
+<th>Execution</th>
+<th style="text-align: right;">Expected counter value</th>
+<th style="text-align: right;">Actual counter value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Intentionally incorrect program</p>
+<p>This program contains a data race and therefore has undefined behaviour in C++.</p>
+<p>The actual results are not predictable.</p>
+<p>Obtaining the expected counter value does not mean that the program is correct.</p>
+<p>This implementation is provided only to investigate incorrect concurrent programming.</p>
+</div>
+<h3 id="questions">Questions<a class="headerlink" href="#questions" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Why is the expected counter value 200,000?</li>
+<li>Why can concurrent increments interfere with each other?</li>
+<li>Why might different executions produce different results?</li>
+<li>Does calling <code>join()</code> prevent the data race between the two worker threads?</li>
+<li>Does obtaining the expected result prove that the program is free from data races?</li>
+</ol>
+<h3 id="completion-criteria">Completion criteria<a class="headerlink" href="#completion-criteria" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Two concurrent counting threads are implemented.</li>
+<li>The shared counter is accessed without synchronisation for demonstration purposes.</li>
+<li>Results from five executions are recorded.</li>
+<li>The cause of the data race is explained.</li>
+</ul>
+<h2 id="6-exercise-b-protecting-shared-data-using-mutexes">6. Exercise B: Protecting shared data using mutexes<a class="headerlink" href="#6-exercise-b-protecting-shared-data-using-mutexes" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 30 minutes</p>
+<p><strong>File:</strong> <code>exercise-b.cpp</code></p>
+<h3 id="objective_1">Objective<a class="headerlink" href="#objective_1" title="Permanent link">&para;</a></h3>
+<p>Correct the data race identified in Exercise A using mutual exclusion.</p>
+<h3 id="task-b1-declare-a-mutex">Task B1: Declare a mutex<a class="headerlink" href="#task-b1-declare-a-mutex" title="Permanent link">&para;</a></h3>
+<p>Copy your implementation from Exercise A into <code>exercise-b.cpp</code>.</p>
+<p>Include the <code>&lt;mutex&gt;</code> header and declare a global mutex:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="w"> </span><span class="n">counterMutex</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="task-b2-protect-the-shared-counter">Task B2: Protect the shared counter<a class="headerlink" href="#task-b2-protect-the-shared-counter" title="Permanent link">&para;</a></h3>
+<p>Modify the counting function so that each increment is protected by the mutex.</p>
+<p>Use the following operations:</p>
+<div class="highlight"><pre><span></span><code><span class="n">counterMutex</span><span class="p">.</span><span class="n">lock</span><span class="p">();</span>
+</code></pre></div>
+<p>and:</p>
+<div class="highlight"><pre><span></span><code><span class="n">counterMutex</span><span class="p">.</span><span class="n">unlock</span><span class="p">();</span>
+</code></pre></div>
+<p>Determine where these operations must be placed within the counting function.</p>
+<p>Both threads must use the same mutex when accessing the shared counter.</p>
+<h3 id="task-b3-evaluate-the-corrected-implementation">Task B3: Evaluate the corrected implementation<a class="headerlink" href="#task-b3-evaluate-the-corrected-implementation" title="Permanent link">&para;</a></h3>
+<p>Execute the program five times.</p>
+<p>Record the results.</p>
+<table>
+<thead>
+<tr>
+<th>Execution</th>
+<th style="text-align: right;">Expected counter value</th>
+<th style="text-align: right;">Actual counter value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">200000</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Compare the results with Exercise A.</p>
+<h3 id="task-b4-measure-the-elapsed-duration">Task B4: Measure the elapsed duration<a class="headerlink" href="#task-b4-measure-the-elapsed-duration" title="Permanent link">&para;</a></h3>
+<p>Use <code>std::chrono::steady_clock</code> to measure the total elapsed time from immediately before thread creation until both threads have completed.</p>
+<p>Record the elapsed duration of the correctly synchronised implementation.</p>
+<p>This measurement will be used in Exercises C and D.</p>
+<h3 id="questions_1">Questions<a class="headerlink" href="#questions_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li>What is the critical section in the counting function?</li>
+<li>Why must both threads use the same mutex?</li>
+<li>What happens when one thread attempts to acquire a mutex already owned by another thread?</li>
+<li>What could happen if a thread fails to release the mutex?</li>
+</ol>
+<h3 id="completion-criteria_1">Completion criteria<a class="headerlink" href="#completion-criteria_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The shared counter is protected using a mutex.</li>
+<li>Both threads follow the same locking protocol.</li>
+<li>The expected counter value is obtained.</li>
+<li>The total elapsed duration is measured.</li>
+</ul>
+<h2 id="7-exercise-c-automatic-locking-using-stdlock_guard">7. Exercise C: Automatic locking using std::lock_guard<a class="headerlink" href="#7-exercise-c-automatic-locking-using-stdlock_guard" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 30 minutes</p>
+<p><strong>File:</strong> <code>exercise-c.cpp</code></p>
+<h3 id="objective_2">Objective<a class="headerlink" href="#objective_2" title="Permanent link">&para;</a></h3>
+<p>Replace manual mutex management with automatic locking.</p>
+<h3 id="task-c1-modify-the-counting-function">Task C1: Modify the counting function<a class="headerlink" href="#task-c1-modify-the-counting-function" title="Permanent link">&para;</a></h3>
+<p>Copy your implementation from Exercise B into <code>exercise-c.cpp</code>.</p>
+<p>Replace the explicit <code>lock()</code> and <code>unlock()</code> operations with:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">counterMutex</span><span class="p">);</span>
+</code></pre></div>
+<p>Ensure that the lock guard is declared inside the appropriate scope.</p>
+<p>The mutex should be acquired before each increment and released automatically after that increment.</p>
+<h3 id="task-c2-verify-the-implementation">Task C2: Verify the implementation<a class="headerlink" href="#task-c2-verify-the-implementation" title="Permanent link">&para;</a></h3>
+<p>Execute the program three times.</p>
+<p>Verify that the expected counter value is obtained.</p>
+<h3 id="task-c3-investigate-the-effect-of-critical-section-size">Task C3: Investigate the effect of critical-section size<a class="headerlink" href="#task-c3-investigate-the-effect-of-critical-section-size" title="Permanent link">&para;</a></h3>
+<p>Consider two locking strategies.</p>
+<p><strong>Strategy 1:</strong> Acquire and release the mutex for every increment.</p>
+<p><strong>Strategy 2:</strong> Acquire the mutex once before the counting loop and release it after all increments have been completed.</p>
+<p>Implement and test both strategies.</p>
+<p>Measure the total elapsed duration of each implementation.</p>
+<table>
+<thead>
+<tr>
+<th>Locking strategy</th>
+<th style="text-align: right;">Final counter value</th>
+<th style="text-align: right;">Elapsed duration (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lock for every increment</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Lock for the entire loop</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Repeat each implementation three times and report the average elapsed duration.</p>
+<p>Restore Strategy 1 before continuing to Exercise D.</p>
+<h3 id="questions_2">Questions<a class="headerlink" href="#questions_2" title="Permanent link">&para;</a></h3>
+<ol>
+<li>When is a lock guard created and destroyed?</li>
+<li>Why is an explicit call to <code>unlock()</code> unnecessary?</li>
+<li>Which strategy performs more mutex acquisitions?</li>
+<li>Which strategy may cause another thread to wait for a longer continuous duration?</li>
+<li>Why might the implementation with the shortest total elapsed duration not be the most appropriate implementation for a time-critical application?</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Acquiring a mutex once for an entire loop may reduce locking overhead.</p>
+<p>However, it can also increase the duration for which other threads are prevented from accessing the protected resource.</p>
+<p>Real-time systems must consider both execution efficiency and blocking delays.</p>
+</div>
+<h3 id="completion-criteria_2">Completion criteria<a class="headerlink" href="#completion-criteria_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Automatic mutex management is implemented correctly.</li>
+<li>Both locking strategies are investigated.</li>
+<li>Their elapsed durations are compared.</li>
+<li>The relationship between critical-section size and waiting delays is explained.</li>
+</ul>
+<h2 id="8-exercise-d-atomic-variables">8. Exercise D: Atomic variables<a class="headerlink" href="#8-exercise-d-atomic-variables" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 30 minutes</p>
+<p><strong>File:</strong> <code>exercise-d.cpp</code></p>
+<h3 id="objective_3">Objective<a class="headerlink" href="#objective_3" title="Permanent link">&para;</a></h3>
+<p>Implement a shared counter using atomic operations instead of a mutex.</p>
+<h3 id="task-d1-declare-an-atomic-counter">Task D1: Declare an atomic counter<a class="headerlink" href="#task-d1-declare-an-atomic-counter" title="Permanent link">&para;</a></h3>
+<p>Copy your implementation from Exercise A into <code>exercise-d.cpp</code>.</p>
+<p>Include the <code>&lt;atomic&gt;</code> header.</p>
+<p>Replace the ordinary integer counter with:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">atomic</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">eventCounter</span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+</code></pre></div>
+<h3 id="task-d2-implement-atomic-increments">Task D2: Implement atomic increments<a class="headerlink" href="#task-d2-implement-atomic-increments" title="Permanent link">&para;</a></h3>
+<p>Retain the increment operation:</p>
+<div class="highlight"><pre><span></span><code><span class="n">eventCounter</span><span class="o">++</span><span class="p">;</span>
+</code></pre></div>
+<p>Unlike the increment operation on an ordinary integer, this operation is atomic for <code>std::atomic&lt;int&gt;</code>.</p>
+<p>Alternatively, the following operation can be used:</p>
+<div class="highlight"><pre><span></span><code><span class="n">eventCounter</span><span class="p">.</span><span class="n">fetch_add</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</code></pre></div>
+<p>Do not use a mutex in this implementation.</p>
+<h3 id="task-d3-read-the-final-counter-value">Task D3: Read the final counter value<a class="headerlink" href="#task-d3-read-the-final-counter-value" title="Permanent link">&para;</a></h3>
+<p>Use the <code>load()</code> operation to retrieve the final counter value:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">eventCounter</span><span class="p">.</span><span class="n">load</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="task-d4-compare-synchronisation-mechanisms">Task D4: Compare synchronisation mechanisms<a class="headerlink" href="#task-d4-compare-synchronisation-mechanisms" title="Permanent link">&para;</a></h3>
+<p>Execute the atomic implementation three times and measure its average total elapsed duration.</p>
+<p>Repeat the corresponding measurements for the mutex-based implementations if necessary.</p>
+<table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th style="text-align: right;">Final counter value</th>
+<th style="text-align: right;">Average elapsed duration (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manual mutex locking — Exercise B</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Lock guard, one lock per increment — Exercise C</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Atomic counter — Exercise D</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Use the same compiler optimisation settings and number of increments for all implementations.</p>
+<h3 id="task-d5-investigate-atomic-support">Task D5: Investigate atomic support<a class="headerlink" href="#task-d5-investigate-atomic-support" title="Permanent link">&para;</a></h3>
+<p>Display whether the atomic counter is lock-free on your system:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">boolalpha</span>
+<span class="w">          </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">eventCounter</span><span class="p">.</span><span class="n">is_lock_free</span><span class="p">()</span>
+<span class="w">          </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</code></pre></div>
+<p>Record the result.</p>
+<h3 id="questions_3">Questions<a class="headerlink" href="#questions_3" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Why does the atomic increment avoid the data race?</li>
+<li>Is an atomic variable always lock-free?</li>
+<li>Which implementation produced the shortest average elapsed duration on your system?</li>
+<li>Can separate atomic variables automatically guarantee consistency between multiple related sensor values?</li>
+<li>Give one example of a robotic application in which an atomic variable would be appropriate.</li>
+</ol>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>A shorter measured elapsed duration does not establish that a synchronisation mechanism is universally faster or more suitable for real-time operation.</p>
+<p>The results depend on the processor, operating system, compiler and implementation.</p>
+</div>
+<h3 id="completion-criteria_3">Completion criteria<a class="headerlink" href="#completion-criteria_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The shared counter is implemented using <code>std::atomic&lt;int&gt;</code>.</li>
+<li>The expected counter value is obtained.</li>
+<li>The mutex-based and atomic implementations are compared.</li>
+<li>The lock-free property is investigated.</li>
+</ul>
+<h2 id="9-exercise-e-safe-sensor-data-exchange-between-periodic-tasks">9. Exercise E: Safe sensor-data exchange between periodic tasks<a class="headerlink" href="#9-exercise-e-safe-sensor-data-exchange-between-periodic-tasks" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 75 minutes</p>
+<p><strong>File:</strong> <code>exercise-e.cpp</code></p>
+<h3 id="objective_4">Objective<a class="headerlink" href="#objective_4" title="Permanent link">&para;</a></h3>
+<p>Implement a simulated robotic system in which concurrent periodic tasks safely exchange sensor measurements and motor commands.</p>
+<h3 id="task-e1-declare-the-shared-data">Task E1: Declare the shared data<a class="headerlink" href="#task-e1-declare-the-shared-data" title="Permanent link">&para;</a></h3>
+<p>Declare the following shared variables:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">obstacleDetected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">motorCommand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">;</span>
+</code></pre></div>
+<p>The <code>distance</code> and <code>obstacleDetected</code> variables represent related sensor information.</p>
+<p>The <code>motorCommand</code> variable represents the most recently determined motor-control command.</p>
+<p>Declare two mutexes:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="w"> </span><span class="n">sensorMutex</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="w"> </span><span class="n">commandMutex</span><span class="p">;</span>
+</code></pre></div>
+<p>The first mutex protects the sensor data, while the second protects the motor command.</p>
+<h3 id="task-e2-implement-the-distance-sensing-task">Task E2: Implement the distance-sensing task<a class="headerlink" href="#task-e2-implement-the-distance-sensing-task" title="Permanent link">&para;</a></h3>
+<p>Create a function named <code>distanceSensing()</code>.</p>
+<p>The function should use the following simulated distance measurements:</p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">measurements</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.6</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span>
+<span class="w">    </span><span class="mf">0.15</span><span class="p">,</span><span class="w"> </span><span class="mf">0.10</span><span class="p">,</span><span class="w"> </span><span class="mf">0.30</span><span class="p">,</span><span class="w"> </span><span class="mf">0.50</span><span class="p">,</span><span class="w"> </span><span class="mf">0.80</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>An obstacle is considered detected when the measured distance is less than 0.2 m.</p>
+<p>The distance-sensing task must:</p>
+<ul>
+<li>Execute with a period of 50 ms.</li>
+<li>Use an absolute periodic release schedule.</li>
+<li>Update the distance measurement and obstacle status together.</li>
+<li>Protect both shared variables using <code>sensorMutex</code>.</li>
+<li>Use <code>std::lock_guard</code> for automatic mutex management.</li>
+</ul>
+<p>The following code fragment illustrates the protected update:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">sensorMutex</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">measurement</span><span class="p">;</span>
+<span class="w">    </span><span class="n">obstacleDetected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">measurement</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.2</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Repeat the measurement sequence as necessary to execute 40 task instances.</p>
+<h3 id="task-e3-implement-the-motor-control-task">Task E3: Implement the motor-control task<a class="headerlink" href="#task-e3-implement-the-motor-control-task" title="Permanent link">&para;</a></h3>
+<p>Create a function named <code>motorControl()</code>.</p>
+<p>The motor-control task must:</p>
+<ul>
+<li>Execute with a period of 20 ms.</li>
+<li>Use an absolute periodic release schedule.</li>
+<li>Retrieve a consistent snapshot of the shared sensor data.</li>
+<li>Determine the appropriate motor command.</li>
+<li>Update the shared motor command using <code>commandMutex</code>.</li>
+<li>Execute 100 task instances.</li>
+</ul>
+<p>First, declare two local variables:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">measuredDistance</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">obstacle</span><span class="p">;</span>
+</code></pre></div>
+<p>Copy the shared sensor values while holding the sensor mutex:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">sensorMutex</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">measuredDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">distance</span><span class="p">;</span>
+<span class="w">    </span><span class="n">obstacle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obstacleDetected</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>After releasing the mutex, determine the motor command according to the following conditions:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Motor command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Obstacle detected</td>
+<td>STOP</td>
+</tr>
+<tr>
+<td>No obstacle detected</td>
+<td>MOVE</td>
+</tr>
+</tbody>
+</table>
+<p>Store the determined command in a local variable before updating the shared <code>motorCommand</code> variable.</p>
+<p>Protect the shared motor command using <code>commandMutex</code>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The sensor mutex must be released before performing the motor-command calculation.</p>
+<p>Similarly, avoid holding the sensor mutex while acquiring the command mutex.</p>
+<p>This keeps the critical sections short and avoids unnecessary nested locking.</p>
+</div>
+<h3 id="task-e4-implement-the-system-monitoring-task">Task E4: Implement the system-monitoring task<a class="headerlink" href="#task-e4-implement-the-system-monitoring-task" title="Permanent link">&para;</a></h3>
+<p>Create a function named <code>systemMonitoring()</code>.</p>
+<p>The system-monitoring task must:</p>
+<ul>
+<li>Execute with a period of 200 ms.</li>
+<li>Use an absolute periodic release schedule.</li>
+<li>Retrieve the shared distance measurement and obstacle status.</li>
+<li>Retrieve the most recently determined motor command.</li>
+<li>Display the retrieved information.</li>
+<li>Execute 10 task instances.</li>
+</ul>
+<p>Copy the shared sensor data and motor command into local variables using their respective mutexes.</p>
+<p>Release both mutexes before displaying the information.</p>
+<p>One possible output format is:</p>
+<div class="highlight"><pre><span></span><code>Distance: 0.80 m | Obstacle: NO  | Motor: MOVE
+Distance: 0.25 m | Obstacle: NO  | Motor: MOVE
+Distance: 0.15 m | Obstacle: YES | Motor: STOP
+Distance: 0.50 m | Obstacle: NO  | Motor: MOVE
+</code></pre></div>
+<p>The actual output will depend on the execution order and timing of the tasks.</p>
+<div class="admonition note">
+<p class="admonition-title">Consistency between different tasks</p>
+<p>The distance measurement and obstacle status are retrieved together as a consistent sensor-data snapshot.</p>
+<p>However, the motor command may have been calculated using an earlier sensor measurement.</p>
+<p>Therefore, the displayed sensor data and motor command do not necessarily represent exactly the same instant.</p>
+<p>This is a normal consideration in asynchronous robotic systems.</p>
+</div>
+<h3 id="task-e5-create-the-concurrent-threads">Task E5: Create the concurrent threads<a class="headerlink" href="#task-e5-create-the-concurrent-threads" title="Permanent link">&para;</a></h3>
+<p>Inside <code>main()</code>, create three worker threads:</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="nf">sensorThread</span><span class="p">(</span><span class="n">distanceSensing</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="nf">motorThread</span><span class="p">(</span><span class="n">motorControl</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="kr">thread</span><span class="w"> </span><span class="nf">monitoringThread</span><span class="p">(</span><span class="n">systemMonitoring</span><span class="p">);</span>
+</code></pre></div>
+<p>Ensure that all three threads are created before calling <code>join()</code>.</p>
+<p>The tasks should operate for approximately two seconds.</p>
+<h3 id="task-e6-verify-the-implementation">Task E6: Verify the implementation<a class="headerlink" href="#task-e6-verify-the-implementation" title="Permanent link">&para;</a></h3>
+<p>Execute the program several times.</p>
+<p>Verify that:</p>
+<ul>
+<li>All three tasks execute concurrently.</li>
+<li>Sensor measurements are updated periodically.</li>
+<li>The motor-control task responds to the obstacle status.</li>
+<li>Related sensor variables are accessed consistently.</li>
+<li>All conflicting accesses to shared data are protected.</li>
+<li>No mutex is held during console output or periodic waiting.</li>
+</ul>
+<h3 id="questions_4">Questions<a class="headerlink" href="#questions_4" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Why must <code>distance</code> and <code>obstacleDetected</code> be protected together?</li>
+<li>Why does the motor-control task copy the shared sensor data into local variables?</li>
+<li>Why should motor-command calculations be performed outside the sensor critical section?</li>
+<li>Why is the system-monitoring task assigned a longer period than the motor-control task?</li>
+<li>Does protecting the shared variables guarantee that the motor command always corresponds to the latest sensor measurement?</li>
+<li>What could happen if the motor-control task reads the sensor variables without acquiring the sensor mutex?</li>
+</ol>
+<h3 id="completion-criteria_4">Completion criteria<a class="headerlink" href="#completion-criteria_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Three concurrent periodic tasks are implemented.</li>
+<li>Absolute periodic release schedules are used.</li>
+<li>Related sensor variables are updated and retrieved consistently.</li>
+<li>Shared motor commands are protected.</li>
+<li>Automatic mutex management is implemented correctly.</li>
+<li>Critical sections are kept short.</li>
+</ul>
+<h2 id="10-exercise-f-synchronisation-delays-and-deadline-monitoring">10. Exercise F: Synchronisation delays and deadline monitoring<a class="headerlink" href="#10-exercise-f-synchronisation-delays-and-deadline-monitoring" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 45 minutes</p>
+<p><strong>File:</strong> <code>exercise-f.cpp</code></p>
+<h3 id="objective_5">Objective<a class="headerlink" href="#objective_5" title="Permanent link">&para;</a></h3>
+<p>Investigate how mutex-related waiting delays affect the response time and deadline satisfaction of a periodic robotic task.</p>
+<h3 id="task-f1-measure-mutex-acquisition-delay">Task F1: Measure mutex acquisition delay<a class="headerlink" href="#task-f1-measure-mutex-acquisition-delay" title="Permanent link">&para;</a></h3>
+<p>Copy your implementation from Exercise E into <code>exercise-f.cpp</code>.</p>
+<p>Modify the motor-control task to measure the elapsed time required to acquire <code>sensorMutex</code>.</p>
+<p>Record the time immediately before attempting to acquire the mutex:</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">requestTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">steady_clock</span><span class="o">::</span><span class="n">now</span><span class="p">();</span>
+</code></pre></div>
+<p>Record another time immediately after acquiring the mutex.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">measuredDistance</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">obstacle</span><span class="p">;</span>
+<span class="kt">double</span><span class="w"> </span><span class="n">acquisitionDelay</span><span class="p">;</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">requestTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">steady_clock</span><span class="o">::</span><span class="n">now</span><span class="p">();</span>
+
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">sensorMutex</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">acquisitionTime</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">steady_clock</span><span class="o">::</span><span class="n">now</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">acquisitionDelay</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">duration</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">milli</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">            </span><span class="n">acquisitionTime</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">requestTime</span><span class="p">).</span><span class="n">count</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">measuredDistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">distance</span><span class="p">;</span>
+<span class="w">    </span><span class="n">obstacle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obstacleDetected</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The measured mutex acquisition delay is:</p>
+<div class="arithmatex">\[
+W_{i,k} = a_{i,k} - q_{i,k}
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\(W_{i,k}\)</span> is the measured mutex acquisition delay (ms).</li>
+<li><span class="arithmatex">\(q_{i,k}\)</span> is the time immediately before requesting the mutex.</li>
+<li><span class="arithmatex">\(a_{i,k}\)</span> is the time immediately after acquiring the mutex.</li>
+<li><span class="arithmatex">\(i\)</span> is the task index.</li>
+<li><span class="arithmatex">\(k\)</span> is the task instance index.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The measured acquisition delay includes mutex acquisition overhead and any scheduling delays occurring during the measurement.</p>
+<p>It is not necessarily equal to the exact duration for which the thread was blocked.</p>
+</div>
+<h3 id="task-f2-implement-deadline-monitoring">Task F2: Implement deadline monitoring<a class="headerlink" href="#task-f2-implement-deadline-monitoring" title="Permanent link">&para;</a></h3>
+<p>Use the deadline-monitoring approach introduced in Lab 2.</p>
+<p>The motor-control task has:</p>
+<ul>
+<li>Intended period: 20 ms.</li>
+<li>Relative deadline: 20 ms.</li>
+<li>Number of task instances: 100.</li>
+</ul>
+<p>Calculate the absolute deadline of each motor-control instance.</p>
+<p>Record its completion time after updating the shared motor command.</p>
+<p>Calculate the response time:</p>
+<div class="arithmatex">\[
+R_{i,k} = f_{i,k} - r_{i,k}
+\]</div>
+<p>where:</p>
+<ul>
+<li><span class="arithmatex">\(R_{i,k}\)</span> is the response time.</li>
+<li><span class="arithmatex">\(f_{i,k}\)</span> is the completion time.</li>
+<li><span class="arithmatex">\(r_{i,k}\)</span> is the intended release time.</li>
+</ul>
+<p>A deadline miss occurs when:</p>
+<div class="arithmatex">\[
+f_{i,k} &gt; d_{i,k}
+\]</div>
+<p>where <span class="arithmatex">\(d_{i,k}\)</span> is the absolute deadline.</p>
+<p>Store the acquisition-delay and response-time measurements in local vectors.</p>
+<p>Report the results after the motor-control loop has completed.</p>
+<h3 id="task-f3-evaluate-normal-operation">Task F3: Evaluate normal operation<a class="headerlink" href="#task-f3-evaluate-normal-operation" title="Permanent link">&para;</a></h3>
+<p>Execute the program without introducing additional waiting inside the critical sections.</p>
+<p>Record:</p>
+<ul>
+<li>Average mutex acquisition delay.</li>
+<li>Maximum measured mutex acquisition delay.</li>
+<li>Average response time.</li>
+<li>Maximum measured response time.</li>
+<li>Number of deadline misses.</li>
+</ul>
+<h3 id="task-f4-introduce-an-excessively-long-critical-section">Task F4: Introduce an excessively long critical section<a class="headerlink" href="#task-f4-introduce-an-excessively-long-critical-section" title="Permanent link">&para;</a></h3>
+<p>Modify the distance-sensing task so that it holds the sensor mutex for an additional 30 ms during every sensor update.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">sensorMutex</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">measurement</span><span class="p">;</span>
+<span class="w">    </span><span class="n">obstacleDetected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">measurement</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.2</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// Intentionally poor critical-section design.</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">milliseconds</span><span class="p">(</span><span class="mi">30</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Execute the program again.</p>
+<p>Observe how the longer critical section affects the motor-control task.</p>
+<p><img alt="Effect of long critical sections on motor-control timing" src="../m2-images/figure-lab-3.2-blocking-delay.svg" /></p>
+<p><em>Figure Lab 3.2: An excessively long sensor critical section can delay the motor-control task and cause a deadline miss.</em></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The additional delay inside the critical section is intentional.</p>
+<p>It demonstrates poor synchronisation design and should not be retained in a correctly designed robotic application.</p>
+</div>
+<h3 id="task-f5-improve-the-critical-section-design">Task F5: Improve the critical-section design<a class="headerlink" href="#task-f5-improve-the-critical-section-design" title="Permanent link">&para;</a></h3>
+<p>Move the additional 30 ms simulated operation outside the protected critical section.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Simulated operation outside the critical section.</span>
+<span class="n">std</span><span class="o">::</span><span class="n">this_thread</span><span class="o">::</span><span class="n">sleep_for</span><span class="p">(</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">milliseconds</span><span class="p">(</span><span class="mi">30</span><span class="p">));</span>
+
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">lock_guard</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">lock</span><span class="p">(</span><span class="n">sensorMutex</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">measurement</span><span class="p">;</span>
+<span class="w">    </span><span class="n">obstacleDetected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">measurement</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.2</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Execute the program again and compare the results.</p>
+<h3 id="task-f6-compare-the-three-implementations">Task F6: Compare the three implementations<a class="headerlink" href="#task-f6-compare-the-three-implementations" title="Permanent link">&para;</a></h3>
+<p>Complete the following table.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: right;">Normal operation</th>
+<th style="text-align: right;">30 ms delay inside critical section</th>
+<th style="text-align: right;">30 ms delay outside critical section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average mutex acquisition delay (ms)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Maximum measured acquisition delay (ms)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Average response time (ms)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Maximum measured response time (ms)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Number of deadline misses</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td>Deadline miss ratio (%)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Repeat each implementation at least three times.</p>
+<p>Report the average of the run averages, the largest observed maximum and the total number of deadline misses across the runs.</p>
+<p>Calculate the deadline miss ratio using the total number of evaluated instances across all runs.</p>
+<h3 id="questions_5">Questions<a class="headerlink" href="#questions_5" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Why does holding the sensor mutex for 30 ms affect the motor-control task?</li>
+<li>Can a correctly synchronised task still miss its deadline?</li>
+<li>Why does moving the simulated operation outside the critical section reduce mutex-related waiting?</li>
+<li>Does the improved implementation necessarily eliminate all deadline misses?</li>
+<li>What effect might the additional sensor-processing duration have on the freshness of the sensor data?</li>
+</ol>
+<h3 id="completion-criteria_5">Completion criteria<a class="headerlink" href="#completion-criteria_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Mutex acquisition delays are measured.</li>
+<li>Motor-control response times are measured.</li>
+<li>Deadline misses are detected.</li>
+<li>Three critical-section implementations are compared.</li>
+<li>The relationship between synchronisation and timing correctness is explained.</li>
+</ul>
+<h2 id="11-exercise-g-independent-programming-challenge">11. Exercise G: Independent programming challenge<a class="headerlink" href="#11-exercise-g-independent-programming-challenge" title="Permanent link">&para;</a></h2>
+<p><strong>Estimated workload:</strong> 45 minutes</p>
+<p><strong>File:</strong> <code>exercise-g.cpp</code></p>
+<h3 id="objective_6">Objective<a class="headerlink" href="#objective_6" title="Permanent link">&para;</a></h3>
+<p>Apply periodic scheduling and shared-data synchronisation to a simulated autonomous mobile robot.</p>
+<h3 id="scenario_1">Scenario<a class="headerlink" href="#scenario_1" title="Permanent link">&para;</a></h3>
+<p>An autonomous mobile robot performs three concurrent tasks:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th style="text-align: right;">Period</th>
+<th style="text-align: right;">Relative deadline</th>
+<th style="text-align: right;">Number of instances</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance sensing</td>
+<td style="text-align: right;">40 ms</td>
+<td style="text-align: right;">40 ms</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>Motor control</td>
+<td style="text-align: right;">25 ms</td>
+<td style="text-align: right;">25 ms</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td>System monitoring</td>
+<td style="text-align: right;">200 ms</td>
+<td style="text-align: right;">200 ms</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<p>The distance-sensing task produces measurements using the following repeating sequence:</p>
+<div class="highlight"><pre><span></span><code>1.20, 0.90, 0.60, 0.45, 0.30,
+0.20, 0.10, 0.25, 0.70, 1.00
+</code></pre></div>
+<p>All measurements are expressed in metres.</p>
+<p>The sensor task must also maintain an obstacle-status variable indicating whether the measured distance is less than or equal to 0.25 m.</p>
+<p>The motor-control task must determine its command according to the following requirements:</p>
+<table>
+<thead>
+<tr>
+<th>Measured distance, d</th>
+<th>Motor command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(d &gt; 0.50\ \text{m}\)</span></td>
+<td>MOVE</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(0.25\ \text{m} &lt; d \leq 0.50\ \text{m}\)</span></td>
+<td>SLOW</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(d \leq 0.25\ \text{m}\)</span></td>
+<td>STOP</td>
+</tr>
+</tbody>
+</table>
+<h3 id="implementation-requirements">Implementation requirements<a class="headerlink" href="#implementation-requirements" title="Permanent link">&para;</a></h3>
+<p>Develop a C++ program that:</p>
+<ol>
+<li>Implements all three tasks as separate functions.</li>
+<li>Executes each task in a separate thread.</li>
+<li>Uses absolute periodic release schedules.</li>
+<li>Protects related sensor variables using a mutex.</li>
+<li>Protects the shared motor command using a separate mutex.</li>
+<li>Uses <code>std::lock_guard</code> for mutex management.</li>
+<li>Measures the response times of the motor-control task.</li>
+<li>Detects and counts motor-control deadline misses.</li>
+<li>Uses an atomic counter to count motor-control instances that issue the STOP command.</li>
+<li>Displays sensor measurements, obstacle status and motor commands periodically.</li>
+</ol>
+<p>At the end of the program, display:</p>
+<ul>
+<li>Total number of motor-control instances.</li>
+<li>Number of instances issuing the STOP command.</li>
+<li>Average motor-control response time.</li>
+<li>Maximum measured motor-control response time.</li>
+<li>Number of motor-control deadline misses.</li>
+<li>Deadline miss ratio.</li>
+</ul>
+<h3 id="analysis">Analysis<a class="headerlink" href="#analysis" title="Permanent link">&para;</a></h3>
+<p>Answer the following questions:</p>
+<ol>
+<li>Why is a mutex used for the related sensor variables?</li>
+<li>Why is an atomic variable sufficient for the STOP-command counter?</li>
+<li>Why should console output be performed outside critical sections?</li>
+<li>How would increasing the sensor-task period affect the responsiveness of the robot?</li>
+<li>Does the absence of observed deadline misses establish that the implementation is safe for deployment on a physical robot?</li>
+</ol>
+<h3 id="additional-requirement">Additional requirement<a class="headerlink" href="#additional-requirement" title="Permanent link">&para;</a></h3>
+<p>Introduce an additional simulated operation lasting 35 ms inside the sensor critical section during every fifth sensor update.</p>
+<p>Evaluate its effect on the motor-control task.</p>
+<p>Remove the intentional timing problem after completing the investigation.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>This is an independent programming exercise.</p>
+<p>You may reuse and adapt your previous implementations, but you must determine how to combine the required functionality.</p>
+<p>You should be able to explain your synchronisation strategy and justify your implementation decisions.</p>
+</div>
+<h2 id="12-exercise-h-event-based-coordination-using-condition-variables">12. Exercise H: Event-based coordination using condition variables<a class="headerlink" href="#12-exercise-h-event-based-coordination-using-condition-variables" title="Permanent link">&para;</a></h2>
+<p><strong>Optional exercise</strong></p>
+<p><strong>File:</strong> <code>exercise-h.cpp</code></p>
+<h3 id="objective_7">Objective<a class="headerlink" href="#objective_7" title="Permanent link">&para;</a></h3>
+<p>Implement event-based coordination between a sensor task and a processing task.</p>
+<h3 id="scenario_2">Scenario<a class="headerlink" href="#scenario_2" title="Permanent link">&para;</a></h3>
+<p>A sensor task produces five distance measurements.</p>
+<p>Instead of periodically checking whether a new measurement is available, the processing task waits until the sensor task produces new data.</p>
+<h3 id="task-h1-declare-the-shared-resources">Task H1: Declare the shared resources<a class="headerlink" href="#task-h1-declare-the-shared-resources" title="Permanent link">&para;</a></h3>
+<p>Declare the following shared variables and synchronisation objects:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">dataReady</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="w"> </span><span class="n">sensorMutex</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">condition_variable</span><span class="w"> </span><span class="n">sensorCondition</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="task-h2-implement-the-producer">Task H2: Implement the producer<a class="headerlink" href="#task-h2-implement-the-producer" title="Permanent link">&para;</a></h3>
+<p>The sensor task should produce the following measurements:</p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">measurements</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.6</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span><span class="w"> </span><span class="mf">0.15</span><span class="p">,</span><span class="w"> </span><span class="mf">0.10</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>Introduce a simulated measurement interval of 100 ms.</p>
+<p>Before publishing a measurement, ensure that the previous measurement has been consumed.</p>
+<p>The producer should:</p>
+<ol>
+<li>Wait until <code>dataReady</code> is false.</li>
+<li>Update the shared distance measurement.</li>
+<li>Set <code>dataReady</code> to true.</li>
+<li>Release the mutex.</li>
+<li>Notify the consumer.</li>
+</ol>
+<p>The producer can wait for an available slot using:</p>
+<div class="highlight"><pre><span></span><code><span class="n">sensorCondition</span><span class="p">.</span><span class="n">wait</span><span class="p">(</span><span class="n">lock</span><span class="p">,</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">!</span><span class="n">dataReady</span><span class="p">;</span>
+<span class="p">});</span>
+</code></pre></div>
+<p>Use <code>std::unique_lock&lt;std::mutex&gt;</code> when waiting.</p>
+<h3 id="task-h3-implement-the-consumer">Task H3: Implement the consumer<a class="headerlink" href="#task-h3-implement-the-consumer" title="Permanent link">&para;</a></h3>
+<p>The processing task should:</p>
+<ol>
+<li>Wait until <code>dataReady</code> is true.</li>
+<li>Copy the shared distance measurement.</li>
+<li>Set <code>dataReady</code> to false.</li>
+<li>Release the mutex.</li>
+<li>Notify the producer.</li>
+<li>Process and display the measurement.</li>
+</ol>
+<p>The consumer can wait for available data using:</p>
+<div class="highlight"><pre><span></span><code><span class="n">sensorCondition</span><span class="p">.</span><span class="n">wait</span><span class="p">(</span><span class="n">lock</span><span class="p">,</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dataReady</span><span class="p">;</span>
+<span class="p">});</span>
+</code></pre></div>
+<p>The producer and consumer should each execute five iterations.</p>
+<p>Use the same mutex to protect <code>distance</code> and <code>dataReady</code>.</p>
+<h3 id="task-h4-verify-the-implementation">Task H4: Verify the implementation<a class="headerlink" href="#task-h4-verify-the-implementation" title="Permanent link">&para;</a></h3>
+<p>Ensure that all five measurements are processed exactly once and in the order in which they are produced.</p>
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>Measurement received: 0.8 m
+Measurement received: 0.6 m
+Measurement received: 0.4 m
+Measurement received: 0.15 m
+Measurement received: 0.1 m
+</code></pre></div>
+<h3 id="questions_6">Questions<a class="headerlink" href="#questions_6" title="Permanent link">&para;</a></h3>
+<ol>
+<li>How does a condition variable differ from periodically checking a shared flag?</li>
+<li>Why is <code>std::unique_lock</code> required instead of <code>std::lock_guard</code> when waiting?</li>
+<li>Why must the producer wait until the previous measurement has been consumed?</li>
+<li>Why is a predicate supplied to the <code>wait()</code> operation?</li>
+<li>Why might indefinite waiting be unsuitable for a time-critical robotic application?</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This implementation represents a producer–consumer system with a single available storage slot.</p>
+<p>More advanced implementations may use buffers or queues to store multiple measurements.</p>
+<p>In some robotic control applications, processing the most recent measurement is preferable to processing every historical measurement.</p>
+</div>
+<h2 id="13-submission-requirements">13. Submission requirements<a class="headerlink" href="#13-submission-requirements" title="Permanent link">&para;</a></h2>
+<p>Submit the following compulsory C++ source files:</p>
+<ul>
+<li><code>exercise-a.cpp</code></li>
+<li><code>exercise-b.cpp</code></li>
+<li><code>exercise-c.cpp</code></li>
+<li><code>exercise-d.cpp</code></li>
+<li><code>exercise-e.cpp</code></li>
+<li><code>exercise-f.cpp</code></li>
+<li><code>exercise-g.cpp</code></li>
+</ul>
+<p>If you complete the optional exercise, also submit:</p>
+<ul>
+<li><code>exercise-h.cpp</code></li>
+</ul>
+<p>Additionally, submit a short laboratory report containing:</p>
+<ul>
+<li>The completed measurement tables.</li>
+<li>Relevant calculations.</li>
+<li>Answers to the exercise questions.</li>
+<li>Representative program outputs.</li>
+<li>A comparison of mutex-based and atomic implementations.</li>
+<li>An analysis of the effects of critical-section duration on task timing.</li>
+<li>A description of implementation problems encountered and how they were resolved.</li>
+</ul>
+<p>Do not submit compiled executable files.</p>
+<h3 id="use-of-artificial-intelligence">Use of artificial intelligence<a class="headerlink" href="#use-of-artificial-intelligence" title="Permanent link">&para;</a></h3>
+<p>AI-based tools may be used to clarify programming concepts, understand compiler errors and assist with debugging.</p>
+<p>However, you are expected to implement the exercises yourself and understand all submitted code.</p>
+<p>If AI-based tools are used, briefly document:</p>
+<ul>
+<li>The purpose for which the tool was used.</li>
+<li>Which parts of the implementation were assisted by AI.</li>
+<li>How you verified and modified the suggested solution.</li>
+</ul>
+<p>You may be asked to explain or modify your implementation independently.</p>
+<h2 id="14-laboratory-completion-checklist">14. Laboratory completion checklist<a class="headerlink" href="#14-laboratory-completion-checklist" title="Permanent link">&para;</a></h2>
+<p>Before submitting your work, ensure that:</p>
+<ul>
+<li>[ ] All seven compulsory exercises have been completed.</li>
+<li>[ ] All programs compile using C++17.</li>
+<li>[ ] All worker threads are correctly joined.</li>
+<li>[ ] The data race in Exercise A has been investigated.</li>
+<li>[ ] Shared counters have been implemented using mutexes and atomic variables.</li>
+<li>[ ] Automatic mutex management has been implemented correctly.</li>
+<li>[ ] Related sensor variables are accessed consistently.</li>
+<li>[ ] Shared motor commands are protected.</li>
+<li>[ ] Mutex acquisition delays and response times have been measured.</li>
+<li>[ ] The effects of excessively long critical sections have been evaluated.</li>
+<li>[ ] All required measurement tables have been completed.</li>
+<li>[ ] The exercise questions have been answered.</li>
+<li>[ ] You can explain your submitted implementation.</li>
+</ul>
+<h2 id="15-laboratory-summary">15. Laboratory summary<a class="headerlink" href="#15-laboratory-summary" title="Permanent link">&para;</a></h2>
+<p>In this laboratory exercise, you investigated the challenges associated with shared-data access in concurrent robotic systems.</p>
+<p>You implemented mutexes, automatic locking and atomic variables to protect shared resources.</p>
+<p>You also investigated how synchronisation-related waiting delays can affect task response times and deadline satisfaction.</p>
+<p>Correct synchronisation is essential for functional correctness. However, the timing consequences of synchronisation must also be considered when designing real-time robotic systems.</p>
+<p>In Module 3, you will combine periodic scheduling, concurrent programming, shared-data management and timing verification to develop an integrated time-critical robotic application.</p>
+<p><strong>Next:</strong> <a href="../../module-3/">Module 3 — Time-critical Robotics Application</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/password.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

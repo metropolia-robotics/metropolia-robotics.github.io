@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-labelledby="title desc"><title id="title">IP subnets and routing</title><desc id="desc">Example of two IPv4 /24 subnets.</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/></marker></defs><rect width="1000" height="450" rx="16" fill="#101827"/>
+<text x="500" y="36" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#e2e8f0">IP subnets and routing</text>
+<text x="500" y="62" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a8b8ce">Example of two IPv4 /24 subnets.</text>
+<rect x="40" y="95" width="310" height="64" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.7"/>
+<text x="195.0" y="133.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Subnet A — 192.168.10.0/24</text>
+<rect x="650" y="95" width="310" height="64" rx="10" fill="#153b40" stroke="#2dd4bf" stroke-width="1.7"/>
+<text x="805.0" y="133.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Subnet B — 192.168.11.0/24</text>
+<rect x="65" y="195" width="260" height="65" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.7"/>
+<text x="195.0" y="222.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Robot</text>
+<text x="195.0" y="245.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">192.168.10.20/24</text>
+<rect x="65" y="302" width="260" height="65" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.7"/>
+<text x="195.0" y="329.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Workstation</text>
+<text x="195.0" y="352.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">192.168.10.30/24</text>
+<line x1="195" y1="265" x2="195" y2="297" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="390" y="245" width="220" height="85" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.7"/>
+<text x="500.0" y="282.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Router</text>
+<text x="500.0" y="305.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Connects subnets</text>
+<rect x="675" y="195" width="260" height="65" rx="10" fill="#153b40" stroke="#2dd4bf" stroke-width="1.7"/>
+<text x="805.0" y="222.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Other device</text>
+<text x="805.0" y="245.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">192.168.11.40/24</text>
+<line x1="330" y1="226" x2="385" y2="272" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<line x1="615" y1="272" x2="670" y2="226" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="500" y="421" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a8b8ce">Example addresses only — do not assign these on a shared network without authorisation.</text>
+</svg>

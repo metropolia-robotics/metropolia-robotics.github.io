@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 285" role="img" aria-labelledby="title desc"><title id="title">ROS 2 installation workflow</title><desc id="desc">Configuring official repository enables package installation; environment setup makes them available in the active terminal.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#94a3b8"/></marker></defs><rect width="960" height="285" rx="16" fill="#111827"/>
+<rect x="20" y="75" width="215" height="82" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="127.5" y="111.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">ROS repository</text>
+<text x="127.5" y="135.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">ros2-apt-source</text>
+<rect x="255" y="75" width="215" height="82" rx="10" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="362.5" y="111.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">APT install</text>
+<text x="362.5" y="135.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">lyrical-desktop</text>
+<rect x="490" y="75" width="215" height="82" rx="10" fill="#312e81" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="597.5" y="111.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">ROS installation</text>
+<text x="597.5" y="135.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">/opt/ros/lyrical</text>
+<rect x="725" y="75" width="215" height="82" rx="10" fill="#49351b" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="832.5" y="111.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Current shell</text>
+<text x="832.5" y="135.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">source setup.bash</text>
+<path d="M237 116 H252" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M472 116 H487" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M707 116 H722" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="480" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="400" fill="#cbd5e1">Check ROS_DISTRO = lyrical, then run the talker and listener.</text>
+</svg>

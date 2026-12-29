@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-labelledby="t d"><title id="t">Lab 1B — Local software diagnostics</title><desc id="d">Observe processes, then test communication inside one Ubuntu environment.</desc><defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/></marker></defs><rect width="1000" height="320" rx="16" fill="#101827"/>
+<text x="500" y="36" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" fill="#e2e8f0" font-weight="700">Lab 1B — Local software diagnostics</text>
+<text x="500" y="64" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#a8b8ce" font-weight="400">Observe processes, then test communication inside one Ubuntu environment.</text>
+<rect x="45" y="106" width="205" height="114" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="2"/>
+<text x="147.5" y="141" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#e2e8f0" font-weight="700">Sensor simulator</text>
+<text x="147.5" y="173" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#e2e8f0" font-weight="400">PID and process state</text>
+<text x="147.5" y="196" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#e2e8f0" font-weight="400">ps / top / kill</text>
+<line x1="253" y1="163" x2="276" y2="163" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="280" y="106" width="205" height="114" rx="10" fill="#153b40" stroke="#2dd4bf" stroke-width="2"/>
+<text x="382.5" y="141" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#e2e8f0" font-weight="700">HTTP server</text>
+<text x="382.5" y="173" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#e2e8f0" font-weight="400">Terminal A</text>
+<text x="382.5" y="196" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#e2e8f0" font-weight="400">127.0.0.1:8765</text>
+<line x1="488" y1="163" x2="511" y2="163" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="515" y="106" width="205" height="114" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="2"/>
+<text x="617.5" y="141" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#e2e8f0" font-weight="700">HTTP client</text>
+<text x="617.5" y="173" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#e2e8f0" font-weight="400">Terminal B</text>
+<text x="617.5" y="196" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#e2e8f0" font-weight="400">Request status.txt</text>
+<line x1="723" y1="163" x2="746" y2="163" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+<rect x="750" y="106" width="205" height="114" rx="10" fill="#3b2d27" stroke="#f59e0b" stroke-width="2"/>
+<text x="852.5" y="141" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#e2e8f0" font-weight="700">Troubleshoot</text>
+<text x="852.5" y="173" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#e2e8f0" font-weight="400">Inspect listening port</text>
+<text x="852.5" y="196" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#e2e8f0" font-weight="400">Wrong port / path / stop</text>
+<text x="500" y="278" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#a8b8ce" font-weight="400">The server and simulator are separate exercises; no physical robot or external network is involved.</text>
+</svg>

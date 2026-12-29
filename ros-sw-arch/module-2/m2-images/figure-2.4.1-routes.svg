@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="435" viewBox="0 0 1000 435" role="img"><title>Two ways to reach the laboratory</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#b4c6de"/></marker></defs><rect width="1000" height="435" fill="#101827" rx="18"/>
+<text x="500" y="44" text-anchor="middle" fill="#edf3fc" font-weight="700" font-size="28" font-family="DejaVu Sans, sans-serif">Two ways to reach the laboratory</text>
+<path d="M130 218 L500 112 L870 218" fill="none" stroke="#8bb9ff" stroke-width="7" stroke-linejoin="round" />
+<path d="M130 218 L500 324 L870 218" fill="none" stroke="#7edbc1" stroke-width="7" stroke-linejoin="round" />
+<circle cx="130" cy="218" r="32" fill="#192b43" stroke="#edf3fc" stroke-width="3"/>
+<text x="130" y="227" text-anchor="middle" fill="#edf3fc" font-weight="700" font-size="26" font-family="DejaVu Sans, sans-serif">S</text>
+<circle cx="500" cy="112" r="32" fill="#192b43" stroke="#8bb9ff" stroke-width="3"/>
+<text x="500" y="121" text-anchor="middle" fill="#8bb9ff" font-weight="700" font-size="26" font-family="DejaVu Sans, sans-serif">A</text>
+<circle cx="500" cy="324" r="32" fill="#192b43" stroke="#7edbc1" stroke-width="3"/>
+<text x="500" y="333" text-anchor="middle" fill="#7edbc1" font-weight="700" font-size="26" font-family="DejaVu Sans, sans-serif">B</text>
+<circle cx="870" cy="218" r="32" fill="#192b43" stroke="#edf3fc" stroke-width="3"/>
+<text x="870" y="227" text-anchor="middle" fill="#edf3fc" font-weight="700" font-size="26" font-family="DejaVu Sans, sans-serif">G</text>
+<text x="300" y="143" text-anchor="middle" fill="#8bb9ff" font-weight="700" font-size="23" font-family="DejaVu Sans, sans-serif">4 m</text>
+<text x="700" y="143" text-anchor="middle" fill="#8bb9ff" font-weight="700" font-size="23" font-family="DejaVu Sans, sans-serif">6 m</text>
+<text x="300" y="313" text-anchor="middle" fill="#7edbc1" font-weight="700" font-size="23" font-family="DejaVu Sans, sans-serif">6 m</text>
+<text x="700" y="313" text-anchor="middle" fill="#7edbc1" font-weight="700" font-size="23" font-family="DejaVu Sans, sans-serif">8 m</text>
+<text x="130" y="283" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="19" font-family="DejaVu Sans, sans-serif">Junction</text>
+<text x="870" y="283" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="19" font-family="DejaVu Sans, sans-serif">Laboratory</text>
+<text x="500" y="201" text-anchor="middle" fill="#8bb9ff" font-weight="700" font-size="21" font-family="DejaVu Sans, sans-serif">Via A    4 + 6 = 10 m</text>
+<text x="500" y="251" text-anchor="middle" fill="#7edbc1" font-weight="700" font-size="21" font-family="DejaVu Sans, sans-serif">Via B    6 + 8 = 14 m</text>
+<text x="500" y="403" text-anchor="middle" fill="#b4c6de" font-weight="400" font-size="19" font-family="DejaVu Sans, sans-serif">Choose the shortest available route. If A closes, B adds 4 m.</text>
+</svg>

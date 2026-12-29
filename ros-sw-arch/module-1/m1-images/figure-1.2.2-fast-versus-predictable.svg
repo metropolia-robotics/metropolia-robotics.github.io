@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="541" viewBox="0 0 1000 541" role="img" aria-labelledby="title desc"><title id="title">Fast versus predictable response</title><desc id="desc">Illustrative measurements; these observations are not a timing guarantee.</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/></marker></defs><rect width="1000" height="541" rx="16" fill="#101827"/>
+<text x="500" y="36" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#e2e8f0">Fast versus predictable response</text>
+<text x="500" y="62" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a8b8ce">Illustrative measurements; these observations are not a timing guarantee.</text>
+<text x="109" y="394.0" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">0</text>
+<line x1="130" y1="389.0" x2="915" y2="389.0" stroke="#34445a" stroke-width="1"/>
+<text x="109" y="307.75" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">5</text>
+<line x1="130" y1="302.75" x2="915" y2="302.75" stroke="#34445a" stroke-width="1"/>
+<text x="109" y="221.5" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">10</text>
+<line x1="130" y1="216.5" x2="915" y2="216.5" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="9 6"/>
+<text x="109" y="135.25" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">15</text>
+<line x1="130" y1="130.25" x2="915" y2="130.25" stroke="#34445a" stroke-width="1"/>
+<text x="130" y="92" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#cbd5e1">Response time (ms)</text>
+<text x="915" y="208.5" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#fda4af">10 ms deadline</text>
+<rect x="162" y="354.5" width="35" height="34.5" rx="3" fill="#60a5fa"/>
+<text x="179.5" y="347.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">2</text>
+<rect x="205" y="268.25" width="35" height="120.75" rx="3" fill="#2dd4bf"/>
+<text x="222.5" y="261.25" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">7</text>
+<text x="200" y="413" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#e2e8f0">1</text>
+<rect x="317" y="337.25" width="35" height="51.75" rx="3" fill="#60a5fa"/>
+<text x="334.5" y="330.25" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">3</text>
+<rect x="360" y="251.0" width="35" height="138.0" rx="3" fill="#2dd4bf"/>
+<text x="377.5" y="244.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">8</text>
+<text x="355" y="413" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#e2e8f0">2</text>
+<rect x="472" y="354.5" width="35" height="34.5" rx="3" fill="#60a5fa"/>
+<text x="489.5" y="347.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">2</text>
+<rect x="515" y="268.25" width="35" height="120.75" rx="3" fill="#2dd4bf"/>
+<text x="532.5" y="261.25" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">7</text>
+<text x="510" y="413" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#e2e8f0">3</text>
+<rect x="627" y="130.25" width="35" height="258.75" rx="3" fill="#60a5fa" stroke="#fb7185" stroke-width="3"/>
+<text x="644.5" y="123.25" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">15</text>
+<rect x="670" y="251.0" width="35" height="138.0" rx="3" fill="#2dd4bf"/>
+<text x="687.5" y="244.0" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">8</text>
+<text x="665" y="413" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#e2e8f0">4</text>
+<rect x="782" y="337.25" width="35" height="51.75" rx="3" fill="#60a5fa"/>
+<text x="799.5" y="330.25" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">3</text>
+<rect x="825" y="268.25" width="35" height="120.75" rx="3" fill="#2dd4bf"/>
+<text x="842.5" y="261.25" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">7</text>
+<text x="820" y="413" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#e2e8f0">5</text>
+<text x="525" y="442" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#cbd5e1">Request number</text>
+<rect x="220" y="464" width="20" height="20" rx="3" fill="#60a5fa"/>
+<text x="252" y="480" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#e2e8f0">Implementation A</text>
+<rect x="560" y="464" width="20" height="20" rx="3" fill="#2dd4bf"/>
+<text x="592" y="480" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#e2e8f0">Implementation B</text>
+<text x="500" y="516" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#cbd5e1">Mean: A = 5 ms, B = 7.4 ms  |  Observed deadline misses: A = 1, B = 0</text>
+</svg>

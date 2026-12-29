@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc"><title id="title">Robotics software stack</title><desc id="desc">Application and ROS middleware operate in user space on the operating system. Hardware below, development tools beside the stack.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#94a3b8"/></marker></defs><rect width="960" height="500" rx="16" fill="#111827"/>
+<rect x="35" y="30" width="575" height="68" rx="10" fill="#312e81" stroke="#a5b4fc" stroke-width="1.5"/>
+<text x="322.5" y="59.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Robot application</text>
+<text x="322.5" y="83.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Perception, decisions and control</text>
+<path d="M322 100 V117" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="35" y="120" width="575" height="68" rx="10" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="322.5" y="149.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">ROS 2 framework and middleware</text>
+<text x="322.5" y="173.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Communication and robotics libraries</text>
+<path d="M322 190 V207" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="35" y="210" width="575" height="68" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="322.5" y="239.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Libraries and device interfaces</text>
+<text x="322.5" y="263.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Reusable code and device access</text>
+<path d="M322 280 V297" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="35" y="300" width="575" height="68" rx="10" fill="#49351b" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="322.5" y="329.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Ubuntu Linux</text>
+<text x="322.5" y="353.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Processes, memory, networking and devices</text>
+<path d="M322 370 V387" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="35" y="390" width="575" height="68" rx="10" fill="#273344" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="322.5" y="419.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Physical hardware</text>
+<text x="322.5" y="443.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Computer, sensors, motor controllers</text>
+<rect x="675" y="30" width="250" height="428" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+<text x="800" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#e2e8f0">Development tools</text>
+<text x="800" y="118" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="400" fill="#e2e8f0">VS Code</text>
+<text x="800" y="170" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="400" fill="#e2e8f0">Python / GCC / G++</text>
+<text x="800" y="222" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="400" fill="#e2e8f0">colcon / CMake</text>
+<text x="800" y="274" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="400" fill="#e2e8f0">Git / rosdep</text>
+<text x="800" y="326" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="400" fill="#e2e8f0">RViz 2 / rqt</text>
+<text x="800" y="378" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="400" fill="#e2e8f0">ROS 2 CLI / Gazebo</text>
+<path d="M613 160 H670" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+</svg>

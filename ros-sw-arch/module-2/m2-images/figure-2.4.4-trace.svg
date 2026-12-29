@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="488" viewBox="0 0 1000 488" role="img"><title>Six updates at the command selector</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#b4c6de"/></marker></defs><rect width="1000" height="488" fill="#101827" rx="18"/>
+<text x="500" y="44" text-anchor="middle" fill="#edf3fc" font-weight="700" font-size="28" font-family="DejaVu Sans, sans-serif">Six updates at the command selector</text>
+<text x="65" y="95" text-anchor="middle" fill="#b4c6de" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">Step</text>
+<text x="214" y="95" text-anchor="middle" fill="#b4c6de" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">Route ready</text>
+<text x="357" y="95" text-anchor="middle" fill="#b4c6de" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">At goal</text>
+<text x="498" y="95" text-anchor="middle" fill="#b4c6de" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">Distance</text>
+<text x="641" y="95" text-anchor="middle" fill="#b4c6de" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">Age</text>
+<text x="839" y="95" text-anchor="middle" fill="#b4c6de" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">Decision</text>
+<rect x="22" y="109" width="956" height="44" rx="8" fill="#1d2c43"/>
+<text x="65" y="138" text-anchor="middle" fill="#b4c6de" font-weight="400" font-size="19" font-family="DejaVu Sans, sans-serif">1</text>
+<text x="214" y="138" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">Yes</text>
+<text x="357" y="138" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">No</text>
+<text x="498" y="138" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">0.8 m</text>
+<text x="641" y="138" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">20 ms</text>
+<text x="839" y="138" text-anchor="middle" fill="#7edbc1" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">FORWARD</text>
+<text x="65" y="190" text-anchor="middle" fill="#b4c6de" font-weight="400" font-size="19" font-family="DejaVu Sans, sans-serif">2</text>
+<text x="214" y="190" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">Yes</text>
+<text x="357" y="190" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">No</text>
+<text x="498" y="190" text-anchor="middle" fill="#ff9e9c" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">0.3 m</text>
+<text x="641" y="190" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">20 ms</text>
+<text x="839" y="190" text-anchor="middle" fill="#ff9e9c" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">STOP_OBSTACLE</text>
+<rect x="22" y="213" width="956" height="44" rx="8" fill="#1d2c43"/>
+<text x="65" y="242" text-anchor="middle" fill="#b4c6de" font-weight="400" font-size="19" font-family="DejaVu Sans, sans-serif">3</text>
+<text x="214" y="242" text-anchor="middle" fill="#ffcc81" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">No</text>
+<text x="357" y="242" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">No</text>
+<text x="498" y="242" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">0.8 m</text>
+<text x="641" y="242" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">20 ms</text>
+<text x="839" y="242" text-anchor="middle" fill="#ffcc81" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">WAIT_ROUTE</text>
+<text x="65" y="294" text-anchor="middle" fill="#b4c6de" font-weight="400" font-size="19" font-family="DejaVu Sans, sans-serif">4</text>
+<text x="214" y="294" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">Yes</text>
+<text x="357" y="294" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">No</text>
+<text x="498" y="294" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">0.8 m</text>
+<text x="641" y="294" text-anchor="middle" fill="#ff9e9c" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">250 ms</text>
+<text x="839" y="294" text-anchor="middle" fill="#ff9e9c" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">STOP_DATA</text>
+<rect x="22" y="317" width="956" height="44" rx="8" fill="#1d2c43"/>
+<text x="65" y="346" text-anchor="middle" fill="#b4c6de" font-weight="400" font-size="19" font-family="DejaVu Sans, sans-serif">5</text>
+<text x="214" y="346" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">Yes</text>
+<text x="357" y="346" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">No</text>
+<text x="498" y="346" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">0.8 m</text>
+<text x="641" y="346" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">20 ms</text>
+<text x="839" y="346" text-anchor="middle" fill="#7edbc1" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">FORWARD</text>
+<text x="65" y="398" text-anchor="middle" fill="#b4c6de" font-weight="400" font-size="19" font-family="DejaVu Sans, sans-serif">6</text>
+<text x="214" y="398" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">Yes</text>
+<text x="357" y="398" text-anchor="middle" fill="#8bb9ff" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">Yes</text>
+<text x="498" y="398" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">0.8 m</text>
+<text x="641" y="398" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">20 ms</text>
+<text x="839" y="398" text-anchor="middle" fill="#8bb9ff" font-weight="700" font-size="18" font-family="DejaVu Sans, sans-serif">STOP_GOAL</text>
+<text x="500" y="457" text-anchor="middle" fill="#b4c6de" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">Compare steps 4 and 5. The distance stays the same while the reading age changes.</text>
+</svg>

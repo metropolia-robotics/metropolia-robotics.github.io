@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title desc"><title id="title">Robotics development workflow</title><desc id="desc">Code is written, built or interpreted, integrated and tested. Test findings guide revisions.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#94a3b8"/></marker></defs><rect width="960" height="300" rx="16" fill="#111827"/>
+<rect x="30" y="65" width="210" height="90" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="135.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Write code</text>
+<text x="135.0" y="129.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Python or C++</text>
+<rect x="260" y="65" width="210" height="90" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="365.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Prepare execution</text>
+<text x="365.0" y="129.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Build or interpret</text>
+<rect x="490" y="65" width="210" height="90" rx="10" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="595.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Integrate</text>
+<text x="595.0" y="129.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Connect components</text>
+<rect x="720" y="65" width="210" height="90" rx="10" fill="#49351b" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="825.0" y="105.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Test and debug</text>
+<text x="825.0" y="129.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Observe behaviour</text>
+<path d="M240 110 H258" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M470 110 H488" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M700 110 H718" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M825 155 V230 H135 V158" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="480" y="257" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="400" fill="#cbd5e1">Revise code using test results</text>
+</svg>

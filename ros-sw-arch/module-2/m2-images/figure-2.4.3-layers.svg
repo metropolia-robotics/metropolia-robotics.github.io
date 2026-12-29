@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="475" viewBox="0 0 1000 475" role="img"><title>A mission request and the feedback it receives</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#b4c6de"/></marker></defs><rect width="1000" height="475" fill="#101827" rx="18"/>
+<text x="500" y="44" text-anchor="middle" fill="#edf3fc" font-weight="700" font-size="28" font-family="DejaVu Sans, sans-serif">A mission request and the feedback it receives</text>
+<rect x="242" y="80" width="516" height="91" rx="14" fill="#1c2b43" stroke="#8bb9ff" stroke-width="2"/>
+<text x="500.0" y="116" text-anchor="middle" fill="#8bb9ff" font-weight="700" font-size="21" font-family="DejaVu Sans, sans-serif">Mission layer</text>
+<text x="500.0" y="147" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="17" font-family="DejaVu Sans, sans-serif">Choose a route to the goal</text>
+<rect x="242" y="223" width="516" height="91" rx="14" fill="#1c2b43" stroke="#ffcc81" stroke-width="2"/>
+<text x="500.0" y="259" text-anchor="middle" fill="#ffcc81" font-weight="700" font-size="21" font-family="DejaVu Sans, sans-serif">Motion layer</text>
+<text x="500.0" y="290" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="17" font-family="DejaVu Sans, sans-serif">Decide whether motion may proceed</text>
+<rect x="242" y="366" width="516" height="91" rx="14" fill="#1c2b43" stroke="#7edbc1" stroke-width="2"/>
+<text x="500.0" y="402" text-anchor="middle" fill="#7edbc1" font-weight="700" font-size="21" font-family="DejaVu Sans, sans-serif">Device layer</text>
+<text x="500.0" y="433" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="17" font-family="DejaVu Sans, sans-serif">Read the sensor and update wheel commands</text>
+<path d="M320 171 v44" fill="none" stroke="#b4c6de" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M680 223 v-44" fill="none" stroke="#b4c6de" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="185" y="203" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">Route segment</text>
+<text x="818" y="203" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">Path blocked</text>
+<path d="M320 314 v44" fill="none" stroke="#b4c6de" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M680 366 v-44" fill="none" stroke="#b4c6de" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="185" y="346" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">Stop request</text>
+<text x="818" y="346" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="18" font-family="DejaVu Sans, sans-serif">Distance 0.3 m</text>
+</svg>

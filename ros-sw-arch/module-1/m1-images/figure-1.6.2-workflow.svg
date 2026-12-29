@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="385" viewBox="0 0 1000 385" role="img" aria-labelledby="title desc"><title id="title">ROS 2 workspace workflow</title><desc id="desc">Underlay, source package, build and overlay.</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7Z" fill="#94a3b8"/></marker></defs><rect width="1000" height="385" rx="16" fill="#101827"/>
+<text x="500" y="36" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="700" fill="#e2e8f0">ROS 2 workspace workflow</text>
+<text x="500" y="62" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#a8b8ce">Underlay, source package, build and overlay.</text>
+<rect x="45" y="90" width="910" height="60" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.7"/>
+<text x="500.0" y="114.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">Underlay: /opt/ros/lyrical</text>
+<text x="500.0" y="137.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Existing ROS 2 packages and dependencies</text>
+<rect x="50.0" y="221" width="199.5" height="88" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.7"/>
+<text x="149.75" y="259.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">src/</text>
+<text x="149.75" y="282.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Create package</text>
+<line x1="253.5" y1="265" x2="279.5" y2="265" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="283.5" y="221" width="199.5" height="88" rx="10" fill="#153b40" stroke="#2dd4bf" stroke-width="1.7"/>
+<text x="383.25" y="259.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">colcon build</text>
+<text x="383.25" y="282.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Workspace root</text>
+<line x1="487.0" y1="265" x2="513.0" y2="265" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="517.0" y="221" width="199.5" height="88" rx="10" fill="#3b2d27" stroke="#f59e0b" stroke-width="1.7"/>
+<text x="616.75" y="259.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">install/</text>
+<text x="616.75" y="282.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Generated overlay</text>
+<line x1="720.5" y1="265" x2="746.5" y2="265" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="750.5" y="221" width="199.5" height="88" rx="10" fill="#26394e" stroke="#60a5fa" stroke-width="1.7"/>
+<text x="850.25" y="259.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">source + run</text>
+<text x="850.25" y="282.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#e2e8f0">Activate package</text>
+<line x1="500" y1="155" x2="500" y2="216" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="520" y="186" text-anchor="start" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#cbd5e1">Source underlay before building and running</text>
+<text x="500" y="354" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="400" fill="#a8b8ce">Build and run in separate terminals; source the overlay only after a successful build.</text>
+</svg>

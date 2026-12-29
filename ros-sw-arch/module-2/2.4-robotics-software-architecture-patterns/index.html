@@ -1,0 +1,3588 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning resources for robotics engineering">
+      
+      
+      
+        <link rel="canonical" href="https://metropolia-robotics.github.io/metropolia-robotics/ros-sw-arch/module-2/2.4-robotics-software-architecture-patterns/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>2.4 Robotics Software Architecture Patterns - Robotics Learning Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#24-robotics-software-architecture-patterns" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Robotics Learning Hub" class="md-header__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Robotics Learning Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.4 Robotics Software Architecture Patterns
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Robotics Learning Hub" class="md-nav__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Robotics Learning Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Courses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-time Systems in Robotics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-time Systems in Robotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_2" id="__nav_2_1_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/02-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/03-real-time-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Real-time Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/04-timing-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Timing Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/05-operating-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/lab-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/01-sequential-concurrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Sequential and Concurrent Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/02-multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Multithreading in C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/03-periodic-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Periodic Tasks and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/04-shared-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/05-synchronisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Concurrent Robot Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Operating Systems and Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Operating Systems and Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-0/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0 - Develpment Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_1" id="__nav_2_1_2_2_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 0 - Develpment Environment Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.1-environment-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1 Environment Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.2-native-ubuntu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2 Native Ubuntu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.3-ubuntu-wsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.3 Ubuntu WSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.4-ubuntu-vm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4 Ubunt VM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.5-ubuntu-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5 Ubuntu Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.6-programming-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6 Programming Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.7-ros2-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7 ROS 2 Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.8-ros2-development-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.8 ROS2 Development Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.9-visualisation-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.9 Visualisation & Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.10-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.10 Verification & Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_2" id="__nav_2_1_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.1-introduction-to-operating-systems.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction to OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.2-operating-systems-in-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 OS in Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.3-linux-foundations.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Linux Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.4-software-execution-and-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Software Execution & Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.5-networking-fundamentals-for-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Networking Fundamentals for Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.6-robotics-development-environment.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 Robotics Software Development Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1a-linux-terminal-filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1A - Linux Terminal and Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1b-processes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1B - Processes and Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Robotics Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_3" id="__nav_2_1_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Robotics Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.1-introduction-to-software-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction to Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Software Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Software Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#241-a-delivery-robot-with-two-possible-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.1 A delivery robot with two possible routes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#242-what-is-an-architecture-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2 What is an architecture pattern?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.2 What is an architecture pattern?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-chapter-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From Chapter 2.3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#243-monolithic-modular-and-component-based-designs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.3 Monolithic, modular, and component-based designs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.3 Monolithic, modular, and component-based designs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-program-with-several-responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One program with several responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-modular-design-inside-the-same-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A modular design inside the same executable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#components-and-the-agreements-between-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Components and the agreements between them
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#244-layered-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.4 Layered architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.4 Layered architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#follow-a-request-down-through-the-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow a request down through the layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-feedback-back-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow feedback back up
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#245-centralised-decisions-and-distributed-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.5 Centralised decisions and distributed execution
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.5 Centralised decisions and distributed execution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#who-makes-the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who makes the decision?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-does-the-calculation-happen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where does the calculation happen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-a-plausible-value-can-be-too-old" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example — a plausible value can be too old
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#246-reactive-deliberative-and-hybrid-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.6 Reactive, deliberative and hybrid behaviour
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.6 Reactive, deliberative and hybrid behaviour">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reactive-behaviour-what-should-i-do-now" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reactive behaviour — what should I do now?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deliberative-behaviour-which-route-should-i-choose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deliberative behaviour — which route should I choose?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hybrid-behaviour-what-if-the-plan-and-the-observation-disagree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hybrid behaviour — what if the plan and the observation disagree?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#247-practical-work-implement-the-two-decisions-separately" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.7 Practical work — implement the two decisions separately
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.7 Practical work — implement the two decisions separately">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prepare-the-chapter-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prepare the chapter folder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experiment-a-observe-a-reactive-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiment A — observe a reactive rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experiment-b-choose-a-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiment B — choose a route
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#248-coordinate-the-planner-and-local-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.8 Coordinate the planner and local response
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.8 Coordinate the planner and local response">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#write-the-decision-rule-in-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Write the decision rule in words
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implement-the-selector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implement the selector
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace-one-decision-before-running-the-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace one decision before running the program
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experiment-c-replay-six-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiment C — replay six updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experiment-d-connect-the-actual-route-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiment D — connect the actual route function
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#249-test-the-boundaries-and-the-priority-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.9 Test the boundaries and the priority rules
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.9 Test the boundaries and the priority rules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#investigate-a-fault-deliberately" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Investigate a fault deliberately
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common problems
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2410-choose-an-architecture-for-a-real-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.10 Choose an architecture for a real project
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.10 Choose an architecture for a real project">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worked-case-a-first-year-autonomous-car" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked case — a first-year autonomous car
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-exercise-a-a-delivery-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent exercise A — a delivery robot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-exercise-b-explain-an-architectural-trade-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent exercise B — explain an architectural trade-off
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-exercise-c-adapt-the-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent exercise C — adapt the policy
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2411-summary-and-self-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.11 Summary and self-check
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4.11 Summary and self-check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connection-to-the-next-chapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection to the next chapter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references-and-further-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References and further reading
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="24-robotics-software-architecture-patterns">2.4 Robotics Software Architecture Patterns<a class="headerlink" href="#24-robotics-software-architecture-patterns" title="Permanent link">&para;</a></h1>
+<p>Let's consider a delivery robot is waiting at a junction. The map shows a short route to the lab. Its front sensor detects a trolley 0.3 m ahead. The planner still requests the short route.</p>
+<p><strong>Which part of the software gets the final say?</strong> What happens if the trolley stays there? What if the sensor stops sending new measurements, but the last value still looks reasonable?</p>
+<p>In Chapter 2.3 you used a sensor, a controller, and two wheel commands. Here we will keep that example and give the robot a destination. We will follow the information through several designs, identify who makes each decision, and test what happens when two decisions disagree.</p>
+<h2 id="241-a-delivery-robot-with-two-possible-routes">2.4.1 A delivery robot with two possible routes<a class="headerlink" href="#241-a-delivery-robot-with-two-possible-routes" title="Permanent link">&para;</a></h2>
+<p>Imagine that you have extended your first-semester autonomous car. A student now selects a destination, and the car should travel there through the corridors of our building. We will simplify the building to four locations. A <strong>junction</strong> is a place where the robot can choose between paths. A <strong>route</strong> is an ordered sequence of locations leading to a goal.</p>
+<p><img alt="Two corridors connect the starting junction to the laboratory" src="../m2-images/figure-2.4.1-routes.svg" /></p>
+<p><em>Figure 2.4.1: The robot can reach the laboratory via A or B.</em></p>
+<p>The robot starts at S and wants to reach G. There are two possibilities.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th style="text-align: right;">First segment</th>
+<th style="text-align: right;">Second segment</th>
+<th style="text-align: right;">Total distance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S → A → G</td>
+<td style="text-align: right;">4 m</td>
+<td style="text-align: right;">6 m</td>
+<td style="text-align: right;">10 m</td>
+</tr>
+<tr>
+<td>S → B → G</td>
+<td style="text-align: right;">6 m</td>
+<td style="text-align: right;">8 m</td>
+<td style="text-align: right;">14 m</td>
+</tr>
+</tbody>
+</table>
+<p>With both routes (A and B) open, the shortest route saves 4 m. If A is closed, taking B still reaches the goal. If both are closed, the robot needs to wait for a usable route.</p>
+<p>A front sensor reports the distance to the nearest object in its field of view. A reading of 0.3 m tells us something about the immediate surroundings. It cannot tell us whether the object will move away, whether another corridor is open, or which corridor reaches the lab. We therefore separate two sources of information.</p>
+<table>
+<thead>
+<tr>
+<th>Information</th>
+<th>Who supplies it in the exercise?</th>
+<th>What can we infer?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Route availability and segment lengths</td>
+<td>A small map with manually supplied open or closed flags</td>
+<td>Which of the two known routes is shorter and available</td>
+</tr>
+<tr>
+<td>Front distance and age of reading</td>
+<td>Simulated sensor data</td>
+<td>Whether the local rule permits forward motion at this instant</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Think first.</strong> Suppose a student walks in front of the stationary robot for one second. Would you permanently close the entire corridor on the map? What further observation would justify that decision?</p>
+<details class="success">
+<summary>One reasonable answer</summary>
+<p>A short interruption justifies withholding the simulated forward command. A longer closure might require repeated observations, a confirmed facilities update or evidence from another sensor. Our example supplies the route status separately so that we can see the difference between local observations and map information.</p>
+</details>
+<h2 id="242-what-is-an-architecture-pattern">2.4.2 What is an architecture pattern?<a class="headerlink" href="#242-what-is-an-architecture-pattern" title="Permanent link">&para;</a></h2>
+<p>In Chapter 2.1, an <strong>architecture</strong> described the main parts of a system, their responsibilities, and how they interact. A <strong>pattern</strong> describes a recurring way of organising those parts to solve a problem. It gives the designer a starting point and brings trade-offs.</p>
+<p>For example, the team wants to replace an ultrasonic sensor without rewriting the route planner. One possible pattern isolates the sensor behind an interface. The planner can then work with the same information after the replacement. The team must agree on units, error values, and timing, and someone must implement the conversion. These extra decisions are the cost of making replacement easier.</p>
+<p>A common mistake is to place every architectural term on one list and choose a single label. Start by identifying which question you are answering.</p>
+<table>
+<thead>
+<tr>
+<th>Design question</th>
+<th>Relevant terms</th>
+<th>Example answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How do we divide the work?</td>
+<td>Modular, component-based, layered</td>
+<td>Put sensing, planning and command selection in separate components.</td>
+</tr>
+<tr>
+<td>What do we build and deploy together?</td>
+<td>Monolithic application or separately deployed programs</td>
+<td>Install one executable containing all three components.</td>
+</tr>
+<tr>
+<td>Where does the work run?</td>
+<td>One computer or distributed across computers</td>
+<td>Process the sensor on a microcontroller and plan on a Linux computer.</td>
+</tr>
+<tr>
+<td>Who has authority over a decision?</td>
+<td>Centralised or decentralised</td>
+<td>One selector issues the final wheel request.</td>
+</tr>
+<tr>
+<td>How do we choose an action?</td>
+<td>Reactive, deliberative, hybrid</td>
+<td>Use the map to plan and a local rule to withhold motion.</td>
+</tr>
+</tbody>
+</table>
+<p>These answers can coexist. For example, a single program can be internally modular and use hybrid decision-making. To describe a system precisely, identify the question, name the choice, and give evidence.</p>
+<h3 id="from-chapter-23">From Chapter 2.3<a class="headerlink" href="#from-chapter-23" title="Permanent link">&para;</a></h3>
+<p>Recall this function from the previous chapter. You don't need to create a file yet.</p>
+<div class="highlight"><pre><span></span><code><span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">DistanceSensor</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sensor</span><span class="p">,</span><span class="w"> </span><span class="n">Drive</span><span class="o">&amp;</span><span class="w"> </span><span class="n">drive</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sensor</span><span class="p">.</span><span class="n">read_m</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">isfinite</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">drive</span><span class="p">.</span><span class="n">forward</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">drive</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Read it as an architecture description. The sensor supplies information through <code>read_m()</code>. The function owns the decision rule. The drive knows how to update both wheel commands. The parameter <code>const DistanceSensor&amp;</code> gives read-only access to the supplied sensor. The writable reference <code>Drive&amp;</code> allows the function to change the caller's drive.</p>
+<p>The function has no destination, no route options, and no information about the age of a reading. We can identify those limits simply by examining its inputs. This is a useful first step when reviewing an unfamiliar robot program.</p>
+<h2 id="243-monolithic-modular-and-component-based-designs">2.4.3 Monolithic, modular, and component-based designs<a class="headerlink" href="#243-monolithic-modular-and-component-based-designs" title="Permanent link">&para;</a></h2>
+<h3 id="one-program-with-several-responsibilities">One program with several responsibilities<a class="headerlink" href="#one-program-with-several-responsibilities" title="Permanent link">&para;</a></h3>
+<p>A <strong>monolithic application</strong> is built and deployed as one unit. In this chapter, deployment means placing the software on a computer so it can be run. A small robot program can read a device, convert its units, decide a command and print it within one loop. One executable is easy to start and there is no communication setup between separate programs.</p>
+<p>Consider this illustrative fragment from a student prototype. The simulated sensor supplies centimetres.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">raw_cm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">80.0</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">raw_cm</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">50.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"FORWARD</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"STOP</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A new sensor supplies metres. A programmer replaces the input value with <code>0.8</code> and leaves the comparison unchanged. What will the program print?</p>
+<details class="success">
+<summary>Trace the comparison</summary>
+<p>The condition becomes <code>0.8 &gt;= 50.0</code>, which is false. The program prints STOP even though 0.8 m and 80 cm describe the same distance. The compiler accepts both numbers. The problem is the agreement about units.</p>
+</details>
+<p>The fault arose because the decision depended on a device-specific representation. It can occur in a large distributed system too. Keeping everything in one executable did not force us to write that comparison.</p>
+<h3 id="a-modular-design-inside-the-same-executable">A modular design inside the same executable<a class="headerlink" href="#a-modular-design-inside-the-same-executable" title="Permanent link">&para;</a></h3>
+<p>A <strong>module</strong> groups code for a particular responsibility. In this example we choose one place to convert the sensor reading. The decision function always receives metres. Read these functions as a worked excerpt.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="nf">to_metres</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">distance_cm</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">distance_cm</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="nf">path_clear</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">isfinite</span><span class="p">(</span><span class="n">distance_m</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">distance_m</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The call <code>path_clear(to_metres(80.0))</code> first converts 80 cm into 0.8 m. The outer function then compares 0.8 with 0.5 and returns true. With a sensor that already provides metres, the caller can use <code>path_clear(0.8)</code> directly. The decision function stays the same.</p>
+<p><strong>Why introduce another function for one division?</strong> When several behaviours depend on the same measurement, repeating the conversion in each one makes mistakes easier. A named conversion gives the team one place to inspect and test. In a short experiment with one input, a clearly named local variable may be sufficient.</p>
+<h3 id="components-and-the-agreements-between-them">Components and the agreements between them<a class="headerlink" href="#components-and-the-agreements-between-them" title="Permanent link">&para;</a></h3>
+<p>A <strong>component</strong> is a part of a system with a defined responsibility and an interface through which other parts use it. It may contain several functions or classes. A component-based design explains what each part provides and what it needs. In practice, the words module and component can overlap. We use module when describing code organisation and component when describing interactions.</p>
+<p><img alt="Input from a planner and sensor converges at a command selector" src="../m2-images/figure-2.4.2-components.svg" /></p>
+<p><em>Figure 2.4.2. The arrows show the direction in which information travels. Only the selector supplies the final decision to the simulated drive.</em></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Receives</th>
+<th>Provides</th>
+<th>One useful test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensor adapter</td>
+<td>Device-specific reading</td>
+<td>Distance in metres and measurement age</td>
+<td>Does 80 cm become 0.8 m?</td>
+</tr>
+<tr>
+<td>Route planner</td>
+<td>Open routes, distances and goal</td>
+<td>A, B or no usable route</td>
+<td>What happens when A closes?</td>
+</tr>
+<tr>
+<td>Command selector</td>
+<td>Route readiness, goal status, distance and age</td>
+<td>One command with a reason</td>
+<td>Can an old clear reading permit motion?</td>
+</tr>
+<tr>
+<td>Drive</td>
+<td>Selected motion request</td>
+<td>Left and right wheel commands</td>
+<td>Does a stop affect both wheels?</td>
+</tr>
+</tbody>
+</table>
+<p>An <strong>adapter</strong> translates between two representations. For example, it can convert centimetres into metres. The selector can then work with the same unit across sensor types. The sensor adapter cannot decide which route is shortest because it has no map. The planner cannot tell whether the latest local measurement is fresh because it has no measurement age. The table makes these boundaries visible.</p>
+<p><strong>Quick check.</strong> If the four components are compiled into one executable, how many components and deployment units do we have?</p>
+<details class="success">
+<summary>Suggested answer</summary>
+<p>Four logical components and one deployment unit. The number of source files alone tells us neither answer. One component can span several files.</p>
+</details>
+<h2 id="244-layered-architecture">2.4.4 Layered architecture<a class="headerlink" href="#244-layered-architecture" title="Permanent link">&para;</a></h2>
+<p>A <strong>layer</strong> groups responsibilities at a similar level of detail. Higher layers can request a service without having to understand all of the work performed underneath. A layering rule specifies which parts are allowed to depend on which others [1].</p>
+<p>Imagine asking a robot to deliver a component to the laboratory. The mission software needs to express a destination. The motor interface needs wheel commands. A useful design allows each part to use the language that makes sense for its task.</p>
+<p><img alt="Three layers with requests moving down and feedback moving up" src="../m2-images/figure-2.4.3-layers.svg" /></p>
+<p><em>Figure 2.4.3. Commands travel down through the example layers. Feedback travels up. The diagram describes responsibilities and information flow. All three layers could run on one computer.</em></p>
+<h3 id="follow-a-request-down-through-the-layers">Follow a request down through the layers<a class="headerlink" href="#follow-a-request-down-through-the-layers" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Mission layer.</strong> The current goal is the laboratory. The planner proposes route A. It provides the next route segment to the motion layer.</li>
+<li><strong>Motion layer.</strong> The robot has a usable segment. The selector examines the latest distance and checks whether the reading is recent enough. It issues a forward request or a reason for withholding it.</li>
+<li><strong>Device layer.</strong> The drive translates the request into two simulated wheel commands. The sensor adapter converts readings into the agreed units.</li>
+</ol>
+<h3 id="follow-feedback-back-up">Follow feedback back up<a class="headerlink" href="#follow-feedback-back-up" title="Permanent link">&para;</a></h3>
+<p>Suppose a trolley appears. The device layer reports 0.3 m. The motion layer withholds forward motion and reports that the path is obstructed. The mission layer may wait, request confirmation or reconsider the route. An immediate local response can occur before a replacement route is available.</p>
+<p>In a <strong>strictly layered</strong> design, each layer uses services of the layer immediately below it. A more relaxed design may allow selected layers to be skipped. For example, a diagnostics display might read a device temperature directly. The team then needs to document that extra dependency. A display change could now require knowledge of a device-specific format.</p>
+<p><strong>Design review.</strong> A student adds a call from the mission planner directly to the wheel drive whenever a shorter route is found. Which rule can now be bypassed?</p>
+<details class="success">
+<summary>Suggested answer</summary>
+<p>The new path can bypass the command selector, including its check of the front reading. A better fit for this design is to send the new route to the motion layer. The selector remains the only source of the final motion request.</p>
+</details>
+<p>A layer diagram describes the software's responsibilities. You cannot conclude that the top layer runs on a laptop or that the bottom layer runs on a separate microcontroller. To answer that question we need a deployment view.</p>
+<h2 id="245-centralised-decisions-and-distributed-execution">2.4.5 Centralised decisions and distributed execution<a class="headerlink" href="#245-centralised-decisions-and-distributed-execution" title="Permanent link">&para;</a></h2>
+<p>In Module 1 you learned that a running instance of a program is a <strong>process</strong>. An executable stored on disk becomes a running process when you start it. A single computer may run several processes. Separate computers can also cooperate by exchanging messages.</p>
+<h3 id="who-makes-the-decision">Who makes the decision?<a class="headerlink" href="#who-makes-the-decision" title="Permanent link">&para;</a></h3>
+<p>A decision is <strong>centralised</strong> when a single authority makes that particular choice. In Figure 2.4.2 the selector alone authorises the final motion request. A <strong>decentralised</strong> design distributes authority among several participants. For instance, each robot in a group might choose its own next movement using its own observations and messages from nearby robots.</p>
+<p>Always say which decision you mean. A fleet manager might centrally allocate delivery jobs while each robot independently chooses when to pause for a local obstacle. The same system combines centralised job assignment and decentralised local motion decisions.</p>
+<h3 id="where-does-the-calculation-happen">Where does the calculation happen?<a class="headerlink" href="#where-does-the-calculation-happen" title="Permanent link">&para;</a></h3>
+<p>In <strong>distributed execution</strong>, parts of the application run on different computing devices and cooperate over communication links. Consider two ways of deploying the delivery robot.</p>
+<table>
+<thead>
+<tr>
+<th>Design consideration</th>
+<th>One onboard Ubuntu computer</th>
+<th>Ubuntu computer and a microcontroller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensor reading</td>
+<td>A local function obtains the value.</td>
+<td>The microcontroller sends measurements to Ubuntu.</td>
+</tr>
+<tr>
+<td>Route planner</td>
+<td>Runs on Ubuntu.</td>
+<td>Still runs on Ubuntu.</td>
+</tr>
+<tr>
+<td>Command authority</td>
+<td>One selector on Ubuntu.</td>
+<td>The same selector on Ubuntu.</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Functions can pass values directly within a process.</td>
+<td>Devices need an agreed message format and handling of delays.</td>
+</tr>
+<tr>
+<td>Failure to investigate</td>
+<td>The application may stop receiving fresh measurements.</td>
+<td>A device or link may stop updating while the planner continues.</td>
+</tr>
+</tbody>
+</table>
+<p>The second design distributes execution and retains one central motion selector. Adding a computer does not automatically distribute authority. It does introduce a new question about how the receiver knows whether a reading is still useful.</p>
+<h3 id="worked-example-a-plausible-value-can-be-too-old">Worked example — a plausible value can be too old<a class="headerlink" href="#worked-example-a-plausible-value-can-be-too-old" title="Permanent link">&para;</a></h3>
+<p>A message supplies 0.8 m. The receiver records the time of measurement and the time at which it makes the decision. For this example both timestamps use the same clock, expressed in milliseconds. One millisecond is one thousandth of a second.</p>
+<p><strong>Age of the reading = decision time − measurement time.</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Measurement time</th>
+<th style="text-align: right;">Decision time</th>
+<th style="text-align: right;">Age</th>
+<th>Result under our example rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1,000 ms</td>
+<td style="text-align: right;">1,020 ms</td>
+<td style="text-align: right;">20 ms</td>
+<td>Recent enough</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,000 ms</td>
+<td style="text-align: right;">1,200 ms</td>
+<td style="text-align: right;">200 ms</td>
+<td>Exactly at the accepted limit</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,000 ms</td>
+<td style="text-align: right;">1,201 ms</td>
+<td style="text-align: right;">201 ms</td>
+<td>Too old</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,000 ms</td>
+<td style="text-align: right;">1,250 ms</td>
+<td style="text-align: right;">250 ms</td>
+<td>Too old</td>
+</tr>
+</tbody>
+</table>
+<p>All four cases contain the same distance. The decision changes because the evidence gets older. We call data that has exceeded the permitted age <strong>stale</strong>. In the program, a negative age also produces a data error because it contradicts our clock assumption.</p>
+<p>When two computers have independent clocks, simply subtracting their timestamps can give a misleading answer. A real design needs an agreed time basis or a different way of tracking freshness. Our program receives age as an input so that we can study the decision separately from clock handling.</p>
+<p><strong>Predict.</strong> A message generated at 1,000 ms arrives at 1,240 ms. The controller runs at 1,250 ms. How old is the observation? How long has the message been sitting at the receiver?</p>
+<details class="success">
+<summary>Show the calculation</summary>
+<p>Observation age is 1,250 − 1,000 = 250 ms. Time since arrival is 1,250 − 1,240 = 10 ms. Looking only at the arrival time would hide the 240 ms spent before reception. Our simulated rule rejects this observation.</p>
+</details>
+<h2 id="246-reactive-deliberative-and-hybrid-behaviour">2.4.6 Reactive, deliberative and hybrid behaviour<a class="headerlink" href="#246-reactive-deliberative-and-hybrid-behaviour" title="Permanent link">&para;</a></h2>
+<p>We have described where the work happens. Now consider how the robot chooses an action. Robotics texts distinguish designs that respond to observations, designs that plan using an internal model and designs that combine these capabilities [2, 3].</p>
+<h3 id="reactive-behaviour-what-should-i-do-now">Reactive behaviour — what should I do now?<a class="headerlink" href="#reactive-behaviour-what-should-i-do-now" title="Permanent link">&para;</a></h3>
+<p>A <strong>reactive</strong> controller links observations to actions. The Chapter 2.3 controller is a simple example. It can make the next decision from a distance reading without searching a map. More elaborate reactive controllers can use internal state, such as whether an obstacle was detected on the previous update.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Update</th>
+<th style="text-align: right;">Distance</th>
+<th>Response from the Chapter 2.3 rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.8 m</td>
+<td>Forward</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.3 m</td>
+<td>Stop</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.3 m</td>
+<td>Stop</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.8 m</td>
+<td>Forward</td>
+</tr>
+</tbody>
+</table>
+<p>If the trolley stays there, the rule continues to request stop. That is a correct response to its input, but it does not solve the delivery problem. There is no map or goal in this rule from which it could discover an alternative path.</p>
+<h3 id="deliberative-behaviour-which-route-should-i-choose">Deliberative behaviour — which route should I choose?<a class="headerlink" href="#deliberative-behaviour-which-route-should-i-choose" title="Permanent link">&para;</a></h3>
+<p>A <strong>deliberative</strong> system uses an internal representation of the world, a goal and a way of comparing possible actions. The representation is called a <strong>model</strong>. Our small map records open routes and their lengths. The goal is G. The comparison criterion is total distance.</p>
+<p>A <strong>candidate</strong> is an option under consideration. A <strong>feasible</strong> route is one the current model allows. A <strong>cost</strong> is a number used to compare feasible options. We choose metres as the cost in this example. In another application it could be estimated travel time or energy consumption.</p>
+<ol>
+<li>List A and B as candidates.</li>
+<li>Exclude any route currently marked closed.</li>
+<li>For each remaining candidate, add the lengths of its segments.</li>
+<li>Choose the shorter available route. If lengths are equal, choose A.</li>
+<li>If neither candidate remains, report that there is no route.</li>
+</ol>
+<p>This is a small planning problem with two predefined alternatives. It is possible to compare the options by hand. A full navigation system would also need to work out where the robot is, how to turn and how to follow a path.</p>
+<p>A plan is only as current as the information used to produce it. A map can still show A as open while a trolley has appeared in front of the robot. The planner can correctly solve its map problem and still propose a route the robot cannot follow immediately.</p>
+<h3 id="hybrid-behaviour-what-if-the-plan-and-the-observation-disagree">Hybrid behaviour — what if the plan and the observation disagree?<a class="headerlink" href="#hybrid-behaviour-what-if-the-plan-and-the-observation-disagree" title="Permanent link">&para;</a></h3>
+<p>A <strong>hybrid architecture</strong> combines planning and local response, with coordination between them [2, 3]. A planner proposes a route. A local rule checks the immediate situation. A coordinating component determines which request takes priority. The process of resolving competing requests is often called <strong>arbitration</strong>.</p>
+<p>Consider a programmer who has two independent <code>if</code> statements. The following excerpt shows a design error. Read it on paper.</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"WAIT"</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">distance_m</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"STOP"</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">route_ready</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"FORWARD"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>For <code>distance_m = 0.3</code> and <code>route_ready = true</code>, the first condition stores STOP. The second condition also succeeds and overwrites it with FORWARD. Swapping the lines could make this single test pass, but the priority rule would still be hidden in the order of writes. Our solution gives one function responsibility for returning one decision.</p>
+<p><img alt="A six-step trace of route permission, distance and command selection" src="../m2-images/figure-2.4.4-trace.svg" /></p>
+<p><em>Figure 2.4.4. Read the rows in order. A clear path is only one condition for a forward request. The last row shows that arrival at the goal also matters.</em></p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>What it can answer here</th>
+<th>What it still needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reactive</td>
+<td>Is the current distance compatible with moving?</td>
+<td>Information about the destination and alternative routes</td>
+</tr>
+<tr>
+<td>Deliberative</td>
+<td>Which available route has the lowest cost?</td>
+<td>Current local evidence that a movement can proceed</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>Does the planned step agree with current observations and mission status?</td>
+<td>Explicit priorities and tests for conflicting inputs</td>
+</tr>
+</tbody>
+</table>
+<p>The examples below implement a simplified hybrid decision. They illustrate the relationship between the parts. They do not model simultaneous processes, network transport or execution deadlines.</p>
+<h2 id="247-practical-work-implement-the-two-decisions-separately">2.4.7 Practical work — implement the two decisions separately<a class="headerlink" href="#247-practical-work-implement-the-two-decisions-separately" title="Permanent link">&para;</a></h2>
+<h3 id="prepare-the-chapter-folder">Prepare the chapter folder<a class="headerlink" href="#prepare-the-chapter-folder" title="Permanent link">&para;</a></h3>
+<p>The five programs use C++17. They are self-contained within this folder. You can leave your Chapter 2.3 files unchanged. Start in an Ubuntu terminal on your laboratory PC or in Ubuntu under WSL2. Enter each command separately.</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>~/robotics/module2/chapter2_4
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/robotics/module2/chapter2_4
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>code<span class="w"> </span>.
+</code></pre></div>
+<p>The dot opens the current directory in VS Code. On Windows, check that the lower-left indicator shows WSL and your Ubuntu distribution. If it shows a local Windows session, use F1 and select <strong>WSL: Reopen Folder in WSL</strong>. Choose <strong>Terminal &gt; New Terminal</strong> and run these checks individually.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">pwd</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>uname<span class="w"> </span>-s
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>which<span class="w"> </span>g++
+</code></pre></div>
+<p>You should see a path ending in <code>chapter2_4</code>, then <code>Linux</code> and normally <code>/usr/bin/g++</code>. A PowerShell prompt or a compiler path containing <code>msys64</code> indicates a different environment. Return to Section 2.2.1 to check your setup.</p>
+<p>For each file below, press Ctrl+Shift+E to open Explorer, right-click the chapter folder, select <strong>New File</strong>, type the exact filename and press Enter. Write the C++ code in the editor and save with Ctrl+S. If using the example archive, extract it first, open its <code>chapter2_4</code> folder and click each existing file instead.</p>
+<p>Use the integrated Ubuntu terminal for the commands. A successful build often prints nothing. Wait for the prompt to return before running the program. If compilation fails, correct the first error and rebuild before continuing. Each program has its own <code>main()</code>. Compile one demonstration at a time.</p>
+<h3 id="experiment-a-observe-a-reactive-rule">Experiment A — observe a reactive rule<a class="headerlink" href="#experiment-a-observe-a-reactive-rule" title="Permanent link">&para;</a></h3>
+<p>Create <code>reactive.cpp</code>. A <code>bool</code> function returns true or false. The list inside braces supplies five simulated sensor readings. In the loop, <code>d</code> receives one value on each pass. Predict how many times the program prints STOP.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="nf">path_clear</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">isfinite</span><span class="p">(</span><span class="n">distance_m</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">distance_m</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">readings</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">};</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">readings</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m -&gt; "</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">path_clear</span><span class="p">(</span><span class="n">d</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"FORWARD</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"STOP</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>reactive.cpp<span class="w"> </span>-o<span class="w"> </span>reactive
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./reactive
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>0.8 m -&gt; FORWARD
+0.3 m -&gt; STOP
+0.3 m -&gt; STOP
+0.8 m -&gt; FORWARD
+-1 m -&gt; STOP
+</code></pre></div>
+<p><strong>Read the third line carefully.</strong> The same input produces the same command because the function has no record of how long the obstacle has been present. It cannot infer that it should switch to route B. The last line represents a missing reading using the −1.0 convention from Chapter 2.3.</p>
+<p><strong>Try it.</strong> Insert <code>0.5</code> before the final reading. Save, rebuild and run. Explain the result using the comparison operator. Restore the original list.</p>
+<h3 id="experiment-b-choose-a-route">Experiment B — choose a route<a class="headerlink" href="#experiment-b-choose-a-route" title="Permanent link">&para;</a></h3>
+<p>We will reuse the planner in two programs. Put its function in <code>routes.hpp</code>. A header makes the function available wherever we include it. The guard prevents the same header from being processed repeatedly in a single compilation unit. We use <code>inline</code> for this short function defined in a header, as in Chapter 2.3.</p>
+<p>The two parameters are Boolean flags. A flag is a variable that records whether a condition holds. Here <code>true</code> means the route is available. The operation returns a text label stored as a <code>std::string</code>. The label <code>"NONE"</code> means that neither route is available.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifndef ROUTES_HPP</span>
+<span class="cp">#define ROUTES_HPP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">choose_route</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">a_open</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">b_open</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">length_a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">length_b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a_open</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">b_open</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">length_a</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">length_b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="s">"A"</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"B"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a_open</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"A"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b_open</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"B"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"NONE"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cp">#endif</span>
+</code></pre></div>
+<p>Read each <code>return</code> as the end of the current function call. When both routes are open, the function compares 10 and 14. If it reaches the next condition, we already know the two routes are not both open. That is why the remaining tests can handle each route separately.</p>
+<p>Create <code>planner.cpp</code>. The first line asks the compiler to include the header you just saved. In each call the first argument describes A and the second describes B.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"routes.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Both open -&gt; "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">choose_route</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"A blocked -&gt; "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">choose_route</span><span class="p">(</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"B blocked -&gt; "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">choose_route</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Both blocked -&gt; "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">choose_route</span><span class="p">(</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>planner.cpp<span class="w"> </span>-o<span class="w"> </span>planner
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./planner
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>Both open -&gt; A
+A blocked -&gt; B
+B blocked -&gt; A
+Both blocked -&gt; NONE
+</code></pre></div>
+<p><strong>Experiment.</strong> In <code>routes.hpp</code> change the cost of A from <code>4 + 6</code> to <code>9 + 6</code>. Save and rebuild <code>planner.cpp</code>. Predict which lines will change before you run it.</p>
+<details class="success">
+<summary>Worked answer</summary>
+<p>A now costs 15 m and B costs 14 m. Only the first line changes, from A to B. If B is closed, A is still the only available route. This is the difference between feasibility and cost. Restore <code>4 + 6</code>, save and rebuild before continuing.</p>
+</details>
+<h2 id="248-coordinate-the-planner-and-local-response">2.4.8 Coordinate the planner and local response<a class="headerlink" href="#248-coordinate-the-planner-and-local-response" title="Permanent link">&para;</a></h2>
+<h3 id="write-the-decision-rule-in-words">Write the decision rule in words<a class="headerlink" href="#write-the-decision-rule-in-words" title="Permanent link">&para;</a></h3>
+<p>Suppose we ask one person to read the map and another to watch the corridor. Which input should determine the printed command if they disagree? Agree on the rule before writing any code. The following table specifies the course model. Start at the top and use the first matching row.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Priority</th>
+<th>Condition</th>
+<th>Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Destination reached</td>
+<td><code>STOP_GOAL</code></td>
+<td>The mission is complete.</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Distance is invalid, or age is outside 0–200 ms</td>
+<td><code>STOP_DATA</code></td>
+<td>The measurement cannot be used.</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Distance is below 0.5 m</td>
+<td><code>STOP_OBSTACLE</code></td>
+<td>The current path is obstructed.</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>No route ready</td>
+<td><code>WAIT_ROUTE</code></td>
+<td>Wait for a route.</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>All previous checks passed</td>
+<td><code>FORWARD</code></td>
+<td>Request the next simulated movement.</td>
+</tr>
+</tbody>
+</table>
+<p>Only FORWARD represents a request to move. The other four results all withhold motion, but their different names help the student investigate why. If the goal is reached and data is missing, we choose STOP_GOAL as the single displayed reason. A larger diagnostic system might record both facts.</p>
+<h3 id="implement-the-selector">Implement the selector<a class="headerlink" href="#implement-the-selector" title="Permanent link">&para;</a></h3>
+<p>Create <code>policy.hpp</code>. The term <strong>policy</strong> refers here to the agreed decision rule. Read the parameters from left to right.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Type</th>
+<th>Example</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>route_ready</code></td>
+<td><code>bool</code></td>
+<td><code>true</code></td>
+<td>A route is available.</td>
+</tr>
+<tr>
+<td><code>at_goal</code></td>
+<td><code>bool</code></td>
+<td><code>false</code></td>
+<td>The robot has yet to reach G.</td>
+</tr>
+<tr>
+<td><code>distance_m</code></td>
+<td><code>double</code></td>
+<td><code>0.8</code></td>
+<td>Measured front distance in metres.</td>
+</tr>
+<tr>
+<td><code>age_ms</code></td>
+<td><code>int</code></td>
+<td><code>20</code></td>
+<td>Elapsed time in whole milliseconds since measurement.</td>
+</tr>
+</tbody>
+</table>
+<p>The symbol <code>!</code> reverses a Boolean result. For example, <code>!route_ready</code> is true when no route is ready. The operator <code>||</code> means logical OR. Any one of the conditions in the data check is sufficient to reject the reading. The keyword <code>return</code> immediately ends that call, preventing a later rule from overwriting the result.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifndef POLICY_HPP</span>
+<span class="cp">#define POLICY_HPP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="kr">inline</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">decide</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">route_ready</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">at_goal</span><span class="p">,</span>
+<span class="w">                          </span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">age_ms</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">at_goal</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"STOP_GOAL"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">std</span><span class="o">::</span><span class="n">isfinite</span><span class="p">(</span><span class="n">distance_m</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">distance_m</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="o">||</span>
+<span class="w">        </span><span class="n">age_ms</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">age_ms</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"STOP_DATA"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">distance_m</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"STOP_OBSTACLE"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">route_ready</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"WAIT_ROUTE"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">"FORWARD"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cp">#endif</span>
+</code></pre></div>
+<h3 id="trace-one-decision-before-running-the-program">Trace one decision before running the program<a class="headerlink" href="#trace-one-decision-before-running-the-program" title="Permanent link">&para;</a></h3>
+<p>Consider <code>decide(true, false, 0.8, 250)</code>.</p>
+<ol>
+<li>The goal flag is false, so we continue.</li>
+<li>The distance 0.8 is finite and positive. The age is positive too, but 250 is greater than 200.</li>
+<li>The OR expression is therefore true. The function returns STOP_DATA.</li>
+<li>The function has finished. The later route and distance tests do not run.</li>
+</ol>
+<p>Now change only the age to 20 ms. The data check passes. The distance is at least 0.5 m and a route is ready. The function reaches FORWARD. This is why the age check is part of the controller's input.</p>
+<h3 id="experiment-c-replay-six-updates">Experiment C — replay six updates<a class="headerlink" href="#experiment-c-replay-six-updates" title="Permanent link">&para;</a></h3>
+<p>Create <code>hybrid.cpp</code>. The helper <code>step</code> prints the update number and the decision. In each call the arguments represent update number, route readiness, goal status, distance and age, in that order. The inputs have been deliberately chosen so that you can compare individual conditions.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"policy.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">ready</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">goal</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" -&gt; "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">decide</span><span class="p">(</span><span class="n">ready</span><span class="p">,</span><span class="w"> </span><span class="n">goal</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">step</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w">  </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w">  </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">    </span><span class="n">step</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w">  </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w">  </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">    </span><span class="n">step</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w">  </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">    </span><span class="n">step</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w">  </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="p">);</span>
+<span class="w">    </span><span class="n">step</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w">  </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w">  </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">    </span><span class="n">step</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w">  </span><span class="nb">true</span><span class="p">,</span><span class="w">  </span><span class="mf">0.8</span><span class="p">,</span><span class="w">  </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>hybrid.cpp<span class="w"> </span>-o<span class="w"> </span>hybrid
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./hybrid
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>1 -&gt; FORWARD
+2 -&gt; STOP_OBSTACLE
+3 -&gt; WAIT_ROUTE
+4 -&gt; STOP_DATA
+5 -&gt; FORWARD
+6 -&gt; STOP_GOAL
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Compare</th>
+<th>What changed?</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 and 2</td>
+<td>The distance fell from 0.8 to 0.3 m.</td>
+<td>Local evidence can withhold a planned movement.</td>
+</tr>
+<tr>
+<td>1 and 3</td>
+<td>The available route disappeared.</td>
+<td>A clear reading alone cannot authorise movement.</td>
+</tr>
+<tr>
+<td>4 and 5</td>
+<td>A fresh measurement replaced an older one.</td>
+<td>The same distance can lead to different decisions.</td>
+</tr>
+<tr>
+<td>5 and 6</td>
+<td>The mission reached its goal.</td>
+<td>Clear space beyond the goal is irrelevant to this mission.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="experiment-d-connect-the-actual-route-function">Experiment D — connect the actual route function<a class="headerlink" href="#experiment-d-connect-the-actual-route-function" title="Permanent link">&para;</a></h3>
+<p>So far we supplied the route flag by hand. Now we will use the output of <code>choose_route</code> from Experiment B. The expression <code>route != "NONE"</code> means “the route label differs from NONE”. Its result is a Boolean value suitable for the selector.</p>
+<p>Create <code>integrated.cpp</code>. It includes both headers. The helper function <code>cycle</code> represents one decision update at the junction. For this demonstration the goal flag is always false.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"policy.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"routes.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">cycle</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">a_open</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">b_open</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">choose_route</span><span class="p">(</span><span class="n">a_open</span><span class="p">,</span><span class="w"> </span><span class="n">b_open</span><span class="p">);</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s">"NONE"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" -&gt; "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">decide</span><span class="p">(</span><span class="n">ready</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">age</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cycle</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cycle</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cycle</span><span class="p">(</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cycle</span><span class="p">(</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cycle</span><span class="p">(</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>integrated.cpp<span class="w"> </span>-o<span class="w"> </span>integrated
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./integrated
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>A -&gt; FORWARD
+A -&gt; STOP_OBSTACLE
+NONE -&gt; WAIT_ROUTE
+B -&gt; STOP_DATA
+B -&gt; FORWARD
+</code></pre></div>
+<p>The third line represents an interval when neither route has been confirmed available. In the fourth line, B is available but the sensor reading is too old. In the fifth, both requirements are satisfied. These input changes are scripted. The program does not automatically infer a corridor closure from an obstacle or turn the robot towards B.</p>
+<p><strong>Architecture review.</strong> How many executables did this build produce? Where are the route costs defined? Which function has the last word on movement?</p>
+<details class="success">
+<summary>Suggested answer</summary>
+<p>This build produced one executable, <code>integrated</code>. The cost calculation is in <code>routes.hpp</code>. The function <code>decide</code> in <code>policy.hpp</code> issues the final decision. This example combines modular source code, a single deployment unit, centralised command selection and a hybrid decision strategy.</p>
+</details>
+<h2 id="249-test-the-boundaries-and-the-priority-rules">2.4.9 Test the boundaries and the priority rules<a class="headerlink" href="#249-test-the-boundaries-and-the-priority-rules" title="Permanent link">&para;</a></h2>
+<p>Testing only a clear path and an obvious obstacle would leave several questions unanswered. What happens at exactly 0.5 m? What if the age is exactly 200 ms? What if no route is ready and the path is also blocked?</p>
+<p>An <strong>assertion</strong> compares the actual result with the result we expect. For example, <code>assert(decide(true, false, 0.50, 20) == "FORWARD");</code> calls the selector and checks its answer. The double equals sign tests equality. When a check fails, the program normally stops and identifies the failed expression.</p>
+<p>Create <code>checks.cpp</code>. The last test uses <code>quiet_NaN()</code> from the standard library to supply an invalid numeric reading. NaN means “Not a Number”. It was introduced in Chapter 2.1.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"policy.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cassert&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.49</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP_OBSTACLE"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.50</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"FORWARD"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.80</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"FORWARD"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.80</span><span class="p">,</span><span class="w"> </span><span class="mi">201</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP_DATA"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.80</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP_DATA"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP_DATA"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP_DATA"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"WAIT_ROUTE"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP_OBSTACLE"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP_GOAL"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP_GOAL"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">invalid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;::</span><span class="n">quiet_NaN</span><span class="p">();</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">decide</span><span class="p">(</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="n">invalid</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"STOP_DATA"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"All 12 checks passed.</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>checks.cpp<span class="w"> </span>-o<span class="w"> </span>checks
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./checks
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>All 12 checks passed.
+</code></pre></div>
+<p>The first pair of checks tests the distance boundary. The next pair tests the age boundary. Other cases check negative age, missing and zero readings, route availability and conflicts. The final message means that the twelve specified examples passed with assertions enabled. Keep the compilation options shown here.</p>
+<h3 id="investigate-a-fault-deliberately">Investigate a fault deliberately<a class="headerlink" href="#investigate-a-fault-deliberately" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open <code>policy.hpp</code> and change only <code>age_ms &gt; 200</code> to <code>age_ms &gt;= 200</code>.</li>
+<li>Save the header. Before rebuilding, write down the smallest accepted age that has now become rejected.</li>
+<li>Recompile <code>checks.cpp</code> using the command above and run the test.</li>
+<li>Find the failed expression in the terminal. Identify the input that triggered it.</li>
+<li>Restore <code>age_ms &gt; 200</code>, save, rebuild and run the tests again.</li>
+</ol>
+<details class="success">
+<summary>Expected diagnosis</summary>
+<p>A measurement exactly 200 ms old used to pass and now fails. The assertion expecting FORWARD for 200 ms reports a mismatch. A 201 ms reading fails under both versions, so checking 201 ms alone would miss the error.</p>
+</details>
+<h3 id="common-problems">Common problems<a class="headerlink" href="#common-problems" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compiler cannot find <code>routes.hpp</code> or <code>policy.hpp</code></td>
+<td>Check spelling and capitalisation with <code>ls</code>. Save both headers in the same folder as the source files.</td>
+</tr>
+<tr>
+<td>Terminal reports that <code>./planner</code> is missing</td>
+<td>Read the preceding compilation result. Check that you ran the compile and execution commands separately.</td>
+</tr>
+<tr>
+<td>A changed header seems to have no effect</td>
+<td>Rebuild every demonstration that includes the changed header.</td>
+</tr>
+<tr>
+<td>Multiple definitions of <code>main</code></td>
+<td>Use the listed build command for one program. Each demonstration has its own entry point.</td>
+</tr>
+<tr>
+<td>Both-open case selects B unexpectedly</td>
+<td>Restore the original route lengths after Experiment B.</td>
+</tr>
+<tr>
+<td>First assertion fails after the deliberate edit</td>
+<td>Check the expression reported by the compiler or test. Restore any earlier changes before isolating this fault.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2410-choose-an-architecture-for-a-real-project">2.4.10 Choose an architecture for a real project<a class="headerlink" href="#2410-choose-an-architecture-for-a-real-project" title="Permanent link">&para;</a></h2>
+<p>The best design depends on the work the robot must perform and how the team intends to change and test it. Use requirements as evidence in your answer.</p>
+<h3 id="worked-case-a-first-year-autonomous-car">Worked case — a first-year autonomous car<a class="headerlink" href="#worked-case-a-first-year-autonomous-car" title="Permanent link">&para;</a></h3>
+<p>A small car runs on one microcontroller. The only required behaviour is to stop when an obstacle is detected and continue when the path is clear. The course team may replace the distance sensor next year.</p>
+<p>A defensible starting design is one application with separate functions for sensing, deciding and command output. The sensing function converts readings to metres. The decision is reactive because the car has no destination or route alternatives. A central function issues each final request. One test supplies equivalent values in centimetres and metres through the appropriate adapters and checks that the decision agrees.</p>
+<p>A route planner would require a map, a goal and additional tests. None of those inputs is available in this brief. If destination-based movement becomes a requirement, reconsider that decision.</p>
+<h3 id="independent-exercise-a-a-delivery-robot">Independent exercise A — a delivery robot<a class="headerlink" href="#independent-exercise-a-a-delivery-robot" title="Permanent link">&para;</a></h3>
+<p>The car must now reach one of three rooms. A building computer sends corridor closures. The robot can lose contact with that computer. Its front distance sensor continues to produce measurements locally.</p>
+<ol>
+<li>Draw boxes for the remote map service, onboard planner, sensor adapter, selector and drive. Label the arrows with the data exchanged.</li>
+<li>Draw a boundary around each computer. Identify the messages that cross between computers.</li>
+<li>Explain which decision remains local and who has authority to issue the final motion request.</li>
+<li>Decide how the model should respond if the route information becomes old while front distance readings remain fresh.</li>
+<li>Write one test that distinguishes your proposed behaviour from the current program.</li>
+</ol>
+<details class="success">
+<summary>One worked design</summary>
+<p>The building computer provides corridor status. The robot plans from the received map and reads its front sensor locally. A single onboard selector issues the final request. Add a separate map-age input because a fresh front reading cannot establish whether a distant corridor is open. For this simulated design, withhold movement when the route information expires and request a fresh map. Test with a valid front reading, a previously available route and expired map information. The current program would still allow forward motion because it receives no map age.</p>
+</details>
+<h3 id="independent-exercise-b-explain-an-architectural-trade-off">Independent exercise B — explain an architectural trade-off<a class="headerlink" href="#independent-exercise-b-explain-an-architectural-trade-off" title="Permanent link">&para;</a></h3>
+<p>A team wants one program per sensor, one for the planner and one for the drive. A second team wants one executable containing well-separated components. Both teams use the same local obstacle rule.</p>
+<p>Write a paragraph explaining one benefit and one cost of each approach. Identify the extra information needed before choosing between them. Consider how components restart, how measurements move between processes and how you would diagnose a missing update.</p>
+<details class="success">
+<summary>Points to compare</summary>
+<p>Separate processes can be restarted independently if the system handles reconnection and lost state. They also need message formats, communication and restart handling. A single process can pass values directly and is simpler to start, but a crash can interrupt all its components. A useful decision requires evidence about failure isolation, data rates, computing resources and maintenance needs.</p>
+</details>
+<h3 id="independent-exercise-c-adapt-the-policy">Independent exercise C — adapt the policy<a class="headerlink" href="#independent-exercise-c-adapt-the-policy" title="Permanent link">&para;</a></h3>
+<p>Add a result called <code>SLOW</code> for a fresh reading from 0.5 m up to, but excluding, 0.8 m. A usable route is still required. Goal, invalid data and obstacle rules retain their priority.</p>
+<p>Before editing, predict the results for 0.49, 0.50, 0.79 and 0.80 m. Add a case with no route and 0.6 m. Update the old 0.50 m assertion, add the new checks and correct the printed test count. Rebuild and compare the results with your predictions.</p>
+<details class="hint">
+<summary>Which line should come first?</summary>
+<p>Check the route before returning SLOW. If the new condition comes before the route check, a fresh reading of 0.6 m could select SLOW even when there is no route.</p>
+</details>
+<details class="success">
+<summary>Expected results</summary>
+<p>With a ready route and a fresh reading, expect STOP_OBSTACLE, SLOW, SLOW and FORWARD in that order. With no route and 0.6 m, expect WAIT_ROUTE. Restore the original files after recording the results.</p>
+</details>
+<h2 id="2411-summary-and-self-check">2.4.11 Summary and self-check<a class="headerlink" href="#2411-summary-and-self-check" title="Permanent link">&para;</a></h2>
+<p>The delivery robot can be modular in its source code, run as one executable and combine planning with reactive checks. The final command depends on an explicit priority rule. A clear path, a valid plan and current information answer different questions.</p>
+<ol>
+<li>Can a single executable have a modular internal architecture? Give an example from the practical work.</li>
+<li>What is the difference between a software layer and a computing device?</li>
+<li>Can a system distribute its work while keeping one final command authority?</li>
+<li>Why might a correct route plan produce an immediate stop request?</li>
+<li>What can go wrong if the planner and obstacle response both write the final command directly?</li>
+<li>A front sensor reports 0.8 m and the robot has a route. What else do you need to predict the selector's result?</li>
+<li>Which test distinguishes <code>&gt; 200</code> from <code>&gt;= 200</code>?</li>
+</ol>
+<details class="success">
+<summary>Suggested answers</summary>
+<ol>
+<li>Yes. The integrated program uses route and policy functions from separate headers.</li>
+<li>A layer groups responsibilities. A device provides a physical place where software runs.</li>
+<li>Yes. Sensor processing can run on a microcontroller while one onboard selector issues all final requests.</li>
+<li>A local obstacle may have appeared since the map was updated.</li>
+<li>A later write can overwrite an earlier decision. The result can depend on execution order.</li>
+<li>Check the goal flag and the reading age. With the goal still pending and valid age from 0 to 200 ms, this model returns FORWARD.</li>
+<li>A reading exactly 200 ms old with a clear path, a ready route and an unfinished mission.</li>
+</ol>
+</details>
+<h3 id="connection-to-the-next-chapter">Connection to the next chapter<a class="headerlink" href="#connection-to-the-next-chapter" title="Permanent link">&para;</a></h3>
+<p>Suppose the sensor adapter starts returning centimetres, the planner changes its route labels and the drive expects numeric speeds instead of text. Which files would have to change? Chapter 2.5 develops <strong>modularity and separation of concerns</strong> by examining how a change in one component affects others. Later, in Module 3, we will revisit these responsibilities when designing ROS 2 nodes and messages.</p>
+<h2 id="references-and-further-reading">References and further reading<a class="headerlink" href="#references-and-further-reading" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Microsoft. <a href="https://learn.microsoft.com/azure/architecture/guide/architecture-styles/n-tier">N-tier architecture style</a>. See the distinction between logical layers and physical deployment. The robot example adapts that distinction to this course.</li>
+<li>Matarić, M. J. (2007). <a href="https://hci.ucsd.edu/hutchins/cogs8/mataric-primer.pdf">The Robotics Primer</a>. MIT Press. See the discussion of reactive, deliberative and hybrid control.</li>
+<li>Bonasso, R. P. and Kortenkamp, D. (1995). <a href="https://scispace.com/pdf/characterizing-an-architecture-for-intelligent-reactive-4lt2uy3erp.pdf">Characterizing an Architecture for Intelligent, Reactive Agents</a>. AAAI Technical Report SS-95-02.</li>
+</ol>
+<div class="chapter-nav">
+  <a href="../2.3-object-oriented-design-for-robotics/">← Previous: 2.3 Object-Oriented Design for Robotics</a>
+  <a href="../">Module 2 overview</a>
+</div>
+
+<p><strong>Next chapter</strong> — 2.5 Modularity and Separation of Concerns</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/password.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

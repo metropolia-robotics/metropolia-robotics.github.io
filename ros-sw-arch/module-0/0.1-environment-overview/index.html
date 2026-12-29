@@ -1,0 +1,3079 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning resources for robotics engineering">
+      
+      
+      
+        <link rel="canonical" href="https://metropolia-robotics.github.io/metropolia-robotics/ros-sw-arch/module-0/0.1-environment-overview/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../0.2-native-ubuntu/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>0.1 Environment Overview - Robotics Learning Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-introduction-to-the-robotics-development-environment" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Robotics Learning Hub" class="md-header__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Robotics Learning Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              0.1 Environment Overview
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Robotics Learning Hub" class="md-nav__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Robotics Learning Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Courses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-time Systems in Robotics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-time Systems in Robotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_2" id="__nav_2_1_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/02-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/03-real-time-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Real-time Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/04-timing-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Timing Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/05-operating-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/lab-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/01-sequential-concurrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Sequential and Concurrent Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/02-multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Multithreading in C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/03-periodic-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Periodic Tasks and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/04-shared-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/05-synchronisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Concurrent Robot Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Operating Systems and Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Operating Systems and Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0 - Develpment Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_1" id="__nav_2_1_2_2_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 0 - Develpment Environment Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1 Environment Overview
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1 Environment Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning outcomes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#011-what-is-a-robotics-development-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.1 What is a robotics development environment?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#012-why-linux-is-widely-used-in-robotics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.2 Why Linux is widely used in robotics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#013-ubuntu-and-ros-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.3 Ubuntu and ROS 2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.3 Ubuntu and ROS 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ros-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROS 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#014-understanding-the-robotics-software-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.4 Understanding the robotics software stack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.4 Understanding the robotics software stack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tools-used-in-this-course" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools used in this course
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-an-obstacle-aware-mobile-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: an obstacle-aware mobile robot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#015-native-ubuntu-wsl-2-and-virtual-machines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.5 Native Ubuntu, WSL 2 and virtual machines
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.5 Native Ubuntu, WSL 2 and virtual machines">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-native-ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A — Native Ubuntu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-windows-subsystem-for-linux-wsl-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B — Windows Subsystem for Linux (WSL 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-traditional-virtual-machine-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C — Traditional virtual machine (VM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#016-hardware-and-software-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.6 Hardware and software requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#017-selecting-your-installation-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.7 Selecting your installation method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.7 Selecting your installation method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#self-paced-preparation-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-paced preparation task
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#018-summary-and-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.8 Summary and references
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.8 Summary and references">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your understanding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.2-native-ubuntu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2 Native Ubuntu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.3-ubuntu-wsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.3 Ubuntu WSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.4-ubuntu-vm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4 Ubunt VM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.5-ubuntu-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5 Ubuntu Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.6-programming-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6 Programming Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.7-ros2-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7 ROS 2 Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.8-ros2-development-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.8 ROS2 Development Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.9-visualisation-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.9 Visualisation & Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.10-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.10 Verification & Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_2" id="__nav_2_1_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.1-introduction-to-operating-systems.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction to OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.2-operating-systems-in-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 OS in Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.3-linux-foundations.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Linux Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.4-software-execution-and-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Software Execution & Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.5-networking-fundamentals-for-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Networking Fundamentals for Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.6-robotics-development-environment.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 Robotics Software Development Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1a-linux-terminal-filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1A - Linux Terminal and Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1b-processes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1B - Processes and Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Robotics Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_3" id="__nav_2_1_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Robotics Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-2/2.1-introduction-to-software-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction to Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Software Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Software Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning outcomes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#011-what-is-a-robotics-development-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.1 What is a robotics development environment?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#012-why-linux-is-widely-used-in-robotics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.2 Why Linux is widely used in robotics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#013-ubuntu-and-ros-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.3 Ubuntu and ROS 2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.3 Ubuntu and ROS 2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ubuntu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ros-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ROS 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#014-understanding-the-robotics-software-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.4 Understanding the robotics software stack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.4 Understanding the robotics software stack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tools-used-in-this-course" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools used in this course
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-an-obstacle-aware-mobile-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: an obstacle-aware mobile robot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#015-native-ubuntu-wsl-2-and-virtual-machines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.5 Native Ubuntu, WSL 2 and virtual machines
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.5 Native Ubuntu, WSL 2 and virtual machines">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-native-ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A — Native Ubuntu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-windows-subsystem-for-linux-wsl-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B — Windows Subsystem for Linux (WSL 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-c-traditional-virtual-machine-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option C — Traditional virtual machine (VM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#016-hardware-and-software-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.6 Hardware and software requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#017-selecting-your-installation-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.7 Selecting your installation method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.7 Selecting your installation method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#self-paced-preparation-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-paced preparation task
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#018-summary-and-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1.8 Summary and references
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.1.8 Summary and references">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your understanding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="01-introduction-to-the-robotics-development-environment">0.1 Introduction to the Robotics Development Environment<a class="headerlink" href="#01-introduction-to-the-robotics-development-environment" title="Permanent link">&para;</a></h1>
+<p>Before a robot can perform a task, its software must be written, built, executed, and tested. A robotics development environment provides the tools and infrastructure needed to perform these activities in a reproducible manner.</p>
+<p>This chapter introduces the environment used throughout the course and helps you choose the most appropriate way to install it. You do not need any previous Linux or ROS 2 experience.</p>
+<h2 id="learning-outcomes">Learning outcomes<a class="headerlink" href="#learning-outcomes" title="Permanent link">&para;</a></h2>
+<p>After studying this chapter, you should be able to:</p>
+<ul>
+<li>Describe the purpose of a robotics development environment.</li>
+<li>Distinguish between an operating system, a programming language, a development tool and a robotics middleware framework.</li>
+<li>Explain the roles of Ubuntu and ROS 2 in a robotic software system.</li>
+<li>Compare native Ubuntu, WSL 2 and traditional virtual machines.</li>
+<li>Select an installation route appropriate for your computer and intended application.</li>
+</ul>
+<h2 id="011-what-is-a-robotics-development-environment">0.1.1 What is a robotics development environment?<a class="headerlink" href="#011-what-is-a-robotics-development-environment" title="Permanent link">&para;</a></h2>
+<p>A <strong>development environment</strong> is the combination of software, tools, and configurations used to create, execute, test, and maintain software.</p>
+<p>Consider the autonomous car developed in your first semester. A typical workflow involved writing C or C++ code on a computer, compiling it, uploading it to a microcontroller and observing the behaviour of its sensors and motors.</p>
+<p>In a more complex robot, such as a mobile robot equipped with a LiDAR, camera and wheel encoders, there may be several independent programs running simultaneously. One acquires sensor readings, another estimates the environment, and another determines the robot's movement.</p>
+<p>Developing these programs requires more than a code editor. The developer needs:</p>
+<ul>
+<li>An operating system to manage computing resources and provide access to hardware.</li>
+<li>Programming languages and their associated interpreters or compilers.</li>
+<li>Libraries and build tools to organise and combine software components.</li>
+<li>Communication mechanisms to exchange information between programs.</li>
+<li>Visualisation, logging and debugging tools to investigate system behaviour.</li>
+<li>Version control to track changes and collaborate with other developers.</li>
+</ul>
+<p><img alt="Development workflow: source code, build or execute, integrate, test and revise" src="../m0-images/figure-0.1.1-development-workflow.svg" /></p>
+<p><em>Figure 0.1.1: Iterative robotics software development workflow.</em></p>
+<p>Testing is an integral part of development. A robot that moves in the intended direction once is not necessarily ready for reliable operation. A developer must investigate incorrect sensor readings, disconnected components and other unexpected conditions.</p>
+<h2 id="012-why-linux-is-widely-used-in-robotics">0.1.2 Why Linux is widely used in robotics<a class="headerlink" href="#012-why-linux-is-widely-used-in-robotics" title="Permanent link">&para;</a></h2>
+<p>An operating system (OS) manages the computer's resources and provides services to applications. Linux is widely used in robotics development, particularly on robot computers and development workstations.</p>
+<p>Some reasons for its use include:</p>
+<ul>
+<li><strong>Open-source ecosystem:</strong> developers can inspect, modify and distribute many of the tools and libraries used in robotics.</li>
+<li><strong>Hardware and networking support:</strong> Linux supports numerous interfaces used by robotic systems, including USB, serial communication and Ethernet.</li>
+<li><strong>Development tools:</strong> compilers, interpreters, package managers and debugging utilities can be used from the terminal.</li>
+<li><strong>Deployment flexibility:</strong> related Linux-based development practices can be used on workstations, embedded computers and servers.</li>
+<li><strong>Robotics ecosystem:</strong> many ROS 2 packages, tools and examples are developed and tested on Linux.</li>
+</ul>
+<p>Linux is technically the kernel, the core of the OS. A <strong>Linux distribution</strong> combines the Linux kernel with user-space utilities, libraries, package-management tools and other software. Ubuntu is one such distribution.</p>
+<div class="admonition note">
+<p class="admonition-title">Not every robot uses Linux</p>
+<p>Microcontrollers often run firmware directly or use a real-time operating system (RTOS), such as FreeRTOS. A robot can combine a Linux computer for perception and planning with a microcontroller for low-level control. Ordinary desktop Linux and ROS 2 do not, by themselves, guarantee hard real-time behaviour.</p>
+</div>
+<p>Operating system fundamentals will be studied in Module 1.</p>
+<h2 id="013-ubuntu-and-ros-2">0.1.3 Ubuntu and ROS 2<a class="headerlink" href="#013-ubuntu-and-ros-2" title="Permanent link">&para;</a></h2>
+<h3 id="ubuntu">Ubuntu<a class="headerlink" href="#ubuntu" title="Permanent link">&para;</a></h3>
+<p>Ubuntu is the Linux distribution selected for this course. We use <strong>Ubuntu 26.04 LTS (Resolute Raccoon)</strong>, including its 26.04.x point releases. LTS stands for Long-Term Support. Using a common LTS release reduces differences between the laboratory computers and students' development environments [1].</p>
+<h3 id="ros-2">ROS 2<a class="headerlink" href="#ros-2" title="Permanent link">&para;</a></h3>
+<p>ROS 2 stands for Robot Operating System 2. Despite its name, ROS 2 is not a conventional operating system that replaces Linux. It is an open-source robotics software framework and middleware ecosystem providing tools, libraries and communication mechanisms for developing robotic applications.</p>
+<p>For example, a distance sensor program can publish measurements while a separate motor-control program receives commands. ROS 2 provides mechanisms for these independently developed software components to exchange data.</p>
+<p>The course uses <strong>ROS 2 Lyrical Luth</strong>, whose binary installation platform includes Ubuntu 26.04 for supported 64-bit architectures [2].</p>
+<div class="admonition important">
+<p class="admonition-title">Use the course versions</p>
+<p>ROS 2 distributions are associated with particular platform versions and dependencies. Follow instructions for Ubuntu 26.04 and ROS 2 Lyrical rather than mixing installation commands from tutorials for older distributions, such as Ubuntu 24.04 and ROS 2 Jazzy.</p>
+</div>
+<h2 id="014-understanding-the-robotics-software-stack">0.1.4 Understanding the robotics software stack<a class="headerlink" href="#014-understanding-the-robotics-software-stack" title="Permanent link">&para;</a></h2>
+<p>A software stack describes software components that work together to provide a complete system. Figure 0.1.2 presents a simplified conceptual stack for a Linux-based robot and its development tools.</p>
+<p><img alt="Conceptual robot software stack with application, ROS 2, OS, hardware and development tools" src="../m0-images/figure-0.1.2-software-stack.svg" /></p>
+<p><em>Figure 0.1.2: Conceptual robotics software stack. Development and debugging tools support the stack rather than forming a runtime layer.</em></p>
+<p>Each part has a different responsibility:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware</td>
+<td>Physical computation, sensing and actuation</td>
+<td>Computer, LiDAR, motor controller</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Manages processes, memory, devices and networking</td>
+<td>Ubuntu Linux</td>
+</tr>
+<tr>
+<td>Libraries and drivers</td>
+<td>Provide reusable functionality and device access</td>
+<td>Sensor driver, C++ standard library</td>
+</tr>
+<tr>
+<td>Robotics framework and middleware</td>
+<td>Enables structured communication between software components</td>
+<td>ROS 2</td>
+</tr>
+<tr>
+<td>Robot application</td>
+<td>Implements the required robot functionality</td>
+<td>Obstacle detection and motion decisions</td>
+</tr>
+<tr>
+<td>Development tools</td>
+<td>Support editing, building, inspection and testing</td>
+<td>VS Code, colcon, RViz 2, Git</td>
+</tr>
+</tbody>
+</table>
+<p>The diagram is a teaching model, not a mandatory arrangement of every robot. Drivers may exist at different levels, and a ROS 2 application can access operating-system services or non-ROS libraries directly.</p>
+<h3 id="tools-used-in-this-course">Tools used in this course<a class="headerlink" href="#tools-used-in-this-course" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 3</td>
+<td>Develop and execute Python programs</td>
+</tr>
+<tr>
+<td>GCC/G++</td>
+<td>Compile C and C++ source code</td>
+</tr>
+<tr>
+<td>Visual Studio Code (VS Code)</td>
+<td>Edit and debug source code</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Track changes to project files</td>
+</tr>
+<tr>
+<td>CMake and ament</td>
+<td>Configure and support builds of ROS 2 packages</td>
+</tr>
+<tr>
+<td>colcon</td>
+<td>Build a workspace containing one or more software packages</td>
+</tr>
+<tr>
+<td>rosdep</td>
+<td>Resolve and install required system dependencies</td>
+</tr>
+<tr>
+<td>ROS 2 CLI</td>
+<td>Inspect and interact with a running ROS 2 system</td>
+</tr>
+<tr>
+<td>RViz 2</td>
+<td>Visualise robot descriptions, coordinate frames and sensor data</td>
+</tr>
+<tr>
+<td>rqt</td>
+<td>Inspect and interact with ROS 2 systems through graphical plugins</td>
+</tr>
+<tr>
+<td>Gazebo</td>
+<td>Simulate robots, sensors and their environment</td>
+</tr>
+</tbody>
+</table>
+<p><strong>RViz 2 and Gazebo are different tools.</strong> RViz 2 displays information from a robot or simulation; it does not calculate the physical motion of a robot. Gazebo simulates physical behaviour and can generate simulated sensor data. The simulator version and installation instructions will be specified in Chapter 0.9.</p>
+<h3 id="example-an-obstacle-aware-mobile-robot">Example: an obstacle-aware mobile robot<a class="headerlink" href="#example-an-obstacle-aware-mobile-robot" title="Permanent link">&para;</a></h3>
+<p>Imagine a robot that measures the distance to an obstacle and decides whether to move forward or stop. In a modular implementation:</p>
+<ol>
+<li>A sensor component obtains and publishes distance measurements.</li>
+<li>A decision-making component receives those measurements and determines the appropriate motion.</li>
+<li>A motor interface receives the requested velocity and communicates with the motor controller.</li>
+<li>A monitoring tool observes the messages for testing and debugging.</li>
+</ol>
+<p>The operating system manages program execution and hardware access. ROS 2 enables communication between the components. The decision-making logic belongs to the robot application itself.</p>
+<p>You will progressively develop a similar application in Modules 2–4.</p>
+<h2 id="015-native-ubuntu-wsl-2-and-virtual-machines">0.1.5 Native Ubuntu, WSL 2 and virtual machines<a class="headerlink" href="#015-native-ubuntu-wsl-2-and-virtual-machines" title="Permanent link">&para;</a></h2>
+<p>You only need <strong>one</strong> Ubuntu installation route.</p>
+<p><img alt="Three ways to run Ubuntu: native, WSL 2 and traditional virtual machine" src="../m0-images/figure-0.1.3-installation-methods.svg" /></p>
+<p><em>Figure 0.1.3: Comparison of the conceptual computing arrangements for the three installation routes.</em></p>
+<h3 id="option-a-native-ubuntu">Option A — Native Ubuntu<a class="headerlink" href="#option-a-native-ubuntu" title="Permanent link">&para;</a></h3>
+<p>Ubuntu is installed directly on the computer and runs as the active operating system. It may be installed as the only OS or alongside Windows in a <strong>dual-boot</strong> configuration. With dual boot you select which OS to start when the computer boots.</p>
+<p>Native Ubuntu is particularly useful when working with physical robots, USB devices and network-connected hardware. A bootable USB flash drive can also be used to try Ubuntu before committing to installation [3].</p>
+<p>A live USB session is not the recommended permanent course environment: changes may not survive a reboot unless persistence has been explicitly configured.</p>
+<h3 id="option-b-windows-subsystem-for-linux-wsl-2">Option B — Windows Subsystem for Linux (WSL 2)<a class="headerlink" href="#option-b-windows-subsystem-for-linux-wsl-2" title="Permanent link">&para;</a></h3>
+<p>WSL 2 enables a Linux environment to run alongside Microsoft Windows. It uses a Linux kernel within a lightweight, managed virtual machine [4].</p>
+<p>This permits students to use Windows applications and Linux development tools simultaneously without dual boot or disk repartitioning. Linux graphical applications can run through WSLg on supported Windows systems [5]. USB access may require USB/IP configuration depending on the device [6], and communication with external robots can require additional network configuration.</p>
+<p>WSL 2 is a suitable route for the majority of software-based programming exercises. Physical device access and graphics performance must be verified for the intended application.</p>
+<h3 id="option-c-traditional-virtual-machine-vm">Option C — Traditional virtual machine (VM)<a class="headerlink" href="#option-c-traditional-virtual-machine-vm" title="Permanent link">&para;</a></h3>
+<p>A hypervisor runs a guest operating system inside a virtual computer. Ubuntu runs as a separate guest while the original host OS remains available.</p>
+<p>A traditional VM offers a full guest desktop and configurable virtual hardware. It requires sufficient host memory and storage; USB passthrough, networking and graphics settings may need additional configuration.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Native Ubuntu</th>
+<th>WSL 2</th>
+<th>Traditional VM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host Windows can remain running</td>
+<td>No (when Ubuntu is booted)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Disk repartitioning</td>
+<td>May be required</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Linux desktop</td>
+<td>Full</td>
+<td>Individual Linux GUI apps via WSLg</td>
+<td>Full guest desktop</td>
+</tr>
+<tr>
+<td>Hardware access</td>
+<td>Direct, subject to drivers</td>
+<td>May need extra configuration</td>
+<td>Often requires passthrough</td>
+</tr>
+<tr>
+<td>Simulation performance</td>
+<td>Normally best on comparable hardware</td>
+<td>Depends on graphics support</td>
+<td>Depends on virtual graphics support</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Physical robot integration</td>
+<td>Software development on Windows</td>
+<td>Alternative isolated environment</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Protect your existing system</p>
+<p>Do not erase or repartition a disk without a verified backup and a clear understanding of the installation choices. Do not modify a university-managed computer without authorisation. Windows users considering dual boot should ensure that they can recover encrypted volumes if required. If uncertain, choose WSL 2 or use a prepared laboratory workstation.</p>
+</div>
+<h2 id="016-hardware-and-software-requirements">0.1.6 Hardware and software requirements<a class="headerlink" href="#016-hardware-and-software-requirements" title="Permanent link">&para;</a></h2>
+<p>Canonical lists a dual-core 2 GHz processor, 6 GB RAM and 25 GB storage for Ubuntu Desktop 26.04 LTS [1]. These are Ubuntu requirements, not a guarantee of adequate performance for robotics simulation.</p>
+<p>The following are practical course planning recommendations, not compulsory purchasing specifications.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Recommended for course work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processor</td>
+<td>Supported 64-bit multi-core processor; hardware virtualisation enabled for WSL 2 or a VM</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>16 GB total system RAM preferred, particularly when Windows and Linux run together</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>60 GB or more available for Ubuntu, ROS 2, workspaces and simulation tools</td>
+</tr>
+<tr>
+<td>Graphics</td>
+<td>Compatible graphics driver; hardware acceleration desirable for 3D simulation</td>
+</tr>
+<tr>
+<td>Internet connection</td>
+<td>Required for initial package downloads and updates</td>
+</tr>
+<tr>
+<td>USB flash drive</td>
+<td>8 GB or larger for native installation only [3]</td>
+</tr>
+</tbody>
+</table>
+<p>Students with less powerful computers can perform many command-line exercises without a simulator and use university computers when graphical simulation or physical hardware integration is required.</p>
+<h2 id="017-selecting-your-installation-method">0.1.7 Selecting your installation method<a class="headerlink" href="#017-selecting-your-installation-method" title="Permanent link">&para;</a></h2>
+<p>Choose based on your current computer and intended use:</p>
+<ul>
+<li>If you already have Ubuntu 26.04 LTS, verify the existing installation instead of reinstalling.</li>
+<li>If you use Windows and mainly need programming, prefer WSL 2.</li>
+<li>If you need direct hardware access and are comfortable installing an OS, consider native Ubuntu.</li>
+<li>If neither route is appropriate, consider a compatible virtual machine or a prepared university computer.</li>
+</ul>
+<p>Mac users should consult the teacher before selecting a virtualisation or native installation route, especially on Apple Silicon. The guest CPU architecture and availability of compatible ROS 2 packages must be checked.</p>
+<h3 id="self-paced-preparation-task">Self-paced preparation task<a class="headerlink" href="#self-paced-preparation-task" title="Permanent link">&para;</a></h3>
+<p>Before proceeding, record the following information for your own reference:</p>
+<ol>
+<li>Your computer's current operating system and CPU architecture.</li>
+<li>Its available memory and storage.</li>
+<li>Whether you need to connect physical sensors or microcontrollers.</li>
+<li>The installation route you have selected and why.</li>
+</ol>
+<p>No separate submission or supervised laboratory session is required for this task.</p>
+<h2 id="018-summary-and-references">0.1.8 Summary and references<a class="headerlink" href="#018-summary-and-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Ubuntu provides the operating-system environment.</li>
+<li>ROS 2 provides mechanisms and tools for developing communicating robotic software components.</li>
+<li>A development environment includes programming, build, dependency-management, testing and visualisation tools.</li>
+<li>Native Ubuntu, WSL 2 and traditional virtual machines offer different ways to access Linux.</li>
+<li>All students use the agreed Ubuntu and ROS 2 distributions, irrespective of how Ubuntu is accessed.</li>
+</ul>
+<h3 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Why is ROS 2 not a replacement for Ubuntu?</li>
+<li>Which software component would normally acquire distance data from a LiDAR?</li>
+<li>What is the difference between RViz 2 and Gazebo?</li>
+<li>Why might native Ubuntu be preferable to WSL 2 when integrating a physical robot?</li>
+<li>Why should you avoid mixing installation instructions for different ROS 2 distributions?</li>
+</ol>
+<details class="tip">
+<summary>Suggested answers</summary>
+<ol>
+<li>Ubuntu provides operating-system services, whereas ROS 2 provides robotics libraries, communication and development tools.</li>
+<li>A sensor driver or sensor interface component.</li>
+<li>RViz 2 visualises information; Gazebo simulates robotic systems and their environment.</li>
+<li>Native Ubuntu usually offers more direct hardware access without a virtualisation or USB forwarding layer.</li>
+<li>Distributions have different supported platforms and package dependencies, so instructions may not be compatible.</li>
+</ol>
+</details>
+<h3 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h3>
+<p>[1] Canonical. <a href="https://ubuntu.com/download/desktop">Ubuntu Desktop: downloads and system requirements</a>.</p>
+<p>[2] Open Robotics. <a href="https://github.com/ros2/ros2_documentation/blob/rolling/source/Get-Started/Installation.rst">ROS 2 installation documentation source</a>. See the Lyrical-compatible platform information; the rendered <a href="https://docs.ros.org/en/lyrical/Get-Started/Installation.html">Lyrical installation documentation</a> is the course's intended version-specific reference.</p>
+<p>[3] Canonical. <a href="https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/">Install Ubuntu Desktop 26.04 LTS</a>.</p>
+<p>[4] Microsoft. <a href="https://learn.microsoft.com/en-us/windows/wsl/compare-versions/">Comparing WSL versions</a>.</p>
+<p>[5] Microsoft. <a href="https://learn.microsoft.com/en-us/windows/wsl/tutorials/gui-apps">Run Linux GUI apps on WSL</a>.</p>
+<p>[6] Microsoft. <a href="https://learn.microsoft.com/windows/wsl/connect-usb">Connect USB devices to WSL</a>.</p>
+<hr />
+<p><strong>Next:</strong> Follow only the installation chapter that corresponds to your selected route (0.2, 0.3 or 0.4). If you already have Ubuntu 26.04 LTS, proceed to Chapter 0.5.</p>
+<div class="chapter-nav">
+
+
+  <a href="../0.2-native-ubuntu/">
+    Next: 0.2 Native Ubuntu →
+  </a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/password.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

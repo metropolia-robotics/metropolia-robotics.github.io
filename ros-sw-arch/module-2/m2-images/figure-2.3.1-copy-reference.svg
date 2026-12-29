@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img"><title>Which object changes when stop() runs?</title><rect width="1000" height="420" rx="18" fill="#101827"/>
+<text x="500" y="46" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="27">Which object changes when stop() runs?</text>
+<rect x="30" y="89" width="270" height="96" rx="14" fill="#1d304d" stroke="#73a3ee" stroke-width="2"/>
+<text x="165.0" y="127" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21">stop_copy(left)</text>
+<text x="165.0" y="159" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18">Pass by value</text>
+<rect x="365" y="89" width="270" height="96" rx="14" fill="#162235" stroke="#64748b" stroke-width="2"/>
+<text x="500.0" y="127" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21">Separate copy</text>
+<text x="500.0" y="159" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18">Copy becomes 0 m/s</text>
+<rect x="700" y="89" width="270" height="96" rx="14" fill="#183a37" stroke="#60c8af" stroke-width="2"/>
+<text x="835.0" y="127" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21">Original left</text>
+<text x="835.0" y="159" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18">Still 0.5 m/s</text>
+<path d="M305 137 H352" stroke="#98acc4" stroke-width="3"/><path d="M348 130 l12 7 -12 7Z" fill="#98acc4"/>
+<path d="M640 137 H687" stroke="#98acc4" stroke-width="3"/><path d="M683 130 l12 7 -12 7Z" fill="#98acc4"/>
+<rect x="30" y="234" width="270" height="96" rx="14" fill="#1d304d" stroke="#73a3ee" stroke-width="2"/>
+<text x="165.0" y="272" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21">stop_original(left)</text>
+<text x="165.0" y="304" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18">Pass by reference</text>
+<rect x="365" y="234" width="270" height="96" rx="14" fill="#162235" stroke="#64748b" stroke-width="2"/>
+<text x="500.0" y="272" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21">Same object</text>
+<text x="500.0" y="304" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18">Stop the original</text>
+<rect x="700" y="234" width="270" height="96" rx="14" fill="#183a37" stroke="#60c8af" stroke-width="2"/>
+<text x="835.0" y="272" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21">Original left</text>
+<text x="835.0" y="304" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18">Now 0 m/s</text>
+<path d="M305 282 H352" stroke="#98acc4" stroke-width="3"/><path d="M348 275 l12 7 -12 7Z" fill="#98acc4"/>
+<path d="M640 282 H687" stroke="#98acc4" stroke-width="3"/><path d="M683 275 l12 7 -12 7Z" fill="#98acc4"/>
+<text x="500" y="385" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18">Each row starts with left set to 0.5 m/s.</text>
+</svg>

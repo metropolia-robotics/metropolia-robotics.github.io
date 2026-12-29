@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img"><title>A drive owns two wheel commands</title><rect width="1000" height="420" rx="18" fill="#101827"/>
+<text x="500" y="46" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="27">A drive owns two wheel commands</text>
+<rect x="50" y="81" width="900" height="285" rx="14" fill="#162235" stroke="#64748b" stroke-width="2"/>
+<text x="500" y="122" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="23">Drive</text>
+<text x="500" y="161" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="19">drive.stop() calls stop() on each member</text>
+<rect x="85" y="211" width="385" height="96" rx="14" fill="#183a37" stroke="#60c8af" stroke-width="2"/>
+<text x="277.5" y="249" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21">MotorCommand  left_</text>
+<text x="277.5" y="281" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18">0.5 m/s  →  0 m/s</text>
+<rect x="530" y="211" width="385" height="96" rx="14" fill="#183a37" stroke="#60c8af" stroke-width="2"/>
+<text x="722.5" y="249" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="21">MotorCommand  right_</text>
+<text x="722.5" y="281" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="18">0.5 m/s  →  0 m/s</text>
+<text x="500" y="397" text-anchor="middle" fill="#e2e8f0" font-family="DejaVu Sans, sans-serif" font-weight="400" font-size="17">Both members exist for the lifetime of the drive.</text>
+</svg>

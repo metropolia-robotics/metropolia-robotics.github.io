@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="425" viewBox="0 0 1000 425" role="img"><title>Who decides whether the drive can move?</title><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#b4c6de"/></marker></defs><rect width="1000" height="425" fill="#101827" rx="18"/>
+<text x="500" y="44" text-anchor="middle" fill="#edf3fc" font-weight="700" font-size="28" font-family="DejaVu Sans, sans-serif">Who decides whether the drive can move?</text>
+<rect x="30" y="90" width="252" height="91" rx="14" fill="#1c2b43" stroke="#8bb9ff" stroke-width="2"/>
+<text x="156.0" y="126" text-anchor="middle" fill="#8bb9ff" font-weight="700" font-size="21" font-family="DejaVu Sans, sans-serif">Route planner</text>
+<text x="156.0" y="157" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="17" font-family="DejaVu Sans, sans-serif">Map and destination</text>
+<rect x="30" y="255" width="252" height="91" rx="14" fill="#1c2b43" stroke="#7edbc1" stroke-width="2"/>
+<text x="156.0" y="291" text-anchor="middle" fill="#7edbc1" font-weight="700" font-size="21" font-family="DejaVu Sans, sans-serif">Sensor adapter</text>
+<text x="156.0" y="322" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="17" font-family="DejaVu Sans, sans-serif">Device readings</text>
+<rect x="430" y="173" width="255" height="91" rx="14" fill="#1c2b43" stroke="#ffcc81" stroke-width="2"/>
+<text x="557.5" y="209" text-anchor="middle" fill="#ffcc81" font-weight="700" font-size="21" font-family="DejaVu Sans, sans-serif">Command selector</text>
+<text x="557.5" y="240" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="17" font-family="DejaVu Sans, sans-serif">Apply priority rules</text>
+<rect x="785" y="173" width="185" height="91" rx="14" fill="#1c2b43" stroke="#7edbc1" stroke-width="2"/>
+<text x="877.5" y="209" text-anchor="middle" fill="#7edbc1" font-weight="700" font-size="21" font-family="DejaVu Sans, sans-serif">Drive</text>
+<text x="877.5" y="240" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="17" font-family="DejaVu Sans, sans-serif">Wheel requests</text>
+<path d="M282 135 H355 V198 H423" fill="none" stroke="#b4c6de" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M282 300 H355 V240 H423" fill="none" stroke="#b4c6de" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M685 219 H778" fill="none" stroke="#b4c6de" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="375" y="111" text-anchor="middle" fill="#8bb9ff" font-weight="400" font-size="16" font-family="DejaVu Sans, sans-serif">Route ready?</text>
+<text x="386" y="328" text-anchor="middle" fill="#7edbc1" font-weight="400" font-size="16" font-family="DejaVu Sans, sans-serif">Distance and age</text>
+<text x="735" y="199" text-anchor="middle" fill="#edf3fc" font-weight="400" font-size="16" font-family="DejaVu Sans, sans-serif">Decision</text>
+<text x="558" y="104" text-anchor="middle" fill="#b4c6de" font-weight="400" font-size="17" font-family="DejaVu Sans, sans-serif">At goal?</text>
+<path d="M558 115 V165" fill="none" stroke="#b4c6de" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="500" y="392" text-anchor="middle" fill="#b4c6de" font-weight="400" font-size="19" font-family="DejaVu Sans, sans-serif">Only one component sends the final motion request.</text>
+</svg>

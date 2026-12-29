@@ -1,0 +1,3301 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning resources for robotics engineering">
+      
+      
+      
+        <link rel="canonical" href="https://metropolia-robotics.github.io/metropolia-robotics/ros-sw-arch/module-0/0.2-native-ubuntu/">
+      
+      
+        <link rel="prev" href="../0.1-environment-overview/">
+      
+      
+        <link rel="next" href="../0.3-ubuntu-wsl/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>0.2 Native Ubuntu - Robotics Learning Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#02-installing-ubuntu-2604-lts-native-and-dual-boot" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Robotics Learning Hub" class="md-header__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Robotics Learning Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              0.2 Native Ubuntu
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Robotics Learning Hub" class="md-nav__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Robotics Learning Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Courses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-time Systems in Robotics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-time Systems in Robotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_2" id="__nav_2_1_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/02-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/03-real-time-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Real-time Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/04-timing-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Timing Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/05-operating-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/lab-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/01-sequential-concurrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Sequential and Concurrent Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/02-multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Multithreading in C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/03-periodic-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Periodic Tasks and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/04-shared-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/05-synchronisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Concurrent Robot Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Operating Systems and Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Operating Systems and Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0 - Develpment Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_1" id="__nav_2_1_2_2_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 0 - Develpment Environment Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.1-environment-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1 Environment Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2 Native Ubuntu
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2 Native Ubuntu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning outcomes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#021-understanding-native-installation-and-dual-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.1 Understanding native installation and dual boot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#022-preparing-your-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.2 Preparing your computer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.2 Preparing your computer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-equipment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required equipment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-users-intending-to-retain-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows users intending to retain Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#023-downloading-and-verifying-the-ubuntu-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.3 Downloading and verifying the Ubuntu image
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.3 Downloading and verifying the Ubuntu image">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-download-ubuntu-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Download Ubuntu Desktop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-verify-the-downloaded-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Verify the downloaded file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#024-creating-a-bootable-usb-drive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.4 Creating a bootable USB drive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.4 Creating a bootable USB drive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#method-a-windows-rufus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method A — Windows (Rufus)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-b-existing-ubuntu-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method B — Existing Ubuntu installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#025-starting-ubuntu-from-the-usb-drive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.5 Starting Ubuntu from the USB drive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.5 Starting Ubuntu from the USB drive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compatibility-check-in-the-live-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility check in the live session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#026-disk-partitions-and-preparation-for-dual-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.6 Disk partitions and preparation for dual boot
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.6 Disk partitions and preparation for dual boot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional-preparation-shrink-the-windows-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional preparation: shrink the Windows volume
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#027-installing-ubuntu-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.7 Installing Ubuntu Desktop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.7 Installing Ubuntu Desktop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#route-a-standalone-ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route A — Standalone Ubuntu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-b-ubuntu-alongside-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route B — Ubuntu alongside Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-final-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common final steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#028-first-boot-and-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.8 First boot and troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#029-verifying-the-ubuntu-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.9 Verifying the Ubuntu installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.9 Verifying the Ubuntu installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verify-the-operating-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify the operating system
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify-the-processor-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify the processor architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify-available-storage-and-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify available storage and memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0210-independent-completion-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.10 Independent completion checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your understanding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.3-ubuntu-wsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.3 Ubuntu WSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.4-ubuntu-vm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4 Ubunt VM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.5-ubuntu-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5 Ubuntu Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.6-programming-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6 Programming Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.7-ros2-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7 ROS 2 Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.8-ros2-development-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.8 ROS2 Development Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.9-visualisation-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.9 Visualisation & Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.10-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.10 Verification & Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_2" id="__nav_2_1_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.1-introduction-to-operating-systems.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction to OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.2-operating-systems-in-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 OS in Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.3-linux-foundations.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Linux Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.4-software-execution-and-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Software Execution & Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.5-networking-fundamentals-for-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Networking Fundamentals for Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.6-robotics-development-environment.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 Robotics Software Development Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1a-linux-terminal-filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1A - Linux Terminal and Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1b-processes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1B - Processes and Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Robotics Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_3" id="__nav_2_1_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Robotics Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-2/2.1-introduction-to-software-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction to Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Software Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Software Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-outcomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning outcomes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#021-understanding-native-installation-and-dual-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.1 Understanding native installation and dual boot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#022-preparing-your-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.2 Preparing your computer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.2 Preparing your computer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#required-equipment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required equipment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-users-intending-to-retain-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows users intending to retain Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#023-downloading-and-verifying-the-ubuntu-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.3 Downloading and verifying the Ubuntu image
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.3 Downloading and verifying the Ubuntu image">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-download-ubuntu-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Download Ubuntu Desktop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-verify-the-downloaded-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Verify the downloaded file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#024-creating-a-bootable-usb-drive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.4 Creating a bootable USB drive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.4 Creating a bootable USB drive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#method-a-windows-rufus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method A — Windows (Rufus)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-b-existing-ubuntu-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method B — Existing Ubuntu installation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#025-starting-ubuntu-from-the-usb-drive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.5 Starting Ubuntu from the USB drive
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.5 Starting Ubuntu from the USB drive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compatibility-check-in-the-live-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility check in the live session
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#026-disk-partitions-and-preparation-for-dual-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.6 Disk partitions and preparation for dual boot
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.6 Disk partitions and preparation for dual boot">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional-preparation-shrink-the-windows-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional preparation: shrink the Windows volume
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#027-installing-ubuntu-desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.7 Installing Ubuntu Desktop
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.7 Installing Ubuntu Desktop">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#route-a-standalone-ubuntu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route A — Standalone Ubuntu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#route-b-ubuntu-alongside-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route B — Ubuntu alongside Windows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-final-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common final steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#028-first-boot-and-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.8 First boot and troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#029-verifying-the-ubuntu-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.9 Verifying the Ubuntu installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.2.9 Verifying the Ubuntu installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verify-the-operating-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify the operating system
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify-the-processor-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify the processor architecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verify-available-storage-and-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify available storage and memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0210-independent-completion-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2.10 Independent completion checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-your-understanding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check your understanding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="02-installing-ubuntu-2604-lts-native-and-dual-boot">0.2 Installing Ubuntu 26.04 LTS — Native and Dual Boot<a class="headerlink" href="#02-installing-ubuntu-2604-lts-native-and-dual-boot" title="Permanent link">&para;</a></h1>
+<p>This chapter provides a step-by-step guide to installing Ubuntu directly on a computer. Native installation is particularly useful in robotics when software needs access to physical sensors, microcontrollers, motor controllers or network-connected robots.</p>
+<div class="admonition note">
+<p class="admonition-title">Choose only one installation route</p>
+<p>This chapter is intended for students who selected native Ubuntu in Chapter 0.1. If you prefer to retain Windows and run Linux alongside it without repartitioning your disk, follow Chapter 0.3 (WSL 2) instead. If Ubuntu 26.04 LTS is already installed, complete the verification in Section 0.2.9 and proceed to Chapter 0.5.</p>
+</div>
+<h2 id="learning-outcomes">Learning outcomes<a class="headerlink" href="#learning-outcomes" title="Permanent link">&para;</a></h2>
+<p>After completing this chapter, you should be able to:</p>
+<ul>
+<li>Distinguish between a live USB session, a standalone installation and a dual-boot installation.</li>
+<li>Prepare and verify an Ubuntu installation image.</li>
+<li>Create a bootable USB flash drive and start the Ubuntu installer.</li>
+<li>Understand basic disk partitioning and identify the consequences of installation choices.</li>
+<li>Install Ubuntu 26.04 LTS using an appropriate guided installation route.</li>
+<li>Verify that the installed operating system is ready for subsequent configuration.</li>
+</ul>
+<h2 id="021-understanding-native-installation-and-dual-boot">0.2.1 Understanding native installation and dual boot<a class="headerlink" href="#021-understanding-native-installation-and-dual-boot" title="Permanent link">&para;</a></h2>
+<p>Installing an operating system natively means placing it on the computer's internal or dedicated external storage so that it can start directly on the hardware.</p>
+<table>
+<thead>
+<tr>
+<th>Installation method</th>
+<th>Description</th>
+<th>What happens to Windows?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live USB</td>
+<td>Ubuntu starts from a USB drive without requiring permanent installation</td>
+<td>Remains installed; do not modify internal disks</td>
+</tr>
+<tr>
+<td>Standalone Ubuntu</td>
+<td>Ubuntu occupies the selected installation disk</td>
+<td>Removed if that disk contains Windows</td>
+</tr>
+<tr>
+<td>Dual boot</td>
+<td>Ubuntu and Windows are installed alongside one another, on separate partitions or drives</td>
+<td>Retained if the installation is correctly configured</td>
+</tr>
+</tbody>
+</table>
+<p>In a dual-boot system, the computer's firmware starts a bootloader or offers a boot menu. You select which operating system to start. Only one of the two systems normally runs at a time. This differs from WSL 2, where Linux applications run while Windows remains active.</p>
+<div class="admonition danger">
+<p class="admonition-title">Read before changing your computer</p>
+<p>Installing an operating system can permanently destroy data or make an existing system unbootable. Back up your important files to a separate location and verify that the backup is accessible. On university-managed computers, follow the institution's IT instructions; do not change disks, firmware settings or encryption policies without authorisation.</p>
+</div>
+<p><img alt="Native Ubuntu installation workflow" src="../m0-images/figure-0.2.1-native-installation-workflow.svg" /></p>
+<p><em>Figure 0.2.1. Native installation workflow with safety checks before committing changes to storage.</em></p>
+<h2 id="022-preparing-your-computer">0.2.2 Preparing your computer<a class="headerlink" href="#022-preparing-your-computer" title="Permanent link">&para;</a></h2>
+<h3 id="required-equipment">Required equipment<a class="headerlink" href="#required-equipment" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A compatible computer with a supported 64-bit processor.</li>
+<li>A USB flash drive of at least 8 GB; 16 GB is a convenient choice.</li>
+<li>Internet access for the installer image and subsequent software updates.</li>
+<li>A reliable power supply, especially for laptops.</li>
+<li>Sufficient available storage: aim for at least 60 GB for Ubuntu, ROS 2, development workspaces and basic simulation tools. More storage is useful for recorded sensor data and larger projects.</li>
+</ul>
+<p>The installation guide assumes a typical Intel or AMD 64-bit PC using UEFI firmware. ARM-based PCs and Apple Silicon Macs have different device-support requirements; consult the teacher before attempting native installation.</p>
+<h3 id="windows-users-intending-to-retain-windows">Windows users intending to retain Windows<a class="headerlink" href="#windows-users-intending-to-retain-windows" title="Permanent link">&para;</a></h3>
+<p>Before making changes:</p>
+<ol>
+<li>Back up personal files and any important project data outside the installation disk.</li>
+<li>Check that you can access Windows recovery tools and any required recovery media.</li>
+<li>Search Windows Settings for <strong>Device encryption</strong> or <strong>Manage BitLocker</strong>. If the disk is encrypted, verify access to the matching recovery key from another device and keep it confidential [1].</li>
+<li>Open <strong>System Information</strong> by pressing Windows + R, entering <code>msinfo32</code> and pressing Enter. Record the BIOS Mode (normally UEFI on a modern computer).</li>
+<li>Open <strong>Disk Management</strong> to inspect the installed drives and available capacity.</li>
+<li>Confirm that enough space can be allocated to Ubuntu while leaving Windows adequate free space.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Encryption, storage controllers and firmware</p>
+<p>Do not disable Secure Boot, change the storage controller mode, suspend encryption or decrypt a disk merely to follow a generic tutorial. The correct procedure depends on the device and its security policy. If the installer cannot access a Windows installation protected by BitLocker or an Intel RST controller, stop and consult the official guidance [2]. WSL 2 is a safer alternative if you cannot resolve the issue confidently.</p>
+</div>
+<h2 id="023-downloading-and-verifying-the-ubuntu-image">0.2.3 Downloading and verifying the Ubuntu image<a class="headerlink" href="#023-downloading-and-verifying-the-ubuntu-image" title="Permanent link">&para;</a></h2>
+<h3 id="step-1-download-ubuntu-desktop">Step 1 — Download Ubuntu Desktop<a class="headerlink" href="#step-1-download-ubuntu-desktop" title="Permanent link">&para;</a></h3>
+<p>Go to the official <a href="https://ubuntu.com/download/desktop">Ubuntu Desktop download page</a>.</p>
+<p>Select <strong>Ubuntu 26.04 LTS (Resolute Raccoon)</strong> or its latest 26.04.x point release. For the majority of Intel/AMD laptops, choose the 64-bit PC image labelled amd64.</p>
+<p>An ISO image is a file containing the installation media. A typical filename for the 26.04.1 point release is:</p>
+<div class="highlight"><pre><span></span><code>ubuntu-26.04.1-desktop-amd64.iso
+</code></pre></div>
+<p>The exact point-release number may change. Do not select Ubuntu 26.10, Ubuntu Server or a different Linux distribution for the standard course installation.</p>
+<h3 id="step-2-verify-the-downloaded-file">Step 2 — Verify the downloaded file<a class="headerlink" href="#step-2-verify-the-downloaded-file" title="Permanent link">&para;</a></h3>
+<p>A checksum is a value calculated from the file's contents. Comparing it with the published SHA-256 checksum helps detect an accidental download error.</p>
+<p>From the official <a href="https://releases.ubuntu.com/">Ubuntu release archive</a>, open the directory corresponding to the downloaded release and locate the matching entry in its SHA256SUMS file.</p>
+<p>On Windows, open PowerShell in the folder containing the ISO image and run:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-FileHash</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span> <span class="p">.\</span><span class="n">ubuntu</span><span class="p">-</span><span class="n">26</span><span class="p">.</span><span class="n">04</span><span class="p">.</span><span class="n">1-desktop-amd64</span><span class="p">.</span><span class="n">iso</span>
+</code></pre></div>
+<p>On an existing Linux computer, open a terminal in the download folder:</p>
+<div class="highlight"><pre><span></span><code>sha256sum<span class="w"> </span>ubuntu-26.04.1-desktop-amd64.iso
+</code></pre></div>
+<p>Replace the example filename with the actual downloaded filename. Compare the entire hexadecimal hash with the matching official entry (letter case does not matter). If the values differ, do not use the image.</p>
+<p>For cryptographic authenticity verification, validate the signed checksum file against a trusted Ubuntu signing key using Canonical's <a href="https://documentation.ubuntu.com/security/software-integrity/image-verification/">image verification guide</a> [3]. Matching a checksum alone does not establish authenticity if the published checksum itself cannot be trusted.</p>
+<h2 id="024-creating-a-bootable-usb-drive">0.2.4 Creating a bootable USB drive<a class="headerlink" href="#024-creating-a-bootable-usb-drive" title="Permanent link">&para;</a></h2>
+<p>Simply copying the ISO file onto a USB drive does not normally create bootable installation media. An image-writing application prepares the drive in a format that the firmware can start.</p>
+<div class="admonition danger">
+<p class="admonition-title">The USB drive will be overwritten</p>
+<p>Move any important files off the USB drive first. Check the drive's capacity and name carefully so that you do not overwrite a different storage device.</p>
+</div>
+<h3 id="method-a-windows-rufus">Method A — Windows (Rufus)<a class="headerlink" href="#method-a-windows-rufus" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Download Rufus from its <a href="https://rufus.ie/">official website</a>.</li>
+<li>Insert the USB drive, open Rufus and select that drive under <strong>Device</strong>.</li>
+<li>Choose the Ubuntu ISO as the boot image.</li>
+<li>Use the normal settings for the first attempt. On a modern UEFI PC that cannot start the resulting media, recreate it using GPT and UEFI (non-CSM), as documented by Canonical [4].</li>
+<li>Begin writing, selecting ISO image mode if asked.</li>
+<li>Read and confirm the warning only after checking the destination. Wait until the tool reports completion before removing the drive.</li>
+</ol>
+<h3 id="method-b-existing-ubuntu-installation">Method B — Existing Ubuntu installation<a class="headerlink" href="#method-b-existing-ubuntu-installation" title="Permanent link">&para;</a></h3>
+<p>Use the graphical image-writing option described in Canonical's <a href="https://ubuntu.com/desktop/docs/en/26.04/how-to/create-a-bootable-usb-stick/">bootable USB guide</a>. Identify the USB device by capacity and model, select the downloaded ISO, and wait for writing and verification to finish.</p>
+<p>For illustrated, version-specific instructions for Rufus and other supported image writers, refer to the same official guide [4].</p>
+<h2 id="025-starting-ubuntu-from-the-usb-drive">0.2.5 Starting Ubuntu from the USB drive<a class="headerlink" href="#025-starting-ubuntu-from-the-usb-drive" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Insert the installation USB into the computer.</li>
+<li>Restart and access the temporary boot-device menu. The relevant key varies between manufacturers (for example, F12, Esc or F9). Consult the manufacturer's documentation.</li>
+<li>Select the UEFI entry corresponding to the Ubuntu USB drive.</li>
+<li>If the Ubuntu boot menu appears, start the normal Ubuntu live environment.</li>
+<li>Select your language and keyboard settings, then choose the option to try Ubuntu rather than immediately installing it.</li>
+</ol>
+<p>A live session allows you to test compatibility before modifying the internal disk [5].</p>
+<h3 id="compatibility-check-in-the-live-session">Compatibility check in the live session<a class="headerlink" href="#compatibility-check-in-the-live-session" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Is the display usable at its expected resolution?</li>
+<li>Do the keyboard, mouse or touchpad work?</li>
+<li>Can the computer connect to Wi-Fi or Ethernet?</li>
+<li>Does the installer recognise the intended storage device?</li>
+<li>Can you open a terminal and execute basic commands?</li>
+</ul>
+<p>A successful live session does not guarantee that all devices will work perfectly after installation, but it can reveal many common compatibility problems.</p>
+<p>Open the terminal and run:</p>
+<div class="highlight"><pre><span></span><code>lsblk<span class="w"> </span>-o<span class="w"> </span>NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS,MODEL
+</code></pre></div>
+<p>This command lists attached storage devices and their partitions. It does not erase, format or repartition anything. The USB and internal drives can often be distinguished by model and capacity. Device names vary: NVMe drives commonly use names such as nvme0n1, whereas SATA or USB drives may use names such as sda.</p>
+<h2 id="026-disk-partitions-and-preparation-for-dual-boot">0.2.6 Disk partitions and preparation for dual boot<a class="headerlink" href="#026-disk-partitions-and-preparation-for-dual-boot" title="Permanent link">&para;</a></h2>
+<p>A <strong>partition</strong> is a defined region of a physical storage device. The operating system uses a filesystem to organise files within a partition.</p>
+<p>In a typical Windows UEFI system:</p>
+<ul>
+<li>The EFI System Partition (ESP) contains boot-related files.</li>
+<li>The Windows partition contains Windows, applications and user data.</li>
+<li>Other small partitions may support Windows recovery or reserved storage.</li>
+</ul>
+<p>Ubuntu usually uses an ext4 filesystem for an ordinary Linux installation. A guided installer may also configure a swap file or other storage features. Free space inside a Windows filesystem is not the same as <strong>unallocated disk space</strong>, which is outside an existing partition and can be used to create new partitions.</p>
+<p><img alt="Illustrative Windows disk before and after allocating space for Ubuntu" src="../m0-images/figure-0.2.2-dual-boot-partitions.svg" /></p>
+<p><em>Figure 0.2.2. Simplified example of allocating space for Ubuntu on a shared disk. Partition proportions and arrangement are illustrative, not instructions for manual partitioning.</em></p>
+<h3 id="optional-preparation-shrink-the-windows-volume">Optional preparation: shrink the Windows volume<a class="headerlink" href="#optional-preparation-shrink-the-windows-volume" title="Permanent link">&para;</a></h3>
+<p>Ubuntu's guided alongside installation may be able to resize an eligible partition automatically. Alternatively, on a supported Windows installation, Windows Disk Management can create unallocated space before you start the Ubuntu installer [6].</p>
+<p>Only if the backup and encryption checks in Section 0.2.2 are complete:</p>
+<ol>
+<li>In Windows, open Disk Management.</li>
+<li>Identify the main Windows data volume (usually C:) by its label and drive.</li>
+<li>Right-click that volume and select <strong>Shrink Volume</strong>.</li>
+<li>Review the space that Windows says can be released. For example, an allocation of 80 GiB corresponds to 81,920 MiB in the shrink dialog. Leave sufficient capacity for Windows and its future updates.</li>
+<li>Verify the resulting area is marked unallocated. Do not format it or create a new Windows volume in that space.</li>
+</ol>
+<p>If Windows reports insufficient shrinkable space, stop rather than forcing the operation with unfamiliar partitioning software.</p>
+<div class="admonition warning">
+<p class="admonition-title">Do not delete system partitions</p>
+<p>Never remove an EFI, recovery or reserved partition to make room for Ubuntu. If the layout is unfamiliar, several disks are present, encryption is involved, or the guided option is unavailable, obtain appropriate technical assistance or select WSL 2 instead.</p>
+</div>
+<h2 id="027-installing-ubuntu-desktop">0.2.7 Installing Ubuntu Desktop<a class="headerlink" href="#027-installing-ubuntu-desktop" title="Permanent link">&para;</a></h2>
+<p>Start the installer from the live session. Use the guided interactive installation, selecting the standard application set. Configure your network and accessibility preferences as needed. Review optional third-party drivers according to your device and software licensing preferences.</p>
+<h3 id="route-a-standalone-ubuntu">Route A — Standalone Ubuntu<a class="headerlink" href="#route-a-standalone-ubuntu" title="Permanent link">&para;</a></h3>
+<p>Choose this route only if the selected disk is dedicated to Ubuntu and all data on it may be removed.</p>
+<ul>
+<li>Select <strong>Erase disk and install Ubuntu</strong>.</li>
+<li>If the system contains multiple drives, confirm the destination by model and capacity.</li>
+<li>Review available disk-encryption choices. Use an approach appropriate to your device and institutional policy, and store any required passphrase or recovery information securely.</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">This route erases the selected disk</p>
+<p>Do not select it to keep Windows on the same disk. Do not continue if you cannot positively identify the target.</p>
+</div>
+<h3 id="route-b-ubuntu-alongside-windows">Route B — Ubuntu alongside Windows<a class="headerlink" href="#route-b-ubuntu-alongside-windows" title="Permanent link">&para;</a></h3>
+<p>If you want Windows and Ubuntu on the same computer, select the guided option to install alongside the detected operating system [7].</p>
+<ul>
+<li>Review the intended Ubuntu allocation and remaining Windows capacity.</li>
+<li>Confirm that the proposed changes preserve the Windows installation and recovery partitions.</li>
+<li>If Windows is not detected, or if the only available option erases the disk, <strong>cancel the installation</strong>. Do not substitute the erase option.</li>
+</ul>
+<p>If the installer reports a BitLocker restriction, consult Canonical's dual-boot guidance. Ubuntu 26.04 includes improvements for installations alongside encrypted Windows partitions when suitable unallocated or resizable space exists [8]. This does not mean all encrypted configurations are supported. Do not attempt to modify an encrypted Windows partition from Linux without a supported procedure.</p>
+<h3 id="common-final-steps">Common final steps<a class="headerlink" href="#common-final-steps" title="Permanent link">&para;</a></h3>
+<p>Create your user account, set a strong password and select your time zone (Europe/Helsinki if studying in Finland). Check the installation summary, particularly the destination and proposed disk changes. Start installation only when satisfied that the selected route matches your intention.</p>
+<p>When installation finishes, restart and remove the USB when prompted. On a dual-boot system, you should be able to select Ubuntu or Windows from the bootloader or firmware boot menu. The exact menu arrangement depends on the computer.</p>
+<p>For screenshots of each actual installer screen, use the <a href="https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/">Ubuntu 26.04 Desktop installation guide</a> [7]. Wording and appearance can vary with point releases.</p>
+<h2 id="028-first-boot-and-troubleshooting">0.2.8 First boot and troubleshooting<a class="headerlink" href="#028-first-boot-and-troubleshooting" title="Permanent link">&para;</a></h2>
+<p>After the first successful Ubuntu boot, open a terminal (typically Ctrl + Alt + T). If you are using dual boot, also restart and verify that Windows is still accessible before proceeding with ROS 2 installation.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Recommended first action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USB is absent from the boot menu</td>
+<td>Check another USB port and recreate the media if necessary; consult the manufacturer</td>
+</tr>
+<tr>
+<td>USB boots but the display is blank</td>
+<td>Try the safe-graphics option if offered; consult the device's graphics support documentation</td>
+</tr>
+<tr>
+<td>Internal drive is not detected</td>
+<td>Stop and consult the Intel RST/storage-controller guidance [2]</td>
+</tr>
+<tr>
+<td>BitLocker warning</td>
+<td>Stop and follow the supported dual-boot guidance; do not erase Windows</td>
+</tr>
+<tr>
+<td>Alongside option is unavailable</td>
+<td>Cancel; inspect the disk layout from Windows and seek help</td>
+</tr>
+<tr>
+<td>Windows is not visible after installation</td>
+<td>Check the firmware boot menu for Windows Boot Manager; do not delete or recreate EFI partitions</td>
+</tr>
+<tr>
+<td>Ubuntu asks for a disk passphrase</td>
+<td>Enter the encryption passphrase you configured; it may differ from the user password</td>
+</tr>
+</tbody>
+</table>
+<p>If you cannot resolve a problem without modifying boot, disk or encryption settings, use WSL 2 or a prepared laboratory computer. Native Ubuntu is not a compulsory installation route.</p>
+<h2 id="029-verifying-the-ubuntu-installation">0.2.9 Verifying the Ubuntu installation<a class="headerlink" href="#029-verifying-the-ubuntu-installation" title="Permanent link">&para;</a></h2>
+<p>Execute the following commands in the Ubuntu terminal, not Windows PowerShell.</p>
+<h3 id="verify-the-operating-system">Verify the operating system<a class="headerlink" href="#verify-the-operating-system" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>/etc/os-release
+</code></pre></div>
+<p>Look for values identifying Ubuntu 26.04 LTS. Depending on the point release, the output might contain:</p>
+<div class="highlight"><pre><span></span><code>NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION_CODENAME=resolute
+</code></pre></div>
+<h3 id="verify-the-processor-architecture">Verify the processor architecture<a class="headerlink" href="#verify-the-processor-architecture" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>uname<span class="w"> </span>-m
+</code></pre></div>
+<p>Typical Intel/AMD 64-bit output is <code>x86_64</code>; compatible ARM64 systems commonly report <code>aarch64</code>.</p>
+<h3 id="verify-available-storage-and-memory">Verify available storage and memory<a class="headerlink" href="#verify-available-storage-and-memory" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>df<span class="w"> </span>-h<span class="w"> </span>/
+free<span class="w"> </span>-h
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cat /etc/os-release</td>
+<td>Displays operating-system release information</td>
+</tr>
+<tr>
+<td>uname -m</td>
+<td>Identifies the running machine architecture</td>
+</tr>
+<tr>
+<td>df -h /</td>
+<td>Reports capacity and available space on the root filesystem</td>
+</tr>
+<tr>
+<td>free -h</td>
+<td>Displays memory and swap statistics in readable units</td>
+</tr>
+</tbody>
+</table>
+<p>Check that the available resources are adequate for subsequent software installation. On a dual-boot system, the Windows partition is not counted as usable Ubuntu root filesystem capacity.</p>
+<h2 id="0210-independent-completion-checklist">0.2.10 Independent completion checklist<a class="headerlink" href="#0210-independent-completion-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] I have booted into Ubuntu from the installed disk, rather than the live USB.</li>
+<li>[ ] The Ubuntu release is 26.04 LTS (Resolute).</li>
+<li>[ ] My network connection and terminal work correctly.</li>
+<li>[ ] I have adequate disk space for ROS 2 and my course work.</li>
+<li>[ ] If I installed dual boot, I have verified access to Windows as well.</li>
+<li>[ ] I have retained any encryption recovery information securely.</li>
+</ul>
+<p>This is an independent setup task, not a supervised laboratory or separate graded submission.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>Native Ubuntu provides a Linux environment running directly on supported computer hardware. Dual boot allows Windows and Ubuntu to coexist, while a live USB permits compatibility testing. Creating a backup, verifying the installation image and checking the disk configuration are essential before making permanent changes.</p>
+<h3 id="check-your-understanding">Check your understanding<a class="headerlink" href="#check-your-understanding" title="Permanent link">&para;</a></h3>
+<ol>
+<li>What is the difference between unallocated disk space and free space inside a Windows partition?</li>
+<li>Why should a live USB session be tested before installation?</li>
+<li>Which installer option must be avoided if you want to keep Windows on the same disk?</li>
+<li>Which command confirms the Ubuntu release?</li>
+</ol>
+<details class="tip">
+<summary>Suggested answers</summary>
+<ol>
+<li>Unallocated space is outside existing partitions; free space is unused capacity within an existing filesystem.</li>
+<li>It allows basic hardware compatibility checks without installing Ubuntu.</li>
+<li>Erase disk and install Ubuntu.</li>
+<li>cat /etc/os-release.</li>
+</ol>
+</details>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p>[1] Microsoft. <a href="https://support.microsoft.com/en-gb/windows/security/encryption/find-your-bitlocker-recovery-key">Find your BitLocker recovery key</a>.</p>
+<p>[2] Canonical. <a href="https://ubuntu.com/os/docs/latest/how-to/installation/dual-boot/">Install Ubuntu in a dual-boot setup</a>.</p>
+<p>[3] Canonical. <a href="https://documentation.ubuntu.com/security/software-integrity/image-verification/">Ubuntu image integrity verification</a>.</p>
+<p>[4] Canonical. <a href="https://ubuntu.com/desktop/docs/en/26.04/how-to/create-a-bootable-usb-stick/">Create a bootable USB stick — Ubuntu Desktop 26.04</a>.</p>
+<p>[5] Canonical. <a href="https://ubuntu.com/desktop/docs/en/26.04/tutorial/try-ubuntu-desktop/">Try Ubuntu Desktop 26.04</a>.</p>
+<p>[6] Microsoft. <a href="https://learn.microsoft.com/en-gb/windows-server/storage/disk-management/shrink-a-basic-volume">Shrink a basic volume</a>.</p>
+<p>[7] Canonical. <a href="https://ubuntu.com/desktop/docs/en/26.04/tutorial/install-ubuntu-desktop/">Install Ubuntu Desktop 26.04</a>.</p>
+<p>[8] Canonical. <a href="https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/">Ubuntu 26.04 LTS summary for LTS users — dual boot enhancements</a>.</p>
+<hr />
+<p><strong>Next:</strong> If Ubuntu is installed and verified, skip Chapters 0.3 and 0.4 and proceed to Chapter 0.5 — Ubuntu Configuration and Essential Development Tools.</p>
+<div class="chapter-nav">
+  <a href="../0.1-environment-overview/">
+    ← Previous: 0.1 Envrionment Overview
+  </a>
+
+  <span class="separator">|</span>
+
+  <a href="../0.3-ubuntu-wsl/">
+    Next: 0.3 Ubuntu WSL →
+  </a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/password.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

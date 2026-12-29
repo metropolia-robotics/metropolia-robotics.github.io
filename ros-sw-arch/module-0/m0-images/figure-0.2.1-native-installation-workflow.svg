@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc"><title id="title">Native Ubuntu installation workflow</title><desc id="desc">Prepare, verify image, create USB, test live Ubuntu; stop if unsafe, otherwise select standalone or alongside installation, review disk changes, and verify.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#94a3b8"/></marker></defs><rect width="1000" height="620" rx="16" fill="#111827"/>
+<rect x="295" y="20" width="410" height="62" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="500.0" y="46.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Prepare and back up</text>
+<text x="500.0" y="70.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Check recovery keys, hardware and disk capacity</text>
+<rect x="295" y="105" width="410" height="62" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="500.0" y="131.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Download and verify ISO</text>
+<text x="500.0" y="155.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Ubuntu 26.04 LTS</text>
+<rect x="295" y="190" width="410" height="62" rx="10" fill="#1e3a5f" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="500.0" y="216.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Create bootable USB</text>
+<text x="500.0" y="240.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Boot and test the live environment</text>
+<path d="M500 83 V102" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M500 168 V187" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M500 253 V272" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="295" y="275" width="410" height="65" rx="10" fill="#49351b" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="500.0" y="302.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Safe to proceed?</text>
+<text x="500.0" y="326.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Hardware works and disk layout is understood</text>
+<path d="M295 308 H252" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="273" y="295" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="#fca5a5">No</text>
+<rect x="15" y="275" width="230" height="65" rx="10" fill="#45252b" stroke="#f87171" stroke-width="1.5"/>
+<text x="130.0" y="302.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Stop</text>
+<text x="130.0" y="326.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Seek help or use WSL 2</text>
+<path d="M500 340 V365 H265 V382" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M500 365 H735 V382" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="530" y="360" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="#86efac">Yes</text>
+<rect x="85" y="385" width="360" height="68" rx="10" fill="#45252b" stroke="#f87171" stroke-width="1.5"/>
+<text x="265.0" y="414.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Standalone Ubuntu</text>
+<text x="265.0" y="438.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Dedicated disk; data erased</text>
+<rect x="555" y="385" width="360" height="68" rx="10" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="735.0" y="414.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Dual boot</text>
+<text x="735.0" y="438.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1">Guided alongside installation</text>
+<path d="M265 454 V475 H500 V493" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M735 454 V475 H500 V493" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="285" y="496" width="430" height="54" rx="10" fill="#49351b" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="500.0" y="530" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Review disk changes and install</text>
+<text x="500.0" y="542.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1"></text>
+<path d="M500 551 V565" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="285" y="568" width="430" height="44" rx="10" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="500.0" y="596" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="600" fill="#e2e8f0">Reboot and verify</text>
+<text x="500.0" y="609.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="400" fill="#cbd5e1"></text>
+</svg>

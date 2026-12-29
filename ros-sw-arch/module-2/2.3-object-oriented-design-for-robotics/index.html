@@ -1,0 +1,4061 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learning resources for robotics engineering">
+      
+      
+      
+        <link rel="canonical" href="https://metropolia-robotics.github.io/metropolia-robotics/ros-sw-arch/module-2/2.3-object-oriented-design-for-robotics/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>2.3 Object-Oriented Design for Robotics - Robotics Learning Hub</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#23-object-oriented-design-for-robotics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Robotics Learning Hub" class="md-header__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Robotics Learning Hub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.3 Object-Oriented Design for Robotics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Robotics Learning Hub" class="md-nav__button md-logo" aria-label="Robotics Learning Hub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Robotics Learning Hub
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Courses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Courses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-time Systems in Robotics
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1" id="__nav_2_1_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Real-time Systems in Robotics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Foundations
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_2" id="__nav_2_1_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/02-requirements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 Requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/03-real-time-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Real-time Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/04-timing-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Timing Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/05-operating-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Operating Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-1/lab-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_1_3" id="__nav_2_1_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Real-time Programming and Scheduling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/01-sequential-concurrent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Sequential and Concurrent Programming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/02-multithreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 Multithreading in C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/03-periodic-scheduling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 Periodic Tasks and Scheduling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/04-shared-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 Shared Data and Race Conditions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/05-synchronisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 Synchronisation Mechanisms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Concurrent Robot Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../real-time-systems/module-2/lab-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Safe Sensor-data Sharing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_1_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../real-time-systems/module-3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 3 - Time-critical Robotics Application
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Operating Systems and Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2" id="__nav_2_1_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Operating Systems and Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1_2_2" id="__nav_2_1_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-0/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 0 - Develpment Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_1" id="__nav_2_1_2_2_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 0 - Develpment Environment Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.1-environment-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1 Environment Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.2-native-ubuntu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.2 Native Ubuntu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.3-ubuntu-wsl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.3 Ubuntu WSL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.4-ubuntu-vm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.4 Ubunt VM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.5-ubuntu-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5 Ubuntu Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.6-programming-environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6 Programming Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.7-ros2-installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7 ROS 2 Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.8-ros2-development-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.8 ROS2 Development Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.9-visualisation-simulation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.9 Visualisation & Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-0/0.10-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.10 Verification & Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_2" id="__nav_2_1_2_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - Operating Systems and Linux Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.1-introduction-to-operating-systems.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 Introduction to OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.2-operating-systems-in-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 OS in Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.3-linux-foundations.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 Linux Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.4-software-execution-and-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 Software Execution & Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.5-networking-fundamentals-for-robotics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 Networking Fundamentals for Robotics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/1.6-robotics-development-environment.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 Robotics Software Development Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1a-linux-terminal-filesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1A - Linux Terminal and Filesystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module-1/lab-1b-processes-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1B - Processes and Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_2_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 2 - Robotics Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_2_2_3" id="__nav_2_1_2_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_2_1_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 2 - Robotics Software Architectures
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.1-introduction-to-software-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 Introduction to Software Architectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robotics Software Project
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_1_3" id="__nav_2_1_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robotics Software Project
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../robotics-sw-prjct/module-1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module 1 - TODO
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_1_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Module 1 - TODO
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-work-through-this-chapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to work through this chapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-do-we-already-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What do we already know?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#231-prepare-the-project-in-vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.1 Prepare the project in VS Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#232-which-object-did-the-function-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.2 Which object did the function change?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.2 Which object did the function change?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#start-with-one-number" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start with one number
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace-the-values-one-statement-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace the values one statement at a time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#now-pass-a-wheel-command-to-a-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Now pass a wheel command to a function
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#233-pointers-addresses-and-object-lifetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.3 Pointers, addresses, and object lifetime
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.3 Pointers, addresses, and object lifetime">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#read-an-address-and-change-its-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read an address and change its target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-numbers-to-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From numbers to objects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-long-does-the-object-exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How long does the object exist?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#watch-an-object-come-into-existence-and-disappear" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Watch an object come into existence and disappear
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#234-composition-a-drive-has-two-wheel-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.4 Composition: a drive has two wheel commands
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.4 Composition: a drive has two wheel commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-two-individual-commands-to-one-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From two individual commands to one operation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-are-there-two-kinds-of-brackets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why are there two kinds of brackets?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-a-call-through-two-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow a call through two classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#235-abstraction-inheritance-what-counts-as-a-distance-sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.5 Abstraction &amp; inheritance: what counts as a distance sensor?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.5 Abstraction &amp; inheritance: what counts as a distance sensor?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-exactly-must-the-two-sensors-agree-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What exactly must the two sensors agree on?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-first-example-of-inheritance-without-virtual-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A first example of inheritance without virtual functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-relationship-fits-the-robot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which relationship fits the robot?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-the-interface-one-part-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build the interface one part at a time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-does-the-interface-also-have-a-destructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why does the interface also have a destructor?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assemble-the-two-sensor-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assemble the two sensor types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-the-sensor-before-connecting-the-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the sensor before connecting the controller
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#236-polymorphism-one-controller-different-sensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.6 Polymorphism: one controller, different sensors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.6 Polymorphism: one controller, different sensors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-does-c-know-which-function-to-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How does C++ know which function to call?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace-one-controller-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace one controller update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-the-complete-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the complete application
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#237-verify-the-design-with-repeatable-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.7 Verify the design with repeatable tests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.7 Verify the design with repeatable tests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#design-the-test-before-writing-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design the test before writing the code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#238-introducing-smart-pointers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.8 Introducing smart pointers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.8 Introducing smart pointers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#who-is-responsible-for-destruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who is responsible for destruction?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-one-owner-as-it-changes-hands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Follow one owner as it changes hands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-two-owners-share-one-sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When two owners share one sensor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trace-the-second-half-of-the-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trace the second half of the program
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2310-independent-exercises-and-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.10 Independent exercises and troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3.10 Independent exercises and troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exercise-a-choose-an-object-relationship" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise A: choose an object relationship
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exercise-b-substitute-a-third-sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise B: substitute a third sensor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exercise-c-reuse-the-build-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercise C: reuse the build workflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2311-self-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.11 Self-check
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="23-object-oriented-design-for-robotics">2.3 Object-Oriented Design for Robotics<a class="headerlink" href="#23-object-oriented-design-for-robotics" title="Permanent link">&para;</a></h1>
+<p>A student writes a function to stop the left wheel. The compiler reports no errors. The function calls <code>stop()</code>, yet the original wheel command still says 0.5 m/s. How is that possible?</p>
+<p>In Chapter 2.2, each <code>MotorCommand</code> object stored its own speed. This chapter starts by finding out <strong>which object a function changes</strong>. We then combine two wheel commands into a drive and connect it to interchangeable simulated distance sensors.</p>
+<p><strong>Study route.</strong> Work through Sections 2.3.1–2.3.7 in order. Sections 2.3.8 and 2.3.9 introduce smart pointers and an optional VS Code shortcut. All programs use C++17 and simulated values. No ROS 2 installation or physical robot is needed for these exercises.</p>
+<h3 id="how-to-work-through-this-chapter">How to work through this chapter<a class="headerlink" href="#how-to-work-through-this-chapter" title="Permanent link">&para;</a></h3>
+<p>Use the first pass to answer one question at a time. In Sections 2.3.2–2.3.3, follow the value stored in a variable. In Section 2.3.4, follow two wheel commands. In Sections 2.3.5–2.3.7, follow one distance reading from a sensor to the wheels. Return to the ownership examples after you can explain the controller.</p>
+<p>Before running each program, cover the expected output and write a prediction. If the output surprises you, find the first statement where the stored value differs from your prediction. The additional practice examples are available for a second pass if you need more time. <strong>Remember the dry run practices we did during our sessions!</strong></p>
+<h3 id="what-do-we-already-know">What do we already know?<a class="headerlink" href="#what-do-we-already-know" title="Permanent link">&para;</a></h3>
+<p>Think back to <code>MotorCommand left("Left");</code>. The <strong>class</strong> is the type <code>MotorCommand</code>. The <strong>object</strong> is <code>left</code>. The text <code>"Left"</code> is the name supplied to its constructor. The private member <code>speed_</code> stores a requested speed in metres per second. The trailing underscore is part of the name. The class uses <code>private</code> to restrict direct access.</p>
+<table>
+<thead>
+<tr>
+<th>Statement in order</th>
+<th>Stored speed afterwards</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MotorCommand left("Left");</code></td>
+<td>0 m/s</td>
+<td>The constructor initialises a new object.</td>
+</tr>
+<tr>
+<td><code>left.set_speed(0.5);</code></td>
+<td>0.5 m/s</td>
+<td>The request lies within the model’s permitted range.</td>
+</tr>
+<tr>
+<td><code>left.get_speed();</code></td>
+<td>0.5 m/s</td>
+<td>A getter returns the value without changing it. Here the caller discards the result.</td>
+</tr>
+<tr>
+<td><code>left.stop();</code></td>
+<td>0 m/s</td>
+<td>This member function changes the state of the object before the dot.</td>
+</tr>
+</tbody>
+</table>
+<p>We will now investigate what happens when the stop call moves inside a separate function.</p>
+<h2 id="231-prepare-the-project-in-vs-code">2.3.1 Prepare the project in VS Code<a class="headerlink" href="#231-prepare-the-project-in-vs-code" title="Permanent link">&para;</a></h2>
+<p>Use the Ubuntu terminal &amp; run each command separately:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>~/robotics/module2/chapter2_3
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/robotics/module2/chapter2_3
+</code></pre></div>
+<p>The two files from Section 2.2.6 contain the class definition and the code for the wheel commands. If you completed that exercise, copy them into the current folder. The final dot means “here”. The <code>-n</code> option avoids overwriting existing files.</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>-n<span class="w"> </span>../chapter2_2/motor_command.hpp<span class="w"> </span>../chapter2_2/motor_command.cpp<span class="w"> </span>.
+</code></pre></div>
+<p>If the terminal reports that a file is missing, copy just those two files from the accompanying example archive into your chapter folder using the file manager. Alternatively, recreate them from Section 2.2.6. Use the original version with the 0.0–1.0 m/s range.</p>
+<p>Open the folder in VS Code.</p>
+<div class="highlight"><pre><span></span><code>code<span class="w"> </span>.
+</code></pre></div>
+<p>On Windows, check that the lower-left indicator shows WSL and your Ubuntu distribution. Opening a Linux folder from Windows Explorer alone can leave VS Code using a Windows compiler. If necessary, press F1, choose <strong>WSL: Reopen Folder in WSL</strong>, then open <strong>Terminal &gt; New Terminal</strong>.</p>
+<p>In the integrated terminal, run the following checks separately.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">pwd</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>uname<span class="w"> </span>-s
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>which<span class="w"> </span>g++
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>motor_command.hpp<span class="w"> </span>motor_command.cpp
+</code></pre></div>
+<p>Expect a path ending in <code>/robotics/module2/chapter2_3</code>, then <code>Linux</code>, normally <code>/usr/bin/g++</code>, and both filenames. If the prompt begins with <code>PS</code> or the compiler path includes <code>msys64</code>, revisit Section 2.2.1 before continuing.</p>
+<p><strong>For every new file</strong>, open Explorer with Ctrl+Shift+E, right-click the chapter folder, choose <strong>New File</strong>, enter the exact filename and press Enter. Type the C++ code in the editor and press Ctrl+S. Enter the build commands in the integrated terminal. Wait for a successful build before running the executable. After every change, save and build again. Each example has its own <code>main()</code>, so use only the source files listed in its build command.</p>
+<h2 id="232-which-object-did-the-function-change">2.3.2 Which object did the function change?<a class="headerlink" href="#232-which-object-did-the-function-change" title="Permanent link">&para;</a></h2>
+<h3 id="start-with-one-number">Start with one number<a class="headerlink" href="#start-with-one-number" title="Permanent link">&para;</a></h3>
+<p>Imagine that the left wheel has a requested speed of 0.5 m/s. You want to try a different value without losing the first one. A <strong>copy</strong> gives you a second variable with the same starting value. After the copy is made, changing one variable leaves the other unchanged.</p>
+<p>Sometimes you want two names for the same variable. A <strong>reference</strong> gives an existing variable another name. We say the reference is <strong>bound</strong> to that variable when we create it. In <code>double&amp; alias = speed;</code> the type <code>double&amp;</code> means “reference to a double”. The word <code>alias</code> is a name chosen for this example. You could call it <code>wheel_speed</code> instead.</p>
+<p>The following program prints three columns in the order <code>speed</code>, <code>copy</code>, <code>alias</code>. How many different speed values can it store at once?</p>
+<p>Create <code>names.cpp</code> in the chapter folder and save it with Ctrl+S.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">copy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">speed</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">alias</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">speed</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">copy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">copy</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">alias</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">alias</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">copy</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">alias</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile in the Ubuntu terminal</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>names.cpp<span class="w"> </span>-o<span class="w"> </span>names
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./names
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>0.5 0.25 0.5
+0 0.25 0
+</code></pre></div>
+<h3 id="trace-the-values-one-statement-at-a-time">Trace the values one statement at a time<a class="headerlink" href="#trace-the-values-one-statement-at-a-time" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Statement just executed</th>
+<th style="text-align: right;"><code>speed</code></th>
+<th style="text-align: right;"><code>copy</code></th>
+<th style="text-align: right;">Value seen through <code>alias</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>double speed = 0.5;</code></td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><code>double copy = speed;</code></td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td><code>double&amp; alias = speed;</code></td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td><code>copy = 0.25;</code></td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td><code>alias = 0.0;</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>There are two independent numbers. The first and third columns describe the same one. A dash means that the name has yet to be declared. The stream prints zero as <code>0</code> by default even though its type is still <code>double</code>.</p>
+<p><strong>Check yourself:</strong> Immediately before the final print statement, insert <code>alias = copy;</code> and then <code>copy = 0.75;</code>. What will the last line show?</p>
+<details class="success">
+<summary>Check your reasoning</summary>
+<p>The line will read <code>0.25 0.75 0.25</code>. Assigning to an existing reference writes a value into its original target. The reference stays bound to <code>speed</code>. Changing <code>copy</code> afterwards affects only the second column. Undo your two insertions and save.</p>
+</details>
+<h3 id="now-pass-a-wheel-command-to-a-function">Now pass a wheel command to a function<a class="headerlink" href="#now-pass-a-wheel-command-to-a-function" title="Permanent link">&para;</a></h3>
+<p>When a function runs, it needs a way to receive the caller's data. Consider the call <code>stop_copy(left);</code>. The name <code>left</code> belongs to <code>main()</code>. Inside the function the name is <code>motor</code>. Whether these names refer to the same wheel depends on the function declaration.</p>
+<p>A <strong>parameter</strong> is an input declared in a function definition. An <strong>argument</strong> is the value or object supplied when you call the function. Look at the parameter type to see what the function receives.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>What happens when we pass <code>left</code>?</th>
+<th>Can this function change the original through the parameter?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MotorCommand motor</code></td>
+<td>A new object is initialised by copying <code>left</code>.</td>
+<td>No, it changes its own copy.</td>
+</tr>
+<tr>
+<td><code>MotorCommand&amp; motor</code></td>
+<td>The parameter is another name for <code>left</code>. This is a reference.</td>
+<td>Yes.</td>
+</tr>
+<tr>
+<td><code>const MotorCommand&amp; motor</code></td>
+<td>The parameter refers to <code>left</code> for reading.</td>
+<td>No. Only operations allowed on a const object are available.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>ampersand</strong> (&amp;) in a parameter declaration means <strong>reference</strong>. Calling the function looks the same in all three cases. This is why reading the declaration matters. For this class, copying gives a separate name and speed. A copy is useful when you want to experiment without changing the original.</p>
+<p><img alt="A copy and a reference affect different objects" src="../m2-images/figure-2.3.1-copy-reference.svg" /></p>
+<p><em>Figure 2.3.1: Both calls start with a left command of 0.5 m/s. The copy has separate storage. The reference gives access to the original object.</em></p>
+<p>Read the following three function headings from left to right. These are excerpts from the complete program below.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="n">stop_copy</span><span class="p">(</span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">motor</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">stop_original</span><span class="p">(</span><span class="n">MotorCommand</span><span class="o">&amp;</span><span class="w"> </span><span class="n">motor</span><span class="p">)</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">show</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">MotorCommand</span><span class="o">&amp;</span><span class="w"> </span><span class="n">motor</span><span class="p">)</span>
+</code></pre></div>
+<p>Each starts with <code>void</code> because the function returns no value to its caller. The parentheses describe the input. The first version receives a separate object. The second version can change the supplied object through a reference. The third can inspect it through a read-only reference. It can still print a value because printing changes the output stream, leaving the motor alone.</p>
+<p>Compare the two positions of <code>const</code>. In <code>const MotorCommand&amp; motor</code> it restricts what this function can do through <code>motor</code>. In <code>double get_speed() const</code> the final word promises that calling the getter preserves the object's ordinary data members. That promise is what permits the getter to be called through the read-only reference.</p>
+<p>Create and save <code>access.cpp</code>. Before running it, write down the two speeds you expect.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"motor_command.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">stop_copy</span><span class="p">(</span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">motor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">motor</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">stop_original</span><span class="p">(</span><span class="n">MotorCommand</span><span class="o">&amp;</span><span class="w"> </span><span class="n">motor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">motor</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">MotorCommand</span><span class="o">&amp;</span><span class="w"> </span><span class="n">motor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">motor</span><span class="p">.</span><span class="n">get_name</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" = "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">motor</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">left</span><span class="p">(</span><span class="s">"Left"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">left</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span>
+<span class="w">    </span><span class="n">stop_copy</span><span class="p">(</span><span class="n">left</span><span class="p">);</span>
+<span class="w">    </span><span class="n">show</span><span class="p">(</span><span class="n">left</span><span class="p">);</span>
+<span class="w">    </span><span class="n">stop_original</span><span class="p">(</span><span class="n">left</span><span class="p">);</span>
+<span class="w">    </span><span class="n">show</span><span class="p">(</span><span class="n">left</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>access.cpp<span class="w"> </span>motor_command.cpp<span class="w"> </span>-o<span class="w"> </span>access
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./access
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>Left = 0.5 m/s
+Left = 0 m/s
+</code></pre></div>
+<p>The first call stops the separate copy created for the parameter. That copy ceases to exist when the function finishes. The second call changes the original object. The display function uses a read-only reference, so it can call the <code>const</code> functions <code>get_name()</code> and <code>get_speed()</code> from Chapter 2.2.</p>
+<table>
+<thead>
+<tr>
+<th>Point in the program</th>
+<th style="text-align: right;">Speed in <code>left</code></th>
+<th>What happened inside the function?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immediately before <code>stop_copy(left)</code></td>
+<td style="text-align: right;">0.5 m/s</td>
+<td>The caller has one wheel object.</td>
+</tr>
+<tr>
+<td>After <code>motor.stop()</code> inside <code>stop_copy</code></td>
+<td style="text-align: right;">0.5 m/s</td>
+<td>Only the copy has reached zero.</td>
+</tr>
+<tr>
+<td>After returning to <code>main()</code></td>
+<td style="text-align: right;">0.5 m/s</td>
+<td>The copy has been destroyed.</td>
+</tr>
+<tr>
+<td>After <code>motor.stop()</code> inside <code>stop_original</code></td>
+<td style="text-align: right;">0 m/s</td>
+<td>The parameter refers to the caller's wheel.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A compiler experiment.</strong> Temporarily add <code>motor.stop();</code> inside <code>show</code>. Save and compile. The compiler should reject this because <code>stop()</code> changes the object through a read-only reference. Read the first error, remove the line and rebuild. This restriction lets another programmer call <code>show</code> knowing it cannot stop a motor through that parameter.</p>
+<p><strong>Try it.</strong> Add an ampersand to the parameter of <code>stop_copy</code>, save and rebuild. Both lines should now show zero. Restore the original declaration. Explain why the calls in <code>main()</code> needed no changes.</p>
+<h2 id="233-pointers-addresses-and-object-lifetime">2.3.3 Pointers, addresses, and object lifetime<a class="headerlink" href="#233-pointers-addresses-and-object-lifetime" title="Permanent link">&para;</a></h2>
+<p>A reference works well when a function always needs an existing object. What if the operator has yet to select a wheel? We need a way to represent “no selection”.</p>
+<p>An object occupies storage in memory. An <strong>address</strong> identifies a location in that memory. A <strong>pointer</strong> is a variable that can hold an address. It can also contain the special value <code>nullptr</code>, meaning that it points to no object (<a href="https://www.learncpp.com/cpp-tutorial/introduction-to-pointers/">Read more: Introduction to pointers</a>).</p>
+<h3 id="read-an-address-and-change-its-target">Read an address and change its target<a class="headerlink" href="#read-an-address-and-change-its-target" title="Permanent link">&para;</a></h3>
+<p>To see what a pointer adds, imagine two speed variables and a selector that can switch between them. The selector holds the address of the chosen variable. There are two separate operations here.</p>
+<ol>
+<li><code>selected = &amp;right;</code> changes <strong>which variable</strong> the selector points to.</li>
+<li><code>*selected = 0.0;</code> changes <strong>the value in the selected variable</strong>. The selector keeps pointing to the same place.</li>
+</ol>
+<p>The asterisk has two meanings in the next program. In the declaration <code>double* selected</code> it says what kind of variable we are creating. In an expression such as <code>*selected</code> it means “follow the stored address to the number there”. This second use is called <strong>dereferencing</strong>.</p>
+<p>Create <code>selection.cpp</code> in the chapter folder and save it with Ctrl+S.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.75</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="o">*</span><span class="w"> </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">left</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">selected</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">right</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">selected</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">    </span><span class="o">*</span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile in the Ubuntu terminal</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>selection.cpp<span class="w"> </span>-o<span class="w"> </span>selection
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./selection
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>0.25
+0 0.75
+0.75
+0 0
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Target of <code>selected</code></th>
+<th style="text-align: right;">Left</th>
+<th style="text-align: right;">Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>double* selected = &amp;left;</code></td>
+<td>Left</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.75</td>
+</tr>
+<tr>
+<td><code>*selected = 0.0;</code></td>
+<td>Left</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.75</td>
+</tr>
+<tr>
+<td><code>selected = &amp;right;</code></td>
+<td>Right</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.75</td>
+</tr>
+<tr>
+<td><code>*selected = 0.0;</code></td>
+<td>Right</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The third row is the key. Redirecting the pointer changes neither speed. Only the next write alters the right wheel. A reference stays attached to its original target, while this pointer can be redirected.</p>
+<h3 id="from-numbers-to-objects">From numbers to objects<a class="headerlink" href="#from-numbers-to-objects" title="Permanent link">&para;</a></h3>
+<p>A pointer to a MotorCommand follows the same rules. Once we reach the object, we want to call its member function. C++ provides the arrow operator for this common operation.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>How to read it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MotorCommand* selected</code></td>
+<td>Declare a pointer to a MotorCommand. The asterisk is part of the declaration.</td>
+</tr>
+<tr>
+<td><code>selected = &amp;left</code></td>
+<td>Take the address of the existing left object and store it in selected.</td>
+</tr>
+<tr>
+<td><code>*selected</code></td>
+<td>Access the object at the stored address. This operation is called dereferencing.</td>
+</tr>
+<tr>
+<td><code>selected-&gt;stop()</code></td>
+<td>Call stop on the pointed-to object. It means the same as <code>(*selected).stop()</code>.</td>
+</tr>
+<tr>
+<td><code>selected == nullptr</code></td>
+<td>Check whether the pointer has no target.</td>
+</tr>
+</tbody>
+</table>
+<p>The symbols depend on context. In <code>MotorCommand&amp; motor</code>, the ampersand declares a reference. In <code>&amp;left</code>, it obtains an address. A trailing underscore in <code>speed_</code> is simply part of the variable name.</p>
+<p>Read <code>(*selected).stop()</code> in two steps. The parentheses tell C++ to first follow the pointer using <code>*selected</code>. The dot then calls the resulting object's <code>stop()</code> function. The shorter spelling is <code>selected-&gt;stop()</code>. Both expressions require a live target.</p>
+<p>Our new function will receive a pointer that might be empty. It checks for <code>nullptr</code> before using the arrow. A null pointer does not mean that a wheel is stopped. It means there is no wheel available through that pointer.</p>
+<p>Create and save <code>pointer.cpp</code>. In a function returning <code>void</code>, the statement <code>return;</code> ends the function immediately. Here it prevents access through an empty pointer.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"motor_command.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">stop_if_present</span><span class="p">(</span><span class="n">MotorCommand</span><span class="o">*</span><span class="w"> </span><span class="n">motor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">motor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"No motor selected</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">motor</span><span class="o">-&gt;</span><span class="n">stop</span><span class="p">();</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">motor</span><span class="o">-&gt;</span><span class="n">get_name</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" stopped</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">left</span><span class="p">(</span><span class="s">"Left"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">left</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="o">*</span><span class="w"> </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">stop_if_present</span><span class="p">(</span><span class="n">selected</span><span class="p">);</span>
+<span class="w">    </span><span class="n">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">left</span><span class="p">;</span>
+<span class="w">    </span><span class="n">stop_if_present</span><span class="p">(</span><span class="n">selected</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">get_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>pointer.cpp<span class="w"> </span>motor_command.cpp<span class="w"> </span>-o<span class="w"> </span>pointer
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./pointer
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>No motor selected
+Left stopped
+0 m/s
+</code></pre></div>
+<p>The pointer itself is copied into the function. Both pointer values can still point to the same wheel. The call changes that wheel through its address.</p>
+<p>Trace the first call with <code>selected</code> set to <code>nullptr</code>. The comparison is true, the program prints a message and <code>return;</code> skips the rest of the function. The original left speed is still 0.5 m/s. The next assignment gives the pointer a target. During the second call, the comparison is false, so execution reaches <code>motor-&gt;stop()</code>.</p>
+<p><strong>Try it.</strong> Insert <code>std::cout &lt;&lt; left.get_speed() &lt;&lt; '\n';</code> just before <code>selected = &amp;left;</code>. Rebuild and run. The additional output should be <code>0.5</code>. This observation distinguishes an empty selection from an actual stop command.</p>
+<h3 id="how-long-does-the-object-exist">How long does the object exist?<a class="headerlink" href="#how-long-does-the-object-exist" title="Permanent link">&para;</a></h3>
+<p>An object's <strong>lifetime</strong> is the period during which it exists. In this example, <code>left</code> is created in <code>main()</code> and remains alive throughout both calls. A local object declared inside a block normally reaches the end of its lifetime at the closing brace. A pointer that still holds the former address is called a <strong>dangling pointer</strong>. Checking for <code>nullptr</code> cannot detect this situation.</p>
+<h3 id="watch-an-object-come-into-existence-and-disappear">Watch an object come into existence and disappear<a class="headerlink" href="#watch-an-object-come-into-existence-and-disappear" title="Permanent link">&para;</a></h3>
+<p>A <strong>block</strong> is a group of statements enclosed in braces. <strong>Scope</strong> tells us where a name can be used. <strong>Lifetime</strong> tells us when the object exists. For an ordinary local object in the next example, both end at the closing brace of the inner block.</p>
+<p>The function <code>Reading()</code> is the constructor. The matching <strong>destructor</strong>, <code>~Reading()</code>, runs automatically when the object's lifetime ends. The tilde <code>~</code> identifies the destructor. It has no return type and takes no arguments. We give both functions a print statement so you can observe the order.</p>
+<p>Create <code>lifetime.cpp</code> in the chapter folder and save it with Ctrl+S.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Reading</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Reading</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Reading created</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="o">~</span><span class="n">Reading</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Reading destroyed</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Before block</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Reading</span><span class="w"> </span><span class="n">sample</span><span class="p">;</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Inside block</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"After block</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile in the Ubuntu terminal</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>lifetime.cpp<span class="w"> </span>-o<span class="w"> </span>lifetime
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./lifetime
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>Before block
+Reading created
+Inside block
+Reading destroyed
+After block
+</code></pre></div>
+<p>The line <code>Reading sample;</code> creates the object and calls the constructor. There is no explicit call to the destructor. Leaving the inner block destroys <code>sample</code> before the final line is printed. The outer function continues. If a pointer outside this block had saved the address of <code>sample</code>, accessing the object after that brace would be invalid.</p>
+<p><strong>Check yourself:</strong> If the line <code>Reading sample;</code> moved immediately above the opening brace of the inner block, when would the destructor run?</p>
+<details class="success">
+<summary>Suggested answer</summary>
+<p>It would run as <code>main()</code> exits, after the message <code>After block</code>. Moving the declaration into the outer block extends the object's lifetime in this example.</p>
+</details>
+<p>Use a reference for a required object that already exists. Use a non-owning pointer when an absent target is meaningful. In both cases, the original object must remain alive while you use it. Never return the address of an ordinary local variable from a function.</p>
+<h2 id="234-composition-a-drive-has-two-wheel-commands">2.3.4 Composition: a drive has two wheel commands<a class="headerlink" href="#234-composition-a-drive-has-two-wheel-commands" title="Permanent link">&para;</a></h2>
+<p>Our simulated drive should start both wheels together and stop them together. Asking every caller to remember two separate calls risks leaving one command unchanged. We can put this responsibility into a <code>Drive</code> class.</p>
+<p><strong>Composition</strong> means building a larger object from smaller objects stored as its members. Each Drive contains a left and a right MotorCommand. The drive owns these members, which means their lifetimes are tied to the drive. The members are constructed before the drive is ready to use and destroyed when the drive is destroyed.</p>
+<p><img alt="A drive contains two command objects" src="../m2-images/figure-2.3.2-drive-composition.svg" /></p>
+<p><em>Figure 2.3.2: The enclosing box indicates ownership. Calling stop on the drive changes both contained commands.</em></p>
+<h3 id="from-two-individual-commands-to-one-operation">From two individual commands to one operation<a class="headerlink" href="#from-two-individual-commands-to-one-operation" title="Permanent link">&para;</a></h3>
+<p>In Chapter 2.2, stopping both commands required the caller to write two statements. Read this excerpt as a reminder.</p>
+<div class="highlight"><pre><span></span><code><span class="n">left</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+<span class="n">right</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+</code></pre></div>
+<p>Suppose a programmer remembers the first call and forgets the second. If both wheels previously had 0.5 m/s commands, the new pair would be 0 and 0.5 m/s. The compiler cannot infer the intention to stop both wheels. We can make that intention explicit by putting both calls inside a single operation, <code>drive.stop()</code>.</p>
+<p>The <strong>public interface</strong> is the set of operations that the caller can request. We will offer four operations. Two change state and two inspect it.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>What the caller wants</th>
+<th>What the drive must do internally</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forward()</code></td>
+<td>Request straight motion</td>
+<td>Set both wheel commands to 0.5 m/s.</td>
+</tr>
+<tr>
+<td><code>stop()</code></td>
+<td>Clear both commands</td>
+<td>Call the stop operation on each member.</td>
+</tr>
+<tr>
+<td><code>left_speed()</code></td>
+<td>Inspect the left command</td>
+<td>Return the left member's stored speed.</td>
+</tr>
+<tr>
+<td><code>right_speed()</code></td>
+<td>Inspect the right command</td>
+<td>Return the right member's stored speed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-are-there-two-kinds-of-brackets">Why are there two kinds of brackets?<a class="headerlink" href="#why-are-there-two-kinds-of-brackets" title="Permanent link">&para;</a></h3>
+<p>In Chapter 2.2 we wrote <code>MotorCommand left("Left");</code> inside a function. Here we write <code>MotorCommand left_{"Left"};</code> inside a class. The braces provide an initial value for a member when a Drive object is constructed. Both examples call the MotorCommand constructor with a name. The lower-case name identifies a C++ object. The quoted text is the label stored inside it.</p>
+<p>The declaration <code>Drive drive;</code> later creates one drive and, as part of that construction, two MotorCommand objects. We have supplied initial values for both members, so the compiler-generated default constructor can initialise them without any arguments from the caller.</p>
+<p>Create <code>drive.hpp</code>. Recall that a header makes a class definition available to several programs. We keep the short functions inside this class so the demonstration and tests can share them. The header guard prevents repeated definitions when one source file includes the same header through several paths.</p>
+<p>Read <code>MotorCommand left_{"Left"};</code> as “create a member called left_ and pass the text Left to its constructor”. The braces supply an initial value. The trailing underscore distinguishes the member from local variables. It has no effect on access. The <code>private</code> label controls access.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifndef DRIVE_HPP</span>
+<span class="cp">#define DRIVE_HPP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"motor_command.hpp"</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Drive</span><span class="w"> </span><span class="p">{</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">left_</span><span class="p">{</span><span class="s">"Left"</span><span class="p">};</span>
+<span class="w">    </span><span class="n">MotorCommand</span><span class="w"> </span><span class="n">right_</span><span class="p">{</span><span class="s">"Right"</span><span class="p">};</span>
+
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">forward</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">left_</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span>
+<span class="w">        </span><span class="n">right_</span><span class="p">.</span><span class="n">set_speed</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">stop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">left_</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+<span class="w">        </span><span class="n">right_</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">left_speed</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">left_</span><span class="p">.</span><span class="n">get_speed</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">right_speed</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">right_</span><span class="p">.</span><span class="n">get_speed</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="cp">#endif</span>
+</code></pre></div>
+<p>Both calls in <code>forward()</code> use a fixed value accepted by the Chapter 2.2 model. The two functions ending in <code>const</code> let us inspect each speed without providing direct access to either motor. We have given the drive one responsibility, coordinating wheel commands. It does not decide when an obstacle is too close.</p>
+<p>Create and save <code>pair.cpp</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"drive.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">display</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Drive</span><span class="o">&amp;</span><span class="w"> </span><span class="n">drive</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">drive</span><span class="p">.</span><span class="n">left_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">drive</span><span class="p">.</span><span class="n">right_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Drive</span><span class="w"> </span><span class="n">drive</span><span class="p">;</span>
+<span class="w">    </span><span class="n">display</span><span class="p">(</span><span class="n">drive</span><span class="p">);</span>
+<span class="w">    </span><span class="n">drive</span><span class="p">.</span><span class="n">forward</span><span class="p">();</span>
+<span class="w">    </span><span class="n">display</span><span class="p">(</span><span class="n">drive</span><span class="p">);</span>
+<span class="w">    </span><span class="n">drive</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+<span class="w">    </span><span class="n">display</span><span class="p">(</span><span class="n">drive</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>pair.cpp<span class="w"> </span>motor_command.cpp<span class="w"> </span>-o<span class="w"> </span>pair
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./pair
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>0, 0 m/s
+0.5, 0.5 m/s
+0, 0 m/s
+</code></pre></div>
+<p>Trace the three rows against the statements in <code>main()</code>. The constructor of each MotorCommand sets its speed to zero. The same two members then receive the forward and stop commands. No additional motor objects are created by the display function.</p>
+<h3 id="follow-a-call-through-two-classes">Follow a call through two classes<a class="headerlink" href="#follow-a-call-through-two-classes" title="Permanent link">&para;</a></h3>
+<ol>
+<li>The application executes <code>drive.stop()</code>. The object before the dot has type Drive.</li>
+<li>C++ enters the body of <code>Drive::stop()</code>. The first statement is <code>left_.stop();</code>.</li>
+<li>The object before this dot has type MotorCommand. Its stop operation sets its own private speed to zero.</li>
+<li>Execution returns to the drive. The second statement calls the same motor operation on <code>right_</code>.</li>
+<li>The call finishes. The application can now read both commands through the drive’s getters.</li>
+</ol>
+<p>This also explains why the repeated name <code>stop</code> does not produce an endless sequence of calls. Each expression identifies which object receives the request.</p>
+<p><strong>Experiment.</strong> Temporarily comment out <code>right_.stop();</code> by placing <code>//</code> at the beginning of that line in <code>drive.hpp</code>. Save, rebuild <code>pair.cpp</code> and run it. The last line should now read <code>0, 0.5 m/s</code>. Restore the line, save and rebuild. This demonstrates how a mistake inside one operation can affect every caller of that operation.</p>
+<p><strong>Check youself:</strong> Imagine two separate objects, <code>Drive first;</code> and <code>Drive second;</code>. How many MotorCommand objects exist? What does <code>first.forward()</code> change?</p>
+<details class="success">
+<summary>Suggested answer</summary>
+<p>Four motor commands exist, two inside each drive. The call changes only the two inside <code>first</code>. Both commands inside <code>second</code> remain at their initial value of zero.</p>
+</details>
+<h2 id="235-abstraction-inheritance-what-counts-as-a-distance-sensor">2.3.5 Abstraction &amp; inheritance: what counts as a distance sensor?<a class="headerlink" href="#235-abstraction-inheritance-what-counts-as-a-distance-sensor" title="Permanent link">&para;</a></h2>
+<p>Suppose you want to test the drive before a sensor arrives. A colleague can provide a simulated measurement. Another colleague wants to simulate a missing reading. The decision code needs one operation from either source, obtaining a distance in metres.</p>
+<p><strong>Abstraction</strong> means describing the behaviour a caller needs while leaving the internal details to the provider. Our interface has one operation, <code>read_m()</code>. It returns a positive, finite distance in metres for a valid measurement. We reserve −1.0 for a missing reading, as in Chapter 2.1. The controller also rejects other non-positive and non-finite readings.</p>
+<h3 id="what-exactly-must-the-two-sensors-agree-on">What exactly must the two sensors agree on?<a class="headerlink" href="#what-exactly-must-the-two-sensors-agree-on" title="Permanent link">&para;</a></h3>
+<p>Imagine that an ultrasonic unit reports 80 centimetres and a second unit reports 0.8 metres. Both are describing the same distance. A controller that compares the raw number 80 with a threshold expressed in metres would interpret the distance incorrectly. The sensor provider must convert 80 cm to 0.8 m before returning it.</p>
+<p>A useful <strong>interface contract</strong> describes what callers can rely on. For this example it covers the operation name, the type of the result, its units and the meaning of a missing reading. A compiler can check whether the result has type <code>double</code>. It cannot tell whether the number represents metres or centimetres. We need examples and tests for that.</p>
+<table>
+<thead>
+<tr>
+<th>Sensor situation</th>
+<th style="text-align: right;">Value returned by <code>read_m()</code></th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulated obstacle at 80 cm</td>
+<td style="text-align: right;">0.8</td>
+<td>Valid measurement in metres</td>
+</tr>
+<tr>
+<td>Simulated obstacle at 30 cm</td>
+<td style="text-align: right;">0.3</td>
+<td>Valid measurement in metres</td>
+</tr>
+<tr>
+<td>Reading unavailable</td>
+<td style="text-align: right;">−1.0</td>
+<td>Reserved signal for unavailable data</td>
+</tr>
+</tbody>
+</table>
+<p>The word <strong>abstraction</strong> describes what we have just done. We decided which details the controller needs. The controller does not need to know how the device measured the distance or whether a student supplied a test value.</p>
+<h3 id="a-first-example-of-inheritance-without-virtual-functions">A first example of inheritance without virtual functions<a class="headerlink" href="#a-first-example-of-inheritance-without-virtual-functions" title="Permanent link">&para;</a></h3>
+<p><strong>Inheritance</strong> lets a new class implement or extend the interface of another class. Here the <strong>base class</strong> is DistanceSensor. The <strong>derived classes</strong> FixedSensor and MissingSensor each provide an implementation of the operation. Public inheritance expresses that each can be used wherever a DistanceSensor is expected [1].</p>
+<p>Begin with a smaller, separate program. A general Sensor supplies a function to print the measurement unit. A more specific FrontSensor adds a function to read a fixed distance. The line <code>class FrontSensor : public Sensor</code> means that FrontSensor publicly inherits from Sensor. This lets a FrontSensor object use the public operation defined in Sensor.</p>
+<p>Create <code>inheritance.cpp</code> in the chapter folder and save it with Ctrl+S.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Sensor</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">print_unit</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Unit: metres</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FrontSensor</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Sensor</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">read_m</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mf">0.8</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FrontSensor</span><span class="w"> </span><span class="n">front</span><span class="p">;</span>
+<span class="w">    </span><span class="n">front</span><span class="p">.</span><span class="n">print_unit</span><span class="p">();</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">front</span><span class="p">.</span><span class="n">read_m</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile in the Ubuntu terminal</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>inheritance.cpp<span class="w"> </span>-o<span class="w"> </span>inheritance
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./inheritance
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>Unit: metres
+0.8
+</code></pre></div>
+<p>Look inside the braces of FrontSensor. You will find <code>read_m()</code> there. Where did <code>front.print_unit()</code> come from? C++ can find it in Sensor, the base class. The derived object can use the behaviour it inherits. In the other direction, a plain Sensor has no <code>read_m()</code> operation in this small example.</p>
+<p><strong>Try it.</strong> Replace <code>FrontSensor front;</code> with <code>Sensor front;</code>. Compile and locate the first error. The call to <code>print_unit()</code> is valid, but the general type has no member called <code>read_m()</code>. Restore FrontSensor before continuing.</p>
+<p>In the next design, every distance sensor must provide a reading, but the way it produces that reading varies. This gives us a reason to introduce virtual functions. The small Sensor and FrontSensor classes stay in their own practice program.</p>
+<h3 id="which-relationship-fits-the-robot">Which relationship fits the robot?<a class="headerlink" href="#which-relationship-fits-the-robot" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Appropriate design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the drive contain wheel commands?</td>
+<td>Composition. A drive <strong>has</strong> two commands.</td>
+</tr>
+<tr>
+<td>Can a fixed sensor be used as a distance sensor?</td>
+<td>Public inheritance. A fixed sensor <strong>is a kind of</strong> distance sensor.</td>
+</tr>
+<tr>
+<td>Does a controller need to own every sensor it reads?</td>
+<td>No. It can borrow a reference for one update.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="build-the-interface-one-part-at-a-time">Build the interface one part at a time<a class="headerlink" href="#build-the-interface-one-part-at-a-time" title="Permanent link">&para;</a></h3>
+<p>Read the next three snippets as excerpts. The complete header appears below.</p>
+<p><strong>1. Start with a familiar member function declaration.</strong></p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="nf">read_m</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<p>The result is a decimal number. Empty parentheses mean the caller supplies no arguments. The suffix <code>_m</code> reminds us of the unit. The final <code>const</code> allows the operation to be called through a read-only reference, just like <code>get_speed()</code> in Chapter 2.2.</p>
+<p><strong>2. Allow different sensor types to implement the operation.</strong></p>
+<div class="highlight"><pre><span></span><code><span class="k">virtual</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">read_m</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<p>The word <code>virtual</code> lets C++ select a derived implementation when we call the function through a base reference or pointer. The ending <code>= 0</code> makes it a <strong>pure virtual function</strong>. This syntax states that a concrete sensor must have an implementation of this operation. It does not specify a distance of zero.</p>
+<p>A class with a pure virtual operation still to be implemented is <strong>abstract</strong>. We can refer to an existing sensor using <code>const DistanceSensor&amp;</code>, but writing <code>DistanceSensor sensor;</code> would leave C++ with no concrete reading behaviour to use. A <strong>concrete class</strong> supplies all the required operations so we can create an object of that class.</p>
+<p><strong>3. Provide a specific implementation in a derived class.</strong></p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="nf">read_m</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">distance_m_</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A derived class <strong>overrides</strong> a virtual operation when it supplies its own implementation. The word <code>override</code> asks the compiler to check that this definition really matches a virtual operation in the base class. Accidentally omitting the final <code>const</code> would change which function we declared. The compiler can catch this error because we used <code>override</code>.</p>
+<h3 id="why-does-the-interface-also-have-a-destructor">Why does the interface also have a destructor?<a class="headerlink" href="#why-does-the-interface-also-have-a-destructor" title="Permanent link">&para;</a></h3>
+<p>In <code>lifetime.cpp</code> you saw the destructor run automatically at the end of a block. In Section 2.3.8 we will also let an owner manage a specific sensor through its more general type. The declaration <code>virtual ~DistanceSensor() = default;</code> allows destruction through the base type to start with the correct derived destructor. Then the base part is destroyed. The words <code>= default</code> ask the compiler to generate the normal destructor. We have no extra clean-up instructions to write in this class.</p>
+<table>
+<thead>
+<tr>
+<th>Where is a member declared?</th>
+<th>Who can use it in these examples?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>public</code></td>
+<td>The application and the class's own functions. Public operations also remain available through public inheritance.</td>
+</tr>
+<tr>
+<td><code>private</code></td>
+<td>The declaring class's own functions. Derived classes cannot directly access these private details.</td>
+</tr>
+<tr>
+<td><code>protected</code></td>
+<td>The declaring class and its derived classes can use it internally, subject to the C++ access rules. Ordinary application code cannot access it directly.</td>
+</tr>
+</tbody>
+</table>
+<p>Our two sensors agree on an operation. Only one needs a stored distance, so we keep that value private inside FixedSensor. No protected data is required.</p>
+<h3 id="assemble-the-two-sensor-types">Assemble the two sensor types<a class="headerlink" href="#assemble-the-two-sensor-types" title="Permanent link">&para;</a></h3>
+<p>Create and save <code>sensor.hpp</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifndef SENSOR_HPP</span>
+<span class="cp">#define SENSOR_HPP</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DistanceSensor</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">read_m</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">DistanceSensor</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">FixedSensor</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">DistanceSensor</span><span class="w"> </span><span class="p">{</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m_</span><span class="p">;</span>
+
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">FixedSensor</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">distance_m</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">distance_m_</span><span class="p">(</span><span class="n">distance_m</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">read_m</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">distance_m_</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MissingSensor</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">DistanceSensor</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">read_m</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="cp">#endif</span>
+</code></pre></div>
+<p>Notice how <code>distance_m_(distance_m)</code> connects two different names. The member on the left stores the value supplied by the constructor parameter inside the parentheses. A FixedSensor can deliberately hold unusual values for testing. MissingSensor needs no stored distance.</p>
+<h3 id="check-the-sensor-before-connecting-the-controller">Check the sensor before connecting the controller<a class="headerlink" href="#check-the-sensor-before-connecting-the-controller" title="Permanent link">&para;</a></h3>
+<p>Consider <code>FixedSensor clear(0.8);</code>. First the constructor receives 0.8 in the parameter <code>distance_m</code>. Next <code>distance_m_(distance_m)</code> initialises the member <code>distance_m_</code> with that number. The parameter goes away when construction finishes. The member remains available to <code>read_m()</code> for as long as <code>clear</code> exists.</p>
+<p>A MissingSensor can use its compiler-generated default constructor because it has no reading to initialise. Its implementation always returns −1.0.</p>
+<p>In the next program, <code>report</code> accepts a read-only reference to a DistanceSensor. A derived object can be passed through this reference because of public inheritance. Inside <code>report</code> we ask the supplied sensor for its value once.</p>
+<p>Create <code>readings.cpp</code> in the chapter folder and save it with Ctrl+S.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"sensor.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">DistanceSensor</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sensor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">sensor</span><span class="p">.</span><span class="n">read_m</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FixedSensor</span><span class="w"> </span><span class="n">clear</span><span class="p">(</span><span class="mf">0.8</span><span class="p">);</span>
+<span class="w">    </span><span class="n">FixedSensor</span><span class="w"> </span><span class="n">near</span><span class="p">(</span><span class="mf">0.3</span><span class="p">);</span>
+<span class="w">    </span><span class="n">MissingSensor</span><span class="w"> </span><span class="n">missing</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">report</span><span class="p">(</span><span class="n">clear</span><span class="p">);</span>
+<span class="w">    </span><span class="n">report</span><span class="p">(</span><span class="n">near</span><span class="p">);</span>
+<span class="w">    </span><span class="n">report</span><span class="p">(</span><span class="n">missing</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile in the Ubuntu terminal</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>readings.cpp<span class="w"> </span>-o<span class="w"> </span>readings
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./readings
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>0.8
+0.3
+-1
+</code></pre></div>
+<p>The first two calls use the same function body on two different objects. The third call uses a different function body. This distinction is the key to understanding the next section.</p>
+<h2 id="236-polymorphism-one-controller-different-sensors">2.3.6 Polymorphism: one controller, different sensors<a class="headerlink" href="#236-polymorphism-one-controller-different-sensors" title="Permanent link">&para;</a></h2>
+<p><strong>Runtime polymorphism</strong> means that the same call can invoke different implementations depending on which object is supplied while the program runs. When the controller calls <code>sensor.read_m()</code> through a DistanceSensor reference, C++ selects the appropriate override.</p>
+<h3 id="how-does-c-know-which-function-to-call">How does C++ know which function to call?<a class="headerlink" href="#how-does-c-know-which-function-to-call" title="Permanent link">&para;</a></h3>
+<p>The <strong>declared type</strong> tells the compiler which operations it may use. Inside <code>report</code> the parameter has type <code>const DistanceSensor&amp;</code>. That interface guarantees that <code>read_m()</code> exists. At execution time the reference refers to a particular object. Its actual class, sometimes called its <strong>dynamic type</strong>, determines which override runs [1].</p>
+<table>
+<thead>
+<tr>
+<th>Call in <code>main()</code></th>
+<th>Object the reference refers to</th>
+<th>Function selected</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>report(clear)</code></td>
+<td>First FixedSensor</td>
+<td><code>FixedSensor::read_m()</code></td>
+<td style="text-align: right;">0.8</td>
+</tr>
+<tr>
+<td><code>report(near)</code></td>
+<td>Second FixedSensor</td>
+<td><code>FixedSensor::read_m()</code></td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr>
+<td><code>report(missing)</code></td>
+<td>MissingSensor</td>
+<td><code>MissingSensor::read_m()</code></td>
+<td style="text-align: right;">−1.0</td>
+</tr>
+</tbody>
+</table>
+<p>The double colon in the table identifies the class that defines the function. In <code>report</code>, the call stays exactly the same for all three rows. There is no need to test the name of the sensor or write a separate report function for each kind of device.</p>
+<p><strong>Check yourself:</strong> If the line <code>report(missing);</code> is moved to the start of the three calls, which result appears first? Explain your answer without referring to the order in which the objects were constructed.</p>
+<details class="success">
+<summary>Suggested answer</summary>
+<p>The first result is −1. The object supplied to that particular call determines which implementation runs. Moving the call changes the order of the results without changing the construction order.</p>
+</details>
+<p><img alt="Changing the sensor while keeping the controller unchanged" src="../m2-images/figure-2.3.3-polymorphism.svg" /></p>
+<p><em>Figure 2.3.3: The two rows represent separate updates. The controller follows the same rule in both cases.</em></p>
+<p>We retain the simulated rule from Chapter 2.1. A finite reading of at least 0.5 m selects forward. All other readings select stop. The threshold is inclusive. A distance of 0.5 <strong>m</strong> and a commanded speed of 0.5 <strong>m/s</strong> describe different quantities. Their numerical equality is coincidental.</p>
+<p>Create <code>controller.hpp</code>. The keyword <code>inline</code> allows this function definition to appear through the header in several source files under the C++ rules for identical definitions. It does not guarantee faster execution. The operator <code>&amp;&amp;</code> means that both conditions must be true. Here it joins two conditions. A single <code>&amp;</code> in a parameter declaration introduces a reference. <code>std::isfinite</code> rejects infinity and NaN (Not a Number).</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifndef CONTROLLER_HPP</span>
+<span class="cp">#define CONTROLLER_HPP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"drive.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"sensor.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+
+<span class="kr">inline</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">DistanceSensor</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sensor</span><span class="p">,</span><span class="w"> </span><span class="n">Drive</span><span class="o">&amp;</span><span class="w"> </span><span class="n">drive</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sensor</span><span class="p">.</span><span class="n">read_m</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">isfinite</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">drive</span><span class="p">.</span><span class="n">forward</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">drive</span><span class="p">.</span><span class="n">stop</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cp">#endif</span>
+</code></pre></div>
+<p>The sensor is a read-only reference because update only reads it. The drive is a writable reference because update must change the original wheel commands. In this design the caller owns the objects and the function borrows them for a single call.</p>
+<h3 id="trace-one-controller-update">Trace one controller update<a class="headerlink" href="#trace-one-controller-update" title="Permanent link">&para;</a></h3>
+<p>Suppose the drive is already moving and the sensor returns 0.3 m. Follow each part of <code>update</code> before reading the complete application.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Expression or action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>sensor.read_m()</code></td>
+<td>The FixedSensor override returns 0.3.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>const double d</code></td>
+<td>The local variable holds that one reading for this call.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>std::isfinite(d)</code></td>
+<td>True. The reading is an ordinary finite number.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>d &gt;= 0.5</code></td>
+<td>False. The obstacle is closer than the chosen threshold.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Combine the checks with <code>&amp;&amp;</code></td>
+<td>True AND false is false. Execution follows the <code>else</code> branch.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>drive.stop()</code></td>
+<td>The original drive changes both stored commands to zero.</td>
+</tr>
+</tbody>
+</table>
+<p>Now repeat the trace for a missing reading. The returned −1.0 <strong>is finite</strong>. The second comparison rejects it. For positive infinity the first check is already false, so C++ skips the second check. This behaviour is called <strong>short-circuit evaluation</strong>. Without the finite check, positive infinity would pass the distance comparison.</p>
+<p>The ampersand in <code>Drive&amp; drive</code> is essential. If you removed it, the controller would change a copy of the drive. The caller would continue to see the old wheel speeds, precisely the problem at the beginning of the chapter.</p>
+<h3 id="run-the-complete-application">Run the complete application<a class="headerlink" href="#run-the-complete-application" title="Permanent link">&para;</a></h3>
+<p>Create <code>robot.cpp</code>. The helper function <code>run_once</code> performs one update and displays the resulting commands. Before running it, predict the two wheel speeds in each row.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"controller.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">run_once</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">DistanceSensor</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sensor</span><span class="p">,</span><span class="w"> </span><span class="n">Drive</span><span class="o">&amp;</span><span class="w"> </span><span class="n">drive</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">update</span><span class="p">(</span><span class="n">sensor</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">drive</span><span class="p">.</span><span class="n">left_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", "</span>
+<span class="w">              </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">drive</span><span class="p">.</span><span class="n">right_speed</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m/s</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Drive</span><span class="w"> </span><span class="n">drive</span><span class="p">;</span>
+<span class="w">    </span><span class="n">FixedSensor</span><span class="w"> </span><span class="n">clear</span><span class="p">(</span><span class="mf">0.8</span><span class="p">);</span>
+<span class="w">    </span><span class="n">FixedSensor</span><span class="w"> </span><span class="n">near</span><span class="p">(</span><span class="mf">0.3</span><span class="p">);</span>
+<span class="w">    </span><span class="n">MissingSensor</span><span class="w"> </span><span class="n">missing</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">run_once</span><span class="p">(</span><span class="n">clear</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">);</span>
+<span class="w">    </span><span class="n">run_once</span><span class="p">(</span><span class="n">near</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">);</span>
+<span class="w">    </span><span class="n">run_once</span><span class="p">(</span><span class="n">clear</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">);</span>
+<span class="w">    </span><span class="n">run_once</span><span class="p">(</span><span class="n">missing</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>robot.cpp<span class="w"> </span>motor_command.cpp<span class="w"> </span>-o<span class="w"> </span>robot
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./robot
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>0.5, 0.5 m/s
+0, 0 m/s
+0.5, 0.5 m/s
+0, 0 m/s
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Reading</th>
+<th>Why the command changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First</td>
+<td>0.8 m</td>
+<td>Both wheels receive the forward command.</td>
+</tr>
+<tr>
+<td>Second</td>
+<td>0.3 m</td>
+<td>The reading is below the threshold. Both commands become zero.</td>
+</tr>
+<tr>
+<td>Third</td>
+<td>0.8 m</td>
+<td>The drive receives forward again.</td>
+</tr>
+<tr>
+<td>Fourth</td>
+<td>Missing</td>
+<td>The missing reading must change both commands back to zero.</td>
+</tr>
+</tbody>
+</table>
+<p>Why return to a clear path before simulating a missing reading? A controller that accidentally ignores missing data could appear correct if the drive was already stopped. Starting from a moving command makes this error visible.</p>
+<h2 id="237-verify-the-design-with-repeatable-tests">2.3.7 Verify the design with repeatable tests<a class="headerlink" href="#237-verify-the-design-with-repeatable-tests" title="Permanent link">&para;</a></h2>
+<p>Each test starts with a known command on both wheels, applies one sensor reading, and checks both commands. The first three readings test values just below, exactly at, and just above the threshold.</p>
+<h3 id="design-the-test-before-writing-the-code">Design the test before writing the code<a class="headerlink" href="#design-the-test-before-writing-the-code" title="Permanent link">&para;</a></h3>
+<p>An <strong>expected result</strong> is the result you decide the program should produce before you run it. An <strong>actual result</strong> is the value the program produces. A test compares the two. Work out the last column of this table yourself before typing the program.</p>
+<table>
+<thead>
+<tr>
+<th>Input in metres</th>
+<th>What this case investigates</th>
+<th style="text-align: right;">Expected speed for each wheel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.49</td>
+<td>Just below the threshold</td>
+<td style="text-align: right;">0 m/s</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td>Exactly equal to the threshold</td>
+<td style="text-align: right;">0.5 m/s</td>
+</tr>
+<tr>
+<td>0.51</td>
+<td>Just above the threshold</td>
+<td style="text-align: right;">0.5 m/s</td>
+</tr>
+<tr>
+<td>0.00</td>
+<td>Invalid zero distance under our agreed contract</td>
+<td style="text-align: right;">0 m/s</td>
+</tr>
+<tr>
+<td>−1.00</td>
+<td>Missing sensor reading</td>
+<td style="text-align: right;">0 m/s</td>
+</tr>
+<tr>
+<td>NaN</td>
+<td>A value meaning “Not a Number”</td>
+<td style="text-align: right;">0 m/s</td>
+</tr>
+<tr>
+<td>Positive infinity</td>
+<td>An unbounded value that could otherwise pass a simple greater-than comparison</td>
+<td style="text-align: right;">0 m/s</td>
+</tr>
+</tbody>
+</table>
+<p>Read the test helper in three stages. <strong>Arrange</strong> creates a fresh drive and sets a known starting speed. <strong>Act</strong> performs one controller update. <strong>Check</strong> compares each wheel with the expected speed. Writing both checks matters because the left wheel could stop while the right wheel continues.</p>
+<p>A test can pass accidentally if its starting state already matches the expected result. The original demonstration covers the transition from stopped to moving. Here we will also make every test start in the opposite state to the one we expect. For an expected stop, we first request forward. For an expected forward command, the newly created drive already starts at zero.</p>
+<p>Create <code>checks.cpp</code>. In <code>check(FixedSensor(0.49), 0.0)</code>, the first argument creates a temporary sensor object. It remains alive throughout the call. The second argument is the expected speed. The <code>&lt;limits&gt;</code> header provides the two special numeric test values.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"controller.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cassert&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">DistanceSensor</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sensor</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">expected</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Drive</span><span class="w"> </span><span class="n">drive</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">expected</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">drive</span><span class="p">.</span><span class="n">forward</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">update</span><span class="p">(</span><span class="n">sensor</span><span class="p">,</span><span class="w"> </span><span class="n">drive</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">drive</span><span class="p">.</span><span class="n">left_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">expected</span><span class="p">);</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">drive</span><span class="p">.</span><span class="n">right_speed</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">expected</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">FixedSensor</span><span class="p">(</span><span class="mf">0.49</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">FixedSensor</span><span class="p">(</span><span class="mf">0.50</span><span class="p">),</span><span class="w"> </span><span class="mf">0.5</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">FixedSensor</span><span class="p">(</span><span class="mf">0.51</span><span class="p">),</span><span class="w"> </span><span class="mf">0.5</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">FixedSensor</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">MissingSensor</span><span class="p">(),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">FixedSensor</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;::</span><span class="n">quiet_NaN</span><span class="p">()),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">FixedSensor</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;::</span><span class="n">infinity</span><span class="p">()),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Seven cases passed for both wheels.</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>checks.cpp<span class="w"> </span>motor_command.cpp<span class="w"> </span>-o<span class="w"> </span>checks
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./checks
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>Seven cases passed for both wheels.
+</code></pre></div>
+<p>Each <code>assert</code> checks a condition and normally reports a failure if it is false. Use the build command shown here, which leaves assertions enabled. Exact speed comparisons are appropriate because the code stores either zero or 0.5 directly.</p>
+<p><strong>Find a fault on purpose.</strong> In <code>controller.hpp</code>, change <code>&gt;=</code> to <code>&gt;</code>. Save the header and rebuild the checks. Which case should fail? Run the test, then restore <code>&gt;=</code>, save and rebuild. Confirm that all seven cases pass again. The failing assertion identifies the wheel check. To identify the input, follow the order of the calls or temporarily print each reading before the assertion.</p>
+<details class="success">
+<summary>Why the deliberate fault affects the middle case</summary>
+<p>With <code>&gt;</code>, exactly 0.50 m fails the comparison. The controller leaves the commands at zero, while the test expects 0.5 m/s. The two neighbouring cases alone would miss this error. Replacing the comparison with <code>&gt;=</code> restores the agreed behaviour.</p>
+</details>
+<p><strong>A second test of your tests.</strong> Temporarily remove the ampersand from <code>Drive&amp; drive</code> in <code>controller.hpp</code>. Save and rebuild the checks. The first case should fail because the original drive keeps moving. Restore the reference and rerun the tests. This is the same copying mistake as in <code>access.cpp</code>, now seen in a larger program.</p>
+<h2 id="238-introducing-smart-pointers">2.3.8 Introducing smart pointers<a class="headerlink" href="#238-introducing-smart-pointers" title="Permanent link">&para;</a></h2>
+<p>So far we have created objects directly and borrowed them for short operations. Sometimes an object must exist independently of the block that created it. We then have to decide who is responsible for ensuring that it is eventually destroyed.</p>
+<p>A <strong>smart pointer</strong> is an object that manages ownership of another object. Its destructor handles the release of that ownership. The standard library provides these tools in <code>&lt;memory&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>C++ choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A part always belongs to its containing object</td>
+<td>Store it directly as a data member.</td>
+</tr>
+<tr>
+<td>A function only needs an existing object during a call</td>
+<td>Pass a reference, or a pointer if absence is meaningful.</td>
+</tr>
+<tr>
+<td>One owner manages a separately created object</td>
+<td>Use <code>std::unique_ptr</code>. It cannot be copied to create a second owner.</td>
+</tr>
+<tr>
+<td>Several owners genuinely need to keep the same object alive</td>
+<td>Use <code>std::shared_ptr</code>. The managed object is destroyed when the last shared owner releases it.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="who-is-responsible-for-destruction">Who is responsible for destruction?<a class="headerlink" href="#who-is-responsible-for-destruction" title="Permanent link">&para;</a></h3>
+<p>In <code>pair.cpp</code>, the drive is a local object. When the block ends, C++ destroys it and its two members. That design is sufficient whenever the parts should live together.</p>
+<p>Now imagine a configuration function that creates a simulated sensor for another part of the program to keep using after the function returns. A pointer to an ordinary local sensor would become invalid. One solution is to create the sensor in separate storage and transfer responsibility for its lifetime to the caller. A smart pointer can carry this responsibility. The operation that creates the owner also arranges for the sensor to be destroyed when ownership ends.</p>
+<h3 id="follow-one-owner-as-it-changes-hands">Follow one owner as it changes hands<a class="headerlink" href="#follow-one-owner-as-it-changes-hands" title="Permanent link">&para;</a></h3>
+<p>We will introduce three expressions in isolation before using the general DistanceSensor interface.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Meaning in this example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auto first = ...</code></td>
+<td>The compiler deduces the variable's type from the expression on the right.</td>
+</tr>
+<tr>
+<td><code>std::make_unique&lt;FixedSensor&gt;(0.8)</code></td>
+<td>Create a FixedSensor with the argument 0.8 and return its sole owning pointer. The angle brackets name the type to create.</td>
+</tr>
+<tr>
+<td><code>auto second = std::move(first);</code></td>
+<td>In this initialisation, the new unique pointer takes ownership from the first one. The header <code>&lt;utility&gt;</code> provides <code>std::move</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>A unique pointer allows only one owner at a time. In the next example the original smart pointer becomes empty. We check that before printing a message. The sensor itself keeps the same reading.</p>
+<p>Create <code>transfer.cpp</code> in the chapter folder and save it with Ctrl+S.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"sensor.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">FixedSensor</span><span class="o">&gt;</span><span class="p">(</span><span class="mf">0.8</span><span class="p">);</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">first</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">first</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"First owner is empty</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">second</span><span class="o">-&gt;</span><span class="n">read_m</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile in the Ubuntu terminal</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>transfer.cpp<span class="w"> </span>-o<span class="w"> </span>transfer
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./transfer
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>First owner is empty
+0.8 m
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th><code>first</code></th>
+<th><code>second</code></th>
+<th>Sensor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After creation</td>
+<td>Owns the sensor</td>
+<td>Not yet declared</td>
+<td>Alive</td>
+</tr>
+<tr>
+<td>After the move</td>
+<td>Empty</td>
+<td>Owns the same sensor</td>
+<td>Alive</td>
+</tr>
+<tr>
+<td>When the second owner is destroyed</td>
+<td>Empty</td>
+<td>Destroyed</td>
+<td>Destroyed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Try it.</strong> Replace <code>auto second = std::move(first);</code> with <code>auto second = first;</code> and compile. A typical error mentions a deleted copy constructor. The compiler prevents two unique pointers from both claiming sole ownership. Restore the working line and rebuild.</p>
+<h3 id="when-two-owners-share-one-sensor">When two owners share one sensor<a class="headerlink" href="#when-two-owners-share-one-sensor" title="Permanent link">&para;</a></h3>
+<p>Suppose a display and a recorder both need to keep a sensor alive independently. A shared pointer allows each to hold an ownership share. Releasing one share leaves the object alive while another owner remains. For this exercise, the owners are named <code>first</code> and <code>second</code>. We will also see a unique pointer written with its full type so you can recognise it in other programs.</p>
+<p>In <code>std::unique_ptr&lt;DistanceSensor&gt;</code>, the angle brackets specify the type accessed through the pointer. The helper <code>std::make_unique&lt;FixedSensor&gt;(0.8)</code> creates a FixedSensor with the supplied constructor argument and returns an owning pointer. The public inheritance relationship allows the pointer below to own that sensor through the base interface. The arrow operator calls a member through the pointer.</p>
+<p>Create <code>ownership.cpp</code>. The two parts of the program demonstrate separate ownership choices. Predict whether the second pointer can still read its object after the first owner calls <code>reset()</code> to release its share.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"sensor.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">DistanceSensor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sensor</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">FixedSensor</span><span class="o">&gt;</span><span class="p">(</span><span class="mf">0.8</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">sensor</span><span class="o">-&gt;</span><span class="n">read_m</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">FixedSensor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">FixedSensor</span><span class="o">&gt;</span><span class="p">(</span><span class="mf">0.3</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">FixedSensor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first</span><span class="p">;</span>
+<span class="w">    </span><span class="n">first</span><span class="p">.</span><span class="n">reset</span><span class="p">();</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">second</span><span class="o">-&gt;</span><span class="n">read_m</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" m</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Compile</strong></p>
+<div class="highlight"><pre><span></span><code>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>ownership.cpp<span class="w"> </span>-o<span class="w"> </span>ownership
+</code></pre></div>
+<p><strong>Run after a successful build</strong></p>
+<div class="highlight"><pre><span></span><code>./ownership
+</code></pre></div>
+<p><strong>Expected output</strong></p>
+<div class="highlight"><pre><span></span><code>0.8 m
+0.3 m
+</code></pre></div>
+<p>Copying the shared pointer gave two owners of the <strong>same sensor</strong>. This differs from copying the MotorCommand in Section 2.3.2. The second owner keeps the sensor alive after the first releases it. In our earlier controller, the sensor already lives long enough, so a reference remains the simplest choice. You will encounter shared ownership again in ROS 2 C++ code.</p>
+<h3 id="trace-the-second-half-of-the-program">Trace the second half of the program<a class="headerlink" href="#trace-the-second-half-of-the-program" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>After this operation</th>
+<th style="text-align: right;">Owners of the 0.3 m sensor</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>first = std::make_shared&lt;FixedSensor&gt;(0.3)</code></td>
+<td style="text-align: right;">1</td>
+<td>The new sensor is alive.</td>
+</tr>
+<tr>
+<td><code>second = first</code></td>
+<td style="text-align: right;">2</td>
+<td>Both pointers refer to one object.</td>
+</tr>
+<tr>
+<td><code>first.reset()</code></td>
+<td style="text-align: right;">1</td>
+<td>The first pointer is empty. The second keeps the sensor alive.</td>
+</tr>
+<tr>
+<td><code>second-&gt;read_m()</code></td>
+<td style="text-align: right;">1</td>
+<td>The second pointer can still read 0.3.</td>
+</tr>
+<tr>
+<td>End of the block</td>
+<td style="text-align: right;">0</td>
+<td>The final share is released and the sensor is destroyed.</td>
+</tr>
+</tbody>
+</table>
+<p>The 0.8 m sensor at the beginning of the program is a different object with its own owner. It does not contribute to any of the counts in the table.</p>
+<p><strong>Design question.</strong> A display function runs once, prints a reading and returns immediately. The caller already keeps the sensor alive. Should the display take shared ownership?</p>
+<details class="success">
+<summary>Suggested answer</summary>
+<p>A read-only reference, <code>const DistanceSensor&amp;</code>, is sufficient. The function only observes a sensor during the call. Reserve shared ownership for a design in which several parts must independently keep the object alive.</p>
+</details>
+<!--
+## 2.3.9 Optional VS Code build shortcut
+
+Once the manual build works, you can ask VS Code to repeat it with Ctrl+Shift+B [3]. This task builds only the integrated robot demonstration. Continue using the separate test command for `checks.cpp`.
+
+1. Open the `chapter2_3` folder in the Ubuntu or WSL window. Check that `which g++` reports `/usr/bin/g++`. If it reports another Linux compiler location, use that absolute path in the command field.
+2. In Explorer, create the folder `.vscode` inside the chapter folder if it does not exist. The leading dot is part of the name.
+3. Inside it, create `tasks.json`. JSON is a text format for settings. Names and text values use double quotes, and square brackets group a list of values. If you already have tasks, preserve them and add only the new task object to the existing tasks list.
+4. Save the following configuration. The example archive already includes this file.
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2.0.0"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"tasks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Build robot"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"process"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/usr/bin/g++"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"-std=c++17"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-Wall"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-Wextra"</span><span class="p">,</span>
+<span class="w">                </span><span class="s2">"robot.cpp"</span><span class="p">,</span><span class="w"> </span><span class="s2">"motor_command.cpp"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-o"</span><span class="p">,</span><span class="w"> </span><span class="s2">"robot"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"options"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"cwd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${workspaceFolder}"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"group"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build"</span><span class="p">,</span><span class="w"> </span><span class="nt">"isDefault"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"$gcc"</span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+The task starts g++ directly. Each argument is a separate list item. The working directory is the folder opened in VS Code. The problem matcher lets VS Code associate compiler messages with source lines. A temporary Bash alias such as `cppbuild` is unnecessary here.
+
+Press Ctrl+Shift+B, or select **Terminal > Run Build Task**. If prompted, select **Build robot**. Wait for a successful build, then run the following command in the integrated Ubuntu terminal.
+
+<div class="highlight"><pre><span></span><code>./robot
+</code></pre></div>
+-->
+
+<p>The output should match Section 2.3.6. The build shortcut alone does not run the program.</p>
+<h2 id="2310-independent-exercises-and-troubleshooting">2.3.10 Independent exercises and troubleshooting<a class="headerlink" href="#2310-independent-exercises-and-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="exercise-a-choose-an-object-relationship">Exercise A: choose an object relationship<a class="headerlink" href="#exercise-a-choose-an-object-relationship" title="Permanent link">&para;</a></h3>
+<p>A mobile robot contains a drive. A maintenance display reads the drive's two speeds only when requested. A sensor may be absent. Choose a data member, a read-only reference or a nullable pointer for each relationship and explain who owns each object.</p>
+<details class="success">
+<summary>Worked reasoning for Exercise A</summary>
+<p>The robot can store a <code>Drive</code> member because it contains that drive. The display can accept <code>const Drive&amp;</code> so it can observe the present commands. If a separate component owns a sensor that may be absent, a <code>const DistanceSensor*</code> lets the reader test for <code>nullptr</code>. The owner must keep any supplied object alive during the read.</p>
+</details>
+<h3 id="exercise-b-substitute-a-third-sensor">Exercise B: substitute a third sensor<a class="headerlink" href="#exercise-b-substitute-a-third-sensor" title="Permanent link">&para;</a></h3>
+<p>Create a class called <code>BlockedSensor</code> in <code>sensor.hpp</code> before the final <code>#endif</code>. Derive it publicly from DistanceSensor and implement the required operation so it returns 0.2 m. Add a check to <code>checks.cpp</code>, update the success message to say eight cases and rebuild. Explain why the controller itself can stay unchanged.</p>
+<details class="hint">
+<summary>Build the third sensor in four steps</summary>
+<ol>
+<li>Find the complete definition of MissingSensor, including the closing semicolon.</li>
+<li>Use the same public base class and the same function heading in your new class.</li>
+<li>Return 0.2 from the new operation. Leave the existing sensor classes in place.</li>
+<li>In <code>main()</code> of the test program, add <code>check(BlockedSensor(), 0.0);</code> before the final message. Compile and run the test using the two commands in Section 2.3.7.</li>
+</ol>
+</details>
+<details class="success">
+<summary>What should you observe?</summary>
+<p>All eight cases should pass. The controller accepts a base reference and calls the required operation. The new class satisfies the existing contract, so no additional controller branch is needed.</p>
+</details>
+<h3 id="exercise-c-reuse-the-build-workflow">Exercise C: reuse the build workflow<a class="headerlink" href="#exercise-c-reuse-the-build-workflow" title="Permanent link">&para;</a></h3>
+<p>Change only the distance threshold in the controller to 0.7 m. Predict the result of a reading of 0.6 m. Update the three boundary cases to 0.69, 0.70 and 0.71 m. Keep the requested speed unchanged. Rebuild both programs, record the results and restore the original model when finished.</p>
+<details class="success">
+<summary>Check your boundary predictions</summary>
+<p>At the new 0.7 m threshold, readings of 0.60 and 0.69 m select stop. Readings of 0.70 and 0.71 m select forward at 0.5 m/s. You changed the decision distance and kept the motor request unchanged. The original demonstration can still print exactly the same four rows because its 0.8 m and 0.3 m readings remain on the same sides of both thresholds.</p>
+</details>
+<!--
+### Record one experiment
+
+| Question | Example entry |
+| --- | --- |
+| What did I change? | I removed the ampersand from the drive parameter. |
+| What did I predict? | The original wheel commands would stay at 0.5 m/s. |
+| What happened? | The assertion for the left wheel failed on the first reading. |
+| Why? | The controller stopped a copy of the drive. |
+| How did I verify the correction? | I restored the reference, rebuilt and ran all seven checks. |
+
+For Lab 2A preparation, bring your predictions, one observed failure and a short explanation of how you corrected it.
+
+### Troubleshooting
+
+| Symptom | First check |
+| --- | --- |
+| `motor_command.hpp: No such file or directory` | Check the current directory and copy both Chapter 2.2 files. |
+| Original speed does not change | Check whether a writable reference was intended and the ampersand is missing. |
+| Cannot create an abstract class | Create FixedSensor or MissingSensor and pass it through a base reference. |
+| Function marked override does not override | Compare the name, parameter types and trailing const with the base declaration. |
+| Undefined reference to a MotorCommand function | Include `motor_command.cpp` in the build. |
+| Multiple definitions of main | Compile one application at a time. Avoid `*.cpp` in this folder. |
+| Linker says it cannot find `./robot` | Enter the compile command and the execution command separately. |
+| Changing a header has no effect | Save the header and rebuild the correct program, including the test executable if needed. |
+-->
+<h2 id="2311-self-check">2.3.11 Self-check<a class="headerlink" href="#2311-self-check" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Why did the original command stay at 0.5 m/s after the first function call?</li>
+<li>Can a non-null pointer refer to an object whose lifetime has ended?</li>
+<li>Why is composition appropriate for the wheel commands?</li>
+<li>Which line in the controller demonstrates runtime polymorphism?</li>
+<li>Why does the controller take different kinds of references for the sensor and drive?</li>
+<li>When would shared ownership be justified?</li>
+</ol>
+<details class="success">
+<summary>Suggested answers</summary>
+<ol>
+<li>The function changed its own copy. The original was untouched.</li>
+<li>Yes. A dangling pointer may still hold the old address. Do not dereference it.</li>
+<li>Each command is part of the drive and shares its lifetime.</li>
+<li>The call to <code>sensor.read_m()</code> selects the override belonging to the supplied sensor.</li>
+<li>The sensor is observed through a const reference. A writable reference lets the function change the caller's drive.</li>
+<li>When more than one owner must independently keep the same object alive. Merely reading an object during a call is insufficient reason.</li>
+</ol>
+</details>
+<p>The drive, sensor, &amp; controller currently run inside a single process. Chapter 2.4 considers how these responsibilities can be organised across a larger robotic system.</p>
+<div class="chapter-nav">
+  <a href="../2.2-object-oriented-programming-fundamentals/">← 2.2 OOP Fundamentals</a>
+
+    <span class="separator">|</span>
+
+  <a href="../2.4-robotics-software-architecture-patterns"> 2.4 Robotics Software Architecture Patterns →</a>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../javascripts/password.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
